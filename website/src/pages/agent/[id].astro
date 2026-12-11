@@ -2,13 +2,11 @@
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import BackToTop from "../../components/BackToTop.astro";
 import agentsData from "../../../public/data/agents.json";
-import RawMarkdown from "../../components/pages/RawMarkdown.astro";
 import type { HeaderItem } from "../../components/pages/Header.astro";
 import DetailHeader from "../../components/pages/Header.astro";
 import Breadcrumb from "../../components/pages/Breadcrumb.astro";
 import Main from "../../components/pages/Main.astro";
-import InstallButtons from "../../components/pages/InstallButtons.astro";
-import Sidebar from "../../components/pages/Sidebar.astro";
+import AgentSidebar from "../../components/pages/AgentSidebar.astro";
 import AgentDocumentationTabs from "../../components/AgentDocumentationTabs.astro";
 import type { ResourceGovernance } from "../../components/pages/GovernanceMetadata.astro";
 import { loadDetailPage } from "../../lib/detail-page";
@@ -46,29 +44,8 @@ export function getStaticPaths() {
 
 const { item } = Astro.props as { item: AgentItem };
 
-const {
-  vscodeUrl,
-  insidersUrl,
-  githubUrl,
-  markdownHtml,
-  frontmatterText,
-  rawMarkdown,
-  lastUpdated,
-} = loadDetailPage(item, "agent");
+const { githubUrl, markdownHtml } = loadDetailPage(item, "agent");
 
-const models = Array.isArray(item.model)
-  ? item.model
-  : item.model
-    ? [item.model]
-    : [];
-const tools = item.tools ?? [];
-const handoffs = (Array.isArray(item.handoffs) ? item.handoffs : [])
-  .map((handoff) =>
-    typeof handoff === "string" ? handoff : handoff.label ?? handoff.agent
-  )
-  .filter((handoff): handoff is string => Boolean(handoff));
-const mcpServers = item.mcpServers ?? [];
-const isCopilotAgent = item.governance?.environments?.includes("Copilot") ?? false;
 const environmentVariants = (item.governance?.environments ?? [])
   .map((environment) => {
     const source = item.sources?.[environment];
@@ -82,24 +59,9 @@ const environmentVariants = (item.governance?.environments ?? [])
       path: source.path,
       markdownHtml: content.markdownHtml,
       githubUrl: content.githubUrl,
-      vscodeUrl: content.vscodeUrl,
-      insidersUrl: content.insidersUrl,
-      rawMarkdown: content.rawMarkdown,
     };
   })
   .filter((variant): variant is NonNullable<typeof variant> => Boolean(variant));
-const downloadBundleFiles = item.associatedInstructions?.length
-  ? [
-      {
-        name: `agents/${item.path.split("/").pop() ?? `${item.id}.agent.md`}`,
-        path: item.path,
-      },
-      ...item.associatedInstructions.map((instructionPath) => ({
-        name: `instructions/${instructionPath.split("/").pop() ?? "instruction.instructions.md"}`,
-        path: instructionPath,
-      })),
-    ]
-  : [];
 ---
 
 <StarlightPage
@@ -119,7 +81,6 @@ const downloadBundleFiles = item.associatedInstructions?.length
     data-path={item.path}
     data-bundle-name={item.id}
   >
-    <RawMarkdown markdown={rawMarkdown} />
     <div class="container">
       <Breadcrumb
         paths={[
@@ -144,47 +105,7 @@ const downloadBundleFiles = item.associatedInstructions?.length
           variants={environmentVariants}
         />
 
-        <Sidebar
-          item={item}
-          lastUpdated={lastUpdated ?? undefined}
-          frontmatterText={frontmatterText || undefined}
-          githubUrl={githubUrl}
-          governance={item.governance}
-          chips={[
-            { title: "Modelos", items: models },
-            { title: "Handoffs", items: handoffs },
-            { title: "Servidores MCP", items: mcpServers },
-            { title: "Herramientas", items: tools },
-          ]}
-          pluginSources={item.plugins ?? []}
-        >
-          <Fragment slot="install">
-            {environmentVariants.length > 0 ? (
-              environmentVariants.map((variant, index) => (
-                <div data-environment-panel={variant.environment} hidden={index !== 0}>
-                  <RawMarkdown markdown={variant.rawMarkdown} />
-                  <InstallButtons
-                    vscodeUrl={variant.vscodeUrl}
-                    insidersUrl={variant.insidersUrl}
-                    rawMarkdown={variant.rawMarkdown}
-                    filePath={variant.path}
-                    installable={variant.environment === "Copilot"}
-                    downloadBundleFiles={downloadBundleFiles}
-                  />
-                </div>
-              ))
-            ) : (
-              <InstallButtons
-                vscodeUrl={vscodeUrl}
-                insidersUrl={insidersUrl}
-                rawMarkdown={rawMarkdown}
-                filePath={item.path}
-                installable={isCopilotAgent}
-                downloadBundleFiles={downloadBundleFiles}
-              />
-            )}
-          </Fragment>
-        </Sidebar>
+        <AgentSidebar item={item} />
       </div>
     </div>
   </div>

@@ -5,14 +5,17 @@ import AgentDocumentationTabs from '../../../components/AgentDocumentationTabs.a
 import BackToTop from '../../../components/BackToTop.astro';
 import Breadcrumb from '../../../components/pages/Breadcrumb.astro';
 import DetailHeader from '../../../components/pages/Header.astro';
+import AgentSidebar from '../../../components/pages/AgentSidebar.astro';
 import { repositoryFileUrl } from '../../../config/catalog';
 import { readResourceMarkdown } from '../../../lib/detail-page';
 
 interface AgentDocumentationItem {
+  [key: string]: any;
   id: string;
   title: string;
   description?: string;
   path: string;
+  associatedInstructions?: string[];
   documentationPath?: string | null;
 }
 
@@ -29,34 +32,41 @@ const githubUrl = item.documentationPath ? repositoryFileUrl(item.documentationP
 ---
 
 <StarlightPage frontmatter={{ title: `${item.title}: documentación`, description: item.description, template: 'splash', prev: false, next: false, editUrl: false }}>
-  <div id="main-content" class="resource-detail-page agent-documentation-page">
+  <div id="main-content" class="resource-detail-page agent-documentation-page" data-resource-detail data-path={item.path} data-bundle-name={item.id}>
     <div class="container">
       <Breadcrumb paths={[{ name: 'Home', href: '/' }, { name: 'Agentes', href: '/agents/' }]} title={item.title} />
       <DetailHeader item={item} />
-      <AgentDocumentationTabs agentId={item.id} active="documentation" />
+      <AgentDocumentationTabs agentId={item.id} active="documentation" hasInstructions={Boolean(item.associatedInstructions?.length)} />
 
-      <div class="detail-main">
-        {documentation?.markdownHtml ? (
-          <section class="detail-section" aria-labelledby="documentation-heading">
-            <h2 id="documentation-heading">Documentación</h2>
-            <div class="article-content" set:html={documentation.markdownHtml} />
-          </section>
-        ) : (
-          <section class="detail-section documentation-empty" aria-labelledby="documentation-heading">
-            <h2 id="documentation-heading">Documentación</h2>
-            <h3>Documentación pendiente</h3>
-            <p>Este agente todavía no dispone de una guía de uso publicada.</p>
-            <p>La documentación debe añadirse en <code>docs/agents/{item.id}/README.md</code>.</p>
-            <div class="documentation-actions">
-              <a class="btn btn-primary" href={`${import.meta.env.BASE_URL}agent/${item.id}/`}>Ver descripción</a>
-              <a class="btn btn-secondary" href={githubUrl} target="_blank" rel="noopener">Ver definición en GitHub</a>
-            </div>
-          </section>
-        )}
+      <div class="detail-layout">
+        <div class="detail-main">
+          {documentation?.markdownHtml ? (
+            <section class="detail-section" aria-labelledby="documentation-heading">
+              <h2 id="documentation-heading">Documentación</h2>
+              <div class="article-content" set:html={documentation.markdownHtml} />
+            </section>
+          ) : (
+            <section class="detail-section documentation-empty" aria-labelledby="documentation-heading">
+              <h2 id="documentation-heading">Documentación</h2>
+              <h3>Documentación pendiente</h3>
+              <p>Este agente todavía no dispone de una guía de uso publicada.</p>
+              <p>La documentación debe añadirse en <code>docs/agents/{item.id}/README.md</code>.</p>
+              <div class="documentation-actions">
+                <a class="btn btn-primary" href={`${import.meta.env.BASE_URL}agent/${item.id}/`}>Ver descripción</a>
+                <a class="btn btn-secondary" href={githubUrl} target="_blank" rel="noopener">Ver definición en GitHub</a>
+              </div>
+            </section>
+          )}
+        </div>
+        <AgentSidebar item={item} />
       </div>
     </div>
   </div>
   <BackToTop />
+
+  <script>
+    import "../../../scripts/pages/resource-detail";
+  </script>
 </StarlightPage>
 
 <style>

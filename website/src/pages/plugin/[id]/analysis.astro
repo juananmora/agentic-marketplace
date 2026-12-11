@@ -4,6 +4,7 @@ import BackToTop from "../../../components/BackToTop.astro";
 import Breadcrumb from "../../../components/pages/Breadcrumb.astro";
 import DetailHeader from "../../../components/pages/Header.astro";
 import PluginTabs from "../../../components/PluginTabs.astro";
+import PluginSidebar from "../../../components/pages/PluginSidebar.astro";
 import type { HeaderItem } from "../../../components/pages/Header.astro";
 import pluginsData from "../../../../public/data/plugins.json";
 import validationData from "../../../../data/plugin-validation.json";
@@ -15,6 +16,7 @@ type ValidationStatus =
   | "not_applicable";
 
 interface PluginItem extends HeaderItem {
+  [key: string]: any;
   id: string;
   name: string;
   title?: string;
@@ -79,7 +81,7 @@ const statusLabels: Record<ValidationStatus, string> = {
     editUrl: false,
   }}
 >
-  <div id="main-content" class="resource-detail-page plugin-analysis-page">
+  <div id="main-content" class="resource-detail-page plugin-analysis-page" data-resource-detail data-path={item.readmeFile ?? item.path}>
     <div class="container">
       <Breadcrumb
         paths={[
@@ -98,99 +100,108 @@ const statusLabels: Record<ValidationStatus, string> = {
       />
       <PluginTabs pluginId={item.id} active="analysis" />
 
-      {
-        analysis ? (
-          <main class="plugin-analysis">
-            <header class="plugin-analysis__summary">
-              <div>
-                <p class="plugin-analysis__eyebrow">{validationData.standard}</p>
-                <h2>Resultado del análisis</h2>
-                <p>
-                  Generado por <code>validate-agent-plugin</code> el{" "}
-                  <time datetime={validationData.generatedAt}>{generatedAt} UTC</time>.
-                </p>
-              </div>
-              <span class={`plugin-analysis__status plugin-analysis__status--${analysis.status}`}>
-                {statusLabels[analysis.status]}
-              </span>
-            </header>
+      <div class="detail-layout">
+        <div class="detail-main">
+          {
+            analysis ? (
+              <main class="plugin-analysis">
+                <header class="plugin-analysis__summary">
+                  <div>
+                    <p class="plugin-analysis__eyebrow">{validationData.standard}</p>
+                    <h2>Resultado del análisis</h2>
+                    <p>
+                      Generado por <code>validate-agent-plugin</code> el{" "}
+                      <time datetime={validationData.generatedAt}>{generatedAt} UTC</time>.
+                    </p>
+                  </div>
+                  <span class={`plugin-analysis__status plugin-analysis__status--${analysis.status}`}>
+                    {statusLabels[analysis.status]}
+                  </span>
+                </header>
 
-            <dl class="plugin-analysis__metrics" aria-label="Alcance del análisis">
-              <div>
-                <dt>Controles</dt>
-                <dd>{analysis.controls.length}</dd>
-              </div>
-              <div>
-                <dt>Hallazgos</dt>
-                <dd>{analysis.findings.length}</dd>
-              </div>
-              <div>
-                <dt>Skills detectadas</dt>
-                <dd>{analysis.skills.length}</dd>
-              </div>
-              <div>
-                <dt>Configuración MCP</dt>
-                <dd>{analysis.hasMcp ? "Presente" : "No presente"}</dd>
-              </div>
-            </dl>
+                <dl class="plugin-analysis__metrics" aria-label="Alcance del análisis">
+                  <div>
+                    <dt>Controles</dt>
+                    <dd>{analysis.controls.length}</dd>
+                  </div>
+                  <div>
+                    <dt>Hallazgos</dt>
+                    <dd>{analysis.findings.length}</dd>
+                  </div>
+                  <div>
+                    <dt>Skills detectadas</dt>
+                    <dd>{analysis.skills.length}</dd>
+                  </div>
+                  <div>
+                    <dt>Configuración MCP</dt>
+                    <dd>{analysis.hasMcp ? "Presente" : "No presente"}</dd>
+                  </div>
+                </dl>
 
-            <section aria-labelledby="controls-heading">
-              <h2 id="controls-heading">Controles aplicados</h2>
-              <div class="plugin-analysis__table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">Control</th>
-                      <th scope="col">Qué se comprueba</th>
-                      <th scope="col">Resultado</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {analysis.controls.map((control) => (
-                      <tr>
-                        <th scope="row">{control.name}</th>
-                        <td>{control.description}</td>
-                        <td>
-                          <span class={`plugin-analysis__control plugin-analysis__control--${control.status}`}>
-                            {statusLabels[control.status]}
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
+                <section aria-labelledby="controls-heading">
+                  <h2 id="controls-heading">Controles aplicados</h2>
+                  <div class="plugin-analysis__table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th scope="col">Control</th>
+                          <th scope="col">Qué se comprueba</th>
+                          <th scope="col">Resultado</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {analysis.controls.map((control) => (
+                          <tr>
+                            <th scope="row">{control.name}</th>
+                            <td>{control.description}</td>
+                            <td>
+                              <span class={`plugin-analysis__control plugin-analysis__control--${control.status}`}>
+                                {statusLabels[control.status]}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
 
-            <section aria-labelledby="findings-heading">
-              <h2 id="findings-heading">Hallazgos</h2>
-              {analysis.findings.length > 0 ? (
-                <ul class="plugin-analysis__findings">
-                  {analysis.findings.map((finding) => (
-                    <li>
-                      <strong>{finding.severity === "error" ? "Error" : "Advertencia"}</strong>
-                      <span>{finding.control}</span>
-                      <code>{finding.location}</code>
-                      <p>{finding.message}</p>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p class="plugin-analysis__empty">No se encontraron incumplimientos ni advertencias.</p>
-              )}
-            </section>
-          </main>
-        ) : (
-          <section class="plugin-analysis__unavailable" aria-labelledby="analysis-unavailable-heading">
-            <h2 id="analysis-unavailable-heading">Análisis no disponible</h2>
-            <p>Este plugin todavía no figura en el último resultado de <code>validate-agent-plugin</code>.</p>
-          </section>
-        )
-      }
+                <section aria-labelledby="findings-heading">
+                  <h2 id="findings-heading">Hallazgos</h2>
+                  {analysis.findings.length > 0 ? (
+                    <ul class="plugin-analysis__findings">
+                      {analysis.findings.map((finding) => (
+                        <li>
+                          <strong>{finding.severity === "error" ? "Error" : "Advertencia"}</strong>
+                          <span>{finding.control}</span>
+                          <code>{finding.location}</code>
+                          <p>{finding.message}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p class="plugin-analysis__empty">No se encontraron incumplimientos ni advertencias.</p>
+                  )}
+                </section>
+              </main>
+            ) : (
+              <section class="plugin-analysis__unavailable" aria-labelledby="analysis-unavailable-heading">
+                <h2 id="analysis-unavailable-heading">Análisis no disponible</h2>
+                <p>Este plugin todavía no figura en el último resultado de <code>validate-agent-plugin</code>.</p>
+              </section>
+            )
+          }
+        </div>
+        <PluginSidebar item={item} />
+      </div>
     </div>
   </div>
 
   <BackToTop />
+
+  <script>
+    import "../../../scripts/pages/resource-detail";
+  </script>
 </StarlightPage>
 
 <style>

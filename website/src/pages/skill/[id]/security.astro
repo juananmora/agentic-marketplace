@@ -5,12 +5,14 @@ import Breadcrumb from "../../../components/pages/Breadcrumb.astro";
 import DetailHeader from "../../../components/pages/Header.astro";
 import SkillSecurity from "../../../components/pages/SkillSecurity.astro";
 import SkillTabs from "../../../components/SkillTabs.astro";
+import SkillSidebar from "../../../components/pages/SkillSidebar.astro";
 import type { HeaderItem } from "../../../components/pages/Header.astro";
 import type { ResourceGovernance } from "../../../components/pages/GovernanceMetadata.astro";
 import skillsData from "../../../../public/data/skills.json";
 import { readSkillSecurityReport } from "../../../lib/skill-security";
 
 interface SkillItem extends HeaderItem {
+  [key: string]: any;
   id: string;
   title: string;
   description?: string;
@@ -38,7 +40,7 @@ const securityReport = readSkillSecurityReport(item.id);
     editUrl: false,
   }}
 >
-  <div id="main-content" class="resource-detail-page skill-security-page">
+  <div id="main-content" class="resource-detail-page skill-security-page" data-resource-detail data-path={item.skillFile} data-bundle-name={item.id}>
     <div class="container">
       <Breadcrumb
         paths={[
@@ -50,15 +52,24 @@ const securityReport = readSkillSecurityReport(item.id);
 
       <DetailHeader item={{ ...item, environments: ["Copilot", "Codex"] }} />
       <SkillTabs skillId={item.id} active="security" />
-      <SkillSecurity
-        report={securityReport}
-        riskScore={item.governance?.securityRiskScore}
-        scoreSource={item.governance?.scoreSource}
-      />
+      <div class="detail-layout">
+        <div class="detail-main">
+          <SkillSecurity
+            report={securityReport}
+            riskScore={item.governance?.securityRiskScore}
+            scoreSource={item.governance?.scoreSource}
+          />
+        </div>
+        <SkillSidebar item={item} />
+      </div>
     </div>
   </div>
 
   <BackToTop />
+
+  <script>
+    import "../../../scripts/pages/resource-detail";
+  </script>
 </StarlightPage>
 
 <style>

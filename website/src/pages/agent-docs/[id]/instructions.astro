@@ -5,10 +5,12 @@ import AgentDocumentationTabs from '../../../components/AgentDocumentationTabs.a
 import BackToTop from '../../../components/BackToTop.astro';
 import Breadcrumb from '../../../components/pages/Breadcrumb.astro';
 import DetailHeader from '../../../components/pages/Header.astro';
+import AgentSidebar from '../../../components/pages/AgentSidebar.astro';
 import { repositoryFileUrl } from '../../../config/catalog';
 import { loadDetailPage } from '../../../lib/detail-page';
 
 interface AgentInstructionItem {
+  [key: string]: any;
   id: string;
   title: string;
   description?: string;
@@ -35,43 +37,50 @@ const instructionLabel = (filePath: string) => filePath.split('/').pop() ?? file
 ---
 
 <StarlightPage frontmatter={{ title: `${item.title}: instrucciones`, description: `Instrucciones asociadas a ${item.title}`, template: 'splash', prev: false, next: false, editUrl: false }}>
-  <div id="main-content" class="resource-detail-page agent-instructions-page" data-resource-detail>
+  <div id="main-content" class="resource-detail-page agent-instructions-page" data-resource-detail data-path={item.path} data-bundle-name={item.id}>
     <div class="container">
       <Breadcrumb paths={[{ name: 'Home', href: '/' }, { name: 'Agentes', href: '/agents/' }]} title={item.title} />
       <DetailHeader item={item} />
-      <AgentDocumentationTabs agentId={item.id} active="instructions" hasInstructions />
+      <AgentDocumentationTabs agentId={item.id} active="instructions" hasInstructions={Boolean(item.associatedInstructions?.length)} />
 
-      <div class="detail-main">
-        <section class="detail-section" aria-labelledby="instructions-heading">
-          <div class="instructions-heading-row">
-            <h2 id="instructions-heading">Instrucciones asociadas</h2>
-            {instructionPages.length > 1 && (
-              <label>
-                <span>Archivo</span>
-                <select data-instruction-selector aria-controls="instruction-content">
-                  {instructionPages.map((instruction, index) => (
-                    <option value={instruction.path} selected={index === 0}>{instructionLabel(instruction.path)}</option>
-                  ))}
-                </select>
-              </label>
-            )}
-          </div>
-
-          {instructionPages.map((instruction, index) => (
-            <article id={index === 0 ? 'instruction-content' : undefined} class="instruction-content" data-instruction-panel={instruction.path} hidden={index !== 0}>
-              <p class="instruction-file">{instructionLabel(instruction.path)}</p>
-              {instruction.markdownHtml ? (
-                <div class="article-content" set:html={instruction.markdownHtml} />
-              ) : (
-                <p>La vista previa no está disponible. Consulta el archivo <a href={repositoryFileUrl(instruction.path)} target="_blank" rel="noopener">en GitHub</a>.</p>
+      <div class="detail-layout">
+        <div class="detail-main">
+          <section class="detail-section" aria-labelledby="instructions-heading">
+            <div class="instructions-heading-row">
+              <h2 id="instructions-heading">Instrucciones asociadas</h2>
+              {instructionPages.length > 1 && (
+                <label>
+                  <span>Archivo</span>
+                  <select data-instruction-selector aria-controls="instruction-content">
+                    {instructionPages.map((instruction, index) => (
+                      <option value={instruction.path} selected={index === 0}>{instructionLabel(instruction.path)}</option>
+                    ))}
+                  </select>
+                </label>
               )}
-            </article>
-          ))}
-        </section>
+            </div>
+
+            {instructionPages.map((instruction, index) => (
+              <article id={index === 0 ? 'instruction-content' : undefined} class="instruction-content" data-instruction-panel={instruction.path} hidden={index !== 0}>
+                <p class="instruction-file">{instructionLabel(instruction.path)}</p>
+                {instruction.markdownHtml ? (
+                  <div class="article-content" set:html={instruction.markdownHtml} />
+                ) : (
+                  <p>La vista previa no está disponible. Consulta el archivo <a href={repositoryFileUrl(instruction.path)} target="_blank" rel="noopener">en GitHub</a>.</p>
+                )}
+              </article>
+            ))}
+          </section>
+        </div>
+        <AgentSidebar item={item} />
       </div>
     </div>
   </div>
   <BackToTop />
+
+  <script>
+    import "../../../scripts/pages/resource-detail";
+  </script>
 
   <script>
     document.querySelectorAll<HTMLSelectElement>('[data-instruction-selector]').forEach((selector) => {
