@@ -1,0 +1,87 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import agentsData from '../../../../public/data/agents.json';
+import AgentDocumentationTabs from '../../../components/AgentDocumentationTabs.astro';
+import BackToTop from '../../../components/BackToTop.astro';
+import Breadcrumb from '../../../components/pages/Breadcrumb.astro';
+import DetailHeader from '../../../components/pages/Header.astro';
+import { repositoryFileUrl } from '../../../config/catalog';
+import { readResourceMarkdown } from '../../../lib/detail-page';
+
+interface AgentDocumentationItem {
+  id: string;
+  title: string;
+  description?: string;
+  path: string;
+  examplesPath?: string | null;
+}
+
+export function getStaticPaths() {
+  return (agentsData.items as AgentDocumentationItem[]).map((item) => ({
+    params: { id: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props as { item: AgentDocumentationItem };
+const examples = item.examplesPath ? readResourceMarkdown(item.examplesPath) : null;
+const githubUrl = item.examplesPath ? repositoryFileUrl(item.examplesPath) : repositoryFileUrl(item.path);
+---
+
+<StarlightPage frontmatter={{ title: `${item.title}: ejemplos`, description: `Ejemplos de uso de ${item.title}`, template: 'splash', prev: false, next: false, editUrl: false }}>
+  <div id="main-content" class="resource-detail-page agent-examples-page" data-resource-detail>
+    <div class="container">
+      <Breadcrumb paths={[{ name: 'Home', href: '/' }, { name: 'Agentes', href: '/agents/' }]} title={item.title} />
+      <DetailHeader item={item} />
+      <AgentDocumentationTabs agentId={item.id} active="examples" />
+
+      <div class="detail-main">
+        {examples?.markdownHtml ? (
+          <section class="detail-section" aria-labelledby="examples-heading">
+            <h2 id="examples-heading">Ejemplos</h2>
+            <div class="article-content" set:html={examples.markdownHtml} />
+          </section>
+        ) : (
+          <section class="detail-section documentation-empty" aria-labelledby="examples-heading">
+            <h2 id="examples-heading">Ejemplos</h2>
+            <h3>Ejemplos pendientes</h3>
+            <p>Este agente todavía no dispone de ejemplos publicados.</p>
+            <p>Los ejemplos deben añadirse en <code>docs/agents/{item.id}/examples.md</code>.</p>
+            <div class="documentation-actions">
+              <a class="btn btn-primary" href={`/agent-docs/${item.id}/`}>Ver documentación</a>
+              <a class="btn btn-secondary" href={githubUrl} target="_blank" rel="noopener">Ver definición en GitHub</a>
+            </div>
+          </section>
+        )}
+      </div>
+    </div>
+  </div>
+  <BackToTop />
+
+  <script>
+    import "../../../scripts/pages/resource-detail";
+  </script>
+</StarlightPage>
+
+<style>
+  .agent-examples-page .article-content {
+    width: 100%;
+    max-width: none;
+  }
+
+  :global(.agent-examples-page .code-copy-btn) {
+    opacity: 1;
+  }
+
+  .documentation-empty h3 {
+    margin-top: 0;
+    color: var(--color-text-emphasis);
+  }
+
+  .documentation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+</style>

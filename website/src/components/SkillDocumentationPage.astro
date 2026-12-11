@@ -1,0 +1,104 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import BackToTop from "./BackToTop.astro";
+import SkillTabs from "./SkillTabs.astro";
+import Breadcrumb from "./pages/Breadcrumb.astro";
+import DetailHeader from "./pages/Header.astro";
+import { repositoryFileUrl } from "../config/catalog";
+import { readResourceMarkdown } from "../lib/detail-page";
+
+interface SkillDocumentationItem {
+  id: string;
+  title: string;
+  description?: string;
+  path: string;
+}
+
+interface Props {
+  item: SkillDocumentationItem;
+  active: "documentation" | "specification" | "examples";
+  documentPath?: string | null;
+}
+
+const { item, active, documentPath } = Astro.props;
+const labels = {
+  documentation: "Documentación",
+  specification: "Especificación",
+  examples: "Ejemplos",
+} as const;
+const emptyMessages = {
+  documentation: "Esta skill todavía no dispone de una guía de uso publicada.",
+  specification: "Esta skill todavía no dispone de una especificación funcional publicada.",
+  examples: "Esta skill todavía no dispone de ejemplos publicados.",
+} as const;
+const filenames = {
+  documentation: "README.md",
+  specification: "specification.md",
+  examples: "examples.md",
+} as const;
+const label = labels[active];
+const document = documentPath ? readResourceMarkdown(documentPath) : null;
+const githubUrl = repositoryFileUrl(documentPath ?? item.path);
+---
+
+<StarlightPage
+  frontmatter={{
+    title: `${item.title}: ${label.toLocaleLowerCase("es")}`,
+    description: `${label} de ${item.title}`,
+    template: "splash",
+    prev: false,
+    next: false,
+    editUrl: false,
+  }}
+>
+  <div id="main-content" class="resource-detail-page skill-documentation-page">
+    <div class="container">
+      <Breadcrumb
+        paths={[{ name: "Home", href: "/" }, { name: "Skills", href: "/skills/" }]}
+        title={item.title}
+      />
+      <DetailHeader item={{ ...item, environments: ["Copilot", "Codex"] }} />
+      <SkillTabs skillId={item.id} active={active} />
+
+      <div class="detail-main">
+        {document?.markdownHtml ? (
+          <section class="detail-section" aria-labelledby="skill-document-heading">
+            <h2 id="skill-document-heading">{label}</h2>
+            <div class="article-content" set:html={document.markdownHtml} />
+          </section>
+        ) : (
+          <section class="detail-section documentation-empty" aria-labelledby="skill-document-heading">
+            <h2 id="skill-document-heading">{label}</h2>
+            <h3>{label} pendiente</h3>
+            <p>{emptyMessages[active]}</p>
+            <p>El contenido debe añadirse en <code>docs/skills/{item.id}/{filenames[active]}</code>.</p>
+            <div class="documentation-actions">
+              <a class="btn btn-primary" href={`/skill/${item.id}/`}>Ver descripción</a>
+              <a class="btn btn-secondary" href={githubUrl} target="_blank" rel="noopener">Ver skill en GitHub</a>
+            </div>
+          </section>
+        )}
+      </div>
+    </div>
+  </div>
+  <BackToTop />
+</StarlightPage>
+
+<style>
+  .skill-documentation-page .article-content {
+    width: 100%;
+    max-width: none;
+  }
+
+  .documentation-empty h3 {
+    margin-top: 0;
+    color: var(--color-text-emphasis);
+  }
+
+  .documentation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+</style>

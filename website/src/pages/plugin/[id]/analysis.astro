@@ -1,0 +1,419 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import BackToTop from "../../../components/BackToTop.astro";
+import Breadcrumb from "../../../components/pages/Breadcrumb.astro";
+import DetailHeader from "../../../components/pages/Header.astro";
+import PluginTabs from "../../../components/PluginTabs.astro";
+import type { HeaderItem } from "../../../components/pages/Header.astro";
+import pluginsData from "../../../../public/data/plugins.json";
+import validationData from "../../../../data/plugin-validation.json";
+
+type ValidationStatus =
+  | "compliant"
+  | "compliant_with_warnings"
+  | "non_compliant"
+  | "not_applicable";
+
+interface PluginItem extends HeaderItem {
+  id: string;
+  name: string;
+  title?: string;
+  description?: string;
+}
+
+interface ValidationControl {
+  name: string;
+  description: string;
+  status: ValidationStatus;
+}
+
+interface ValidationFinding {
+  severity: "error" | "warning";
+  location: string;
+  message: string;
+  control: string;
+}
+
+interface PluginValidation {
+  pluginId: string;
+  status: ValidationStatus;
+  skills: string[];
+  hasMcp: boolean;
+  extensions: string[];
+  controls: ValidationControl[];
+  findings: ValidationFinding[];
+}
+
+export function getStaticPaths() {
+  return (pluginsData.items as PluginItem[]).map((item) => ({
+    params: { id: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props as { item: PluginItem };
+const analysis = (validationData.plugins as PluginValidation[]).find(
+  ({ pluginId }) => pluginId === item.id,
+);
+const generatedAt = new Intl.DateTimeFormat("es-ES", {
+  dateStyle: "long",
+  timeStyle: "short",
+  timeZone: "UTC",
+}).format(new Date(validationData.generatedAt));
+
+const statusLabels: Record<ValidationStatus, string> = {
+  compliant: "Conforme",
+  compliant_with_warnings: "Conforme con advertencias",
+  non_compliant: "No conforme",
+  not_applicable: "No aplica",
+};
+---
+
+<StarlightPage
+  frontmatter={{
+    title: `${item.title ?? item.name}: análisis`,
+    description: `Resultado de validación de ${item.title ?? item.name}`,
+    template: "splash",
+    prev: false,
+    next: false,
+    editUrl: false,
+  }}
+>
+  <div id="main-content" class="resource-detail-page plugin-analysis-page">
+    <div class="container">
+      <Breadcrumb
+        paths={[
+          { name: "Home", href: "/" },
+          { name: "Plugins", href: "/plugins/" },
+        ]}
+        title={item.title ?? item.name}
+      />
+
+      <DetailHeader
+        item={{
+          ...item,
+          title: item.title ?? item.name,
+          environments: ["Copilot", "Codex"],
+        }}
+      />
+      <PluginTabs pluginId={item.id} active="analysis" />
+
+      {
+        analysis ? (
+          <main class="plugin-analysis">
+            <header class="plugin-analysis__summary">
+              <div>
+                <p class="plugin-analysis__eyebrow">{validationData.standard}</p>
+                <h2>Resultado del análisis</h2>
+                <p>
+                  Generado por <code>validate-agent-plugin</code> el{" "}
+                  <time datetime={validationData.generatedAt}>{generatedAt} UTC</time>.
+                </p>
+              </div>
+              <span class={`plugin-analysis__status plugin-analysis__status--${analysis.status}`}>
+                {statusLabels[analysis.status]}
+              </span>
+            </header>
+
+            <dl class="plugin-analysis__metrics" aria-label="Alcance del análisis">
+              <div>
+                <dt>Controles</dt>
+                <dd>{analysis.controls.length}</dd>
+              </div>
+              <div>
+                <dt>Hallazgos</dt>
+                <dd>{analysis.findings.length}</dd>
+              </div>
+              <div>
+                <dt>Skills detectadas</dt>
+                <dd>{analysis.skills.length}</dd>
+              </div>
+              <div>
+                <dt>Configuración MCP</dt>
+                <dd>{analysis.hasMcp ? "Presente" : "No presente"}</dd>
+              </div>
+            </dl>
+
+            <section aria-labelledby="controls-heading">
+              <h2 id="controls-heading">Controles aplicados</h2>
+              <div class="plugin-analysis__table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Control</th>
+                      <th scope="col">Qué se comprueba</th>
+                      <th scope="col">Resultado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {analysis.controls.map((control) => (
+                      <tr>
+                        <th scope="row">{control.name}</th>
+                        <td>{control.description}</td>
+                        <td>
+                          <span class={`plugin-analysis__control plugin-analysis__control--${control.status}`}>
+                            {statusLabels[control.status]}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section aria-labelledby="findings-heading">
+              <h2 id="findings-heading">Hallazgos</h2>
+              {analysis.findings.length > 0 ? (
+                <ul class="plugin-analysis__findings">
+                  {analysis.findings.map((finding) => (
+                    <li>
+                      <strong>{finding.severity === "error" ? "Error" : "Advertencia"}</strong>
+                      <span>{finding.control}</span>
+                      <code>{finding.location}</code>
+                      <p>{finding.message}</p>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="plugin-analysis__empty">No se encontraron incumplimientos ni advertencias.</p>
+              )}
+            </section>
+          </main>
+        ) : (
+          <section class="plugin-analysis__unavailable" aria-labelledby="analysis-unavailable-heading">
+            <h2 id="analysis-unavailable-heading">Análisis no disponible</h2>
+            <p>Este plugin todavía no figura en el último resultado de <code>validate-agent-plugin</code>.</p>
+          </section>
+        )
+      }
+    </div>
+  </div>
+
+  <BackToTop />
+</StarlightPage>
+
+<style>
+  .plugin-analysis {
+    display: grid;
+    gap: 2rem;
+    min-width: 0;
+  }
+
+  .plugin-analysis section {
+    min-width: 0;
+  }
+
+  .plugin-analysis__summary {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .plugin-analysis__summary h2,
+  .plugin-analysis section h2,
+  .plugin-analysis__unavailable h2 {
+    margin: 0 0 0.5rem;
+  }
+
+  .plugin-analysis__summary p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .plugin-analysis__eyebrow {
+    margin-bottom: 0.35rem !important;
+    color: var(--color-link) !important;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .plugin-analysis__status,
+  .plugin-analysis__control {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .plugin-analysis__status {
+    padding: 0.55rem 0.8rem;
+  }
+
+  .plugin-analysis__control {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.78rem;
+  }
+
+  .plugin-analysis__status--compliant,
+  .plugin-analysis__control--compliant {
+    border-color: #8bc5a4;
+    background: #eaf8ef;
+    color: #125c32;
+  }
+
+  .plugin-analysis__status--compliant_with_warnings,
+  .plugin-analysis__control--compliant_with_warnings {
+    border-color: #dfbd67;
+    background: #fff7dc;
+    color: #705208;
+  }
+
+  .plugin-analysis__status--non_compliant,
+  .plugin-analysis__control--non_compliant {
+    border-color: #e4a29b;
+    background: #fff0ee;
+    color: #8b231b;
+  }
+
+  .plugin-analysis__control--not_applicable {
+    border-color: var(--color-border);
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
+  }
+
+  .plugin-analysis__metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    border-block: 1px solid var(--color-border);
+  }
+
+  .plugin-analysis__metrics div {
+    margin-block-start: 0;
+    padding: 1rem 1.25rem;
+    border-right: 1px solid var(--color-border);
+  }
+
+  .plugin-analysis__metrics div:last-child {
+    border-right: 0;
+  }
+
+  .plugin-analysis__metrics > div > dt {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .plugin-analysis__metrics > div > dd {
+    margin-block: 0.3rem 0;
+    margin-inline: 0;
+    padding-inline-start: 0;
+    color: var(--color-text-emphasis);
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .plugin-analysis__table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+  }
+
+  .plugin-analysis table {
+    width: 100%;
+    min-width: 720px;
+    margin: 0;
+    border-collapse: collapse;
+  }
+
+  .plugin-analysis th,
+  .plugin-analysis td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .plugin-analysis tbody tr:last-child th,
+  .plugin-analysis tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .plugin-analysis thead th {
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+  }
+
+  .plugin-analysis tbody th {
+    min-width: 13rem;
+    color: var(--color-text-emphasis);
+  }
+
+  .plugin-analysis tbody td:last-child {
+    width: 1%;
+  }
+
+  .plugin-analysis__findings {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .plugin-analysis__findings li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.5rem 0.75rem;
+    padding: 1rem;
+    border-left: 4px solid #c94336;
+    background: var(--color-surface-muted);
+  }
+
+  .plugin-analysis__findings p {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
+  .plugin-analysis__empty,
+  .plugin-analysis__unavailable {
+    padding: 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface-muted);
+  }
+
+  .plugin-analysis__unavailable p {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 720px) {
+    .plugin-analysis__summary {
+      align-items: stretch;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .plugin-analysis__metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .plugin-analysis__metrics div:nth-child(2) {
+      border-right: 0;
+    }
+
+    .plugin-analysis__metrics div:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .plugin-analysis__findings li {
+      grid-template-columns: 1fr;
+    }
+
+    .plugin-analysis__findings p {
+      grid-column: auto;
+    }
+  }
+</style>

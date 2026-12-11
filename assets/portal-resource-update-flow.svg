@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title description">
+  <title id="title">Flujo de actualización de recursos en BBVA Copilot Hub</title>
+  <desc id="description">Proceso desde la definición de un agente, skill, plugin o MCP hasta su publicación en el portal, incluyendo metadatos, validación local, revisión y controles automatizados.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#4f7488"/>
+    </marker>
+    <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#001391"/>
+    </marker>
+    <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#001391"/>
+    </marker>
+    <style>
+      .title { font: 700 28px 'Source Serif 4', Georgia, serif; fill: #071d2d; }
+      .subtitle { font: 400 12px 'Lato', 'Segoe UI', sans-serif; fill: #4f7488; }
+      .lane { font: 700 8px 'Monaspace Argon NF', Consolas, monospace; letter-spacing: 1.2px; fill: #4f7488; }
+      .step { font: 700 12px 'Lato', 'Segoe UI', sans-serif; fill: #12364d; }
+      .detail { font: 400 8px 'Monaspace Argon NF', Consolas, monospace; fill: #4f7488; }
+      .tag { font: 700 8px 'Monaspace Argon NF', Consolas, monospace; letter-spacing: .8px; fill: #001391; }
+      .num { font: 700 8px 'Monaspace Argon NF', Consolas, monospace; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="560" fill="#f4fbfe"/>
+  <text x="48" y="52" class="title">Del repositorio al portal</text>
+  <text x="48" y="76" class="subtitle">Alta y actualización de agentes, skills, plugins y servidores MCP</text>
+
+  <rect x="48" y="108" width="1104" height="208" rx="8" fill="#ffffff" stroke="#bdd9e6"/>
+  <rect x="48" y="336" width="1104" height="152" rx="8" fill="#e4f3f9" stroke="#bdd9e6" stroke-dasharray="4 4"/>
+  <rect x="64" y="100" width="136" height="20" fill="#f4fbfe"/>
+  <text x="72" y="114" class="lane">AUTOR Y REPOSITORIO</text>
+  <rect x="64" y="328" width="132" height="20" fill="#f4fbfe"/>
+  <text x="72" y="342" class="lane">CONTROLES AUTOMÁTICOS</text>
+
+  <path d="M 224 212 H 256" fill="none" stroke="#4f7488" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path d="M 416 212 H 448" fill="none" stroke="#4f7488" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path d="M 608 212 H 640" fill="none" stroke="#4f7488" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path d="M 800 212 H 832" fill="none" stroke="#001391" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+  <path d="M 992 212 H 1024" fill="none" stroke="#001391" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+  <path d="M 912 264 V 368" fill="none" stroke="#4f7488" stroke-width="1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <path d="M 960 408 H 992 Q 1000 408 1000 400 V 272 Q 1000 264 992 264 H 976" fill="none" stroke="#4f7488" stroke-width="1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="64" y="160" width="160" height="104" rx="6" fill="#ffffff" stroke="#285d78"/>
+    <rect x="76" y="172" width="20" height="16" rx="4" fill="#001391"/>
+    <text x="86" y="183" class="num" text-anchor="middle">1</text>
+    <text x="144" y="204" class="step" text-anchor="middle">Definir el recurso</text>
+    <text x="144" y="224" class="detail" text-anchor="middle">agents/*.agent.md · SKILL.md</text>
+    <text x="144" y="240" class="detail" text-anchor="middle">plugin.json · mcp.json</text>
+  </g>
+  <g>
+    <rect x="256" y="160" width="160" height="104" rx="6" fill="#ffffff" stroke="#285d78"/>
+    <rect x="268" y="172" width="20" height="16" rx="4" fill="#001391"/>
+    <text x="278" y="183" class="num" text-anchor="middle">2</text>
+    <text x="336" y="204" class="step" text-anchor="middle">Completar propiedades</text>
+    <text x="336" y="224" class="detail" text-anchor="middle">resource-metadata.json</text>
+    <text x="336" y="240" class="detail" text-anchor="middle">taxonomía y distribución</text>
+  </g>
+  <g>
+    <rect x="448" y="160" width="160" height="104" rx="6" fill="#ffffff" stroke="#285d78"/>
+    <rect x="460" y="172" width="20" height="16" rx="4" fill="#001391"/>
+    <text x="470" y="183" class="num" text-anchor="middle">3</text>
+    <text x="528" y="204" class="step" text-anchor="middle">Validar en local</text>
+    <text x="528" y="224" class="detail" text-anchor="middle">npm run data</text>
+    <text x="528" y="240" class="detail" text-anchor="middle">npm run build</text>
+  </g>
+  <g>
+    <rect x="640" y="160" width="160" height="104" rx="6" fill="#ffffff" stroke="#285d78"/>
+    <rect x="652" y="172" width="20" height="16" rx="4" fill="#001391"/>
+    <text x="662" y="183" class="num" text-anchor="middle">4</text>
+    <text x="720" y="204" class="step" text-anchor="middle">Abrir pull request</text>
+    <text x="720" y="224" class="detail" text-anchor="middle">definición + propiedades</text>
+    <text x="720" y="240" class="detail" text-anchor="middle">revisión funcional</text>
+  </g>
+  <g>
+    <rect x="832" y="160" width="160" height="104" rx="6" fill="#dff6ff" stroke="#001391" stroke-width="1.2"/>
+    <rect x="844" y="172" width="20" height="16" rx="4" fill="#001391"/>
+    <text x="854" y="183" class="num" text-anchor="middle">5</text>
+    <text x="912" y="204" class="step" text-anchor="middle">Superar controles</text>
+    <text x="912" y="224" class="detail" text-anchor="middle">SkillSpector en PR</text>
+    <text x="912" y="240" class="detail" text-anchor="middle">plugins: ejecución manual</text>
+  </g>
+  <g>
+    <rect x="1024" y="160" width="112" height="104" rx="6" fill="#dff6ff" stroke="#001391" stroke-width="1.2"/>
+    <rect x="1036" y="172" width="20" height="16" rx="4" fill="#001391"/>
+    <text x="1046" y="183" class="num" text-anchor="middle">6</text>
+    <text x="1080" y="208" class="step" text-anchor="middle">Merge</text>
+    <text x="1080" y="228" class="detail" text-anchor="middle">push a main</text>
+  </g>
+
+  <g>
+    <rect x="672" y="368" width="184" height="80" rx="6" fill="#ffffff" stroke="#4f7488" stroke-dasharray="4 3"/>
+    <rect x="684" y="380" width="48" height="16" rx="2" fill="#dff6ff" stroke="#001391"/>
+    <text x="708" y="391" class="tag" text-anchor="middle">SKILL</text>
+    <text x="764" y="416" class="step" text-anchor="middle">Escaneo del cambio</text>
+    <text x="764" y="432" class="detail" text-anchor="middle">bloquea HIGH / CRITICAL</text>
+  </g>
+  <g>
+    <rect x="880" y="368" width="184" height="80" rx="6" fill="#ffffff" stroke="#4f7488" stroke-dasharray="4 3"/>
+    <rect x="892" y="380" width="56" height="16" rx="2" fill="#e4f3f9" stroke="#4f7488"/>
+    <text x="920" y="391" class="lane" text-anchor="middle">PLUGIN</text>
+    <text x="972" y="416" class="step" text-anchor="middle">Validación 1.0.0</text>
+    <text x="972" y="432" class="detail" text-anchor="middle">manual o L-V · 07:00 UTC</text>
+  </g>
+
+  <line x1="48" y1="520" x2="1152" y2="520" stroke="#bdd9e6"/>
+  <text x="48" y="540" class="lane">REGLA</text>
+  <text x="112" y="540" class="detail">Los JSON generados y website/dist son salidas de compilación: no se editan manualmente.</text>
+</svg>

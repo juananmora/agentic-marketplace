@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "jon-plugin",
+  "version": "1.0.0",
+  "author": {
+    "name": "BBVA"
+  },
+  "description": "A copyable reference package and migration guide for Agent Plugins v1.0.0.",
+  "license": "MIT",
+  "keywords": ["jon-plugins", "example", "migration", "skills"],
+  "repository": "https://bbvatest.ghe.com/gsd-genai-lab-enablement/agent-plugins-example",
+  "extensions": {
+    "com.github.bbva": {
+      "agents": [
+        "./agents/adr-generator.agent.md"
+      ]
+    }
+  }
+}

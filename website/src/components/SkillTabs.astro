@@ -1,0 +1,55 @@
+---
+interface Props {
+  skillId: string;
+  active: "description" | "documentation" | "specification" | "examples" | "security";
+}
+
+const { skillId, active } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const tabs = [
+  { id: "description", label: "Descripción", href: `${base}skill/${skillId}/` },
+  { id: "documentation", label: "Documentación", href: `${base}skill-docs/${skillId}/` },
+  { id: "specification", label: "Especificación", href: `${base}skill-docs/${skillId}/specification/` },
+  { id: "examples", label: "Ejemplos", href: `${base}skill-docs/${skillId}/examples/` },
+  { id: "security", label: "Seguridad", href: `${base}skill/${skillId}/security/` },
+] as const;
+---
+
+<nav class="skill-tabs" aria-label="Contenido de la skill">
+  {
+    tabs.map((tab) => (
+      <a href={tab.href} aria-current={active === tab.id ? "page" : undefined}>
+        {tab.label}
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .skill-tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin: -0.75rem 0 1.5rem;
+    padding-bottom: 0.5rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .skill-tabs a {
+    flex: 0 0 auto;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 3px solid transparent;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .skill-tabs a:hover {
+    color: var(--color-link-hover);
+  }
+
+  .skill-tabs a[aria-current="page"] {
+    border-bottom-color: var(--color-link);
+    color: var(--color-text-emphasis);
+  }
+</style>

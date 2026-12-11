@@ -1,0 +1,23 @@
+[
+  {
+    "host": "bbvatest.ghe.com",
+    "owner": "gsd-genai-lab-enablement",
+    "repository": "cima-software-factory",
+    "branch": "main",
+    "directory": ".github/agents"
+  },
+  {
+    "host": "bbvatest.ghe.com",
+    "owner": "gsd-genai-lab-enablement",
+    "repository": "test-aso-copilot",
+    "branch": "main",
+    "directory": ".github/agents"
+  },
+  {
+    "host": "bbvatest.ghe.com",
+    "owner": "bbva-agents",
+    "repository": "ai-capability-marketplace",
+    "branch": "main",
+    "directory": "github/agents"
+  }
+]

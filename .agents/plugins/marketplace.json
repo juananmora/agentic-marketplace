@@ -1,0 +1,62 @@
+{
+  "name": "bbva-plugins",
+  "interface": {
+    "displayName": "Local Example Plugins with Agent Plugins v1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "migrate-agent",
+      "source": {
+        "source": "local",
+        "path": "./plugins/migrate-agent-plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "superpowers",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/openai/plugins",
+        "path":"./plugins/superpowers",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "figma",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/openai/plugins",
+        "path":"./plugins/figma",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "github",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/openai/plugins",
+        "path":"./plugins/github",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

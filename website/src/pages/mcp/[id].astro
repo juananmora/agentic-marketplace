@@ -1,0 +1,85 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import BackToTop from "../../components/BackToTop.astro";
+import Breadcrumb from "../../components/pages/Breadcrumb.astro";
+import DetailHeader from "../../components/pages/Header.astro";
+import Sidebar from "../../components/pages/Sidebar.astro";
+import mcpsData from "../../../public/data/mcps.json";
+import { repositoryFileUrl } from "../../config/catalog";
+
+interface McpItem {
+  id: string;
+  title: string;
+  description?: string;
+  plugin: string;
+  path: string;
+  type: string;
+  url?: string | null;
+  command?: string | null;
+  args?: string[];
+  lastUpdated?: string | null;
+}
+
+export function getStaticPaths() {
+  return (mcpsData.items as McpItem[]).map((item) => ({
+    params: { id: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props as { item: McpItem };
+const sourceUrl = repositoryFileUrl(item.path);
+const chips = [
+  { title: "Type", items: [item.type] },
+  { title: "Plugin", items: [item.plugin] },
+];
+if (item.url) chips.push({ title: "URL", items: [item.url] });
+if (item.command) chips.push({ title: "Command", items: [item.command] });
+---
+
+<StarlightPage
+  frontmatter={{
+    title: item.title,
+    description: item.description,
+    template: "splash",
+    prev: false,
+    next: false,
+    editUrl: false,
+  }}
+>
+  <div id="main-content" class="resource-detail-page mcp-detail-page">
+    <div class="container">
+      <Breadcrumb
+        paths={[
+          { name: "Home", href: "/" },
+          { name: "MCP servers", href: "/mcps/" },
+        ]}
+        title={item.title}
+      />
+
+      <DetailHeader item={{ ...item, environments: ["Copilot"] }} />
+
+      <div class="detail-layout">
+        <main class="detail-main">
+          <section class="detail-section">
+            <h2>Configuration</h2>
+            <dl class="detail-meta">
+              <div><dt>Transport</dt><dd>{item.type}</dd></div>
+              {item.url && <div><dt>Endpoint</dt><dd><code>{item.url}</code></dd></div>}
+              {item.command && <div><dt>Command</dt><dd><code>{item.command}</code></dd></div>}
+              {item.args && item.args.length > 0 && <div><dt>Arguments</dt><dd><code>{item.args.join(" ")}</code></dd></div>}
+            </dl>
+          </section>
+        </main>
+
+        <Sidebar
+          item={item}
+          lastUpdated={item.lastUpdated ?? undefined}
+          githubUrl={sourceUrl}
+          chips={chips}
+        />
+      </div>
+    </div>
+  </div>
+  <BackToTop />
+</StarlightPage>

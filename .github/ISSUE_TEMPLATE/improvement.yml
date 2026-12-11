@@ -1,0 +1,39 @@
+name: Mejora del portal
+description: Propón una mejora funcional, visual o de contenido
+title: "[Mejora]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Necesidad
+      description: Describe el problema o la oportunidad que quieres resolver.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Propuesta
+      description: Explica el comportamiento esperado y quién se beneficiaría.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - Catálogo
+        - SDLC
+        - Búsqueda y navegación
+        - Documentación
+        - Automatización
+        - Accesibilidad
+        - Otra
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación
+      description: Indica cómo se puede comprobar que la mejora está terminada.

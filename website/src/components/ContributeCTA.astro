@@ -1,0 +1,132 @@
+---
+import { REPOSITORY_URL } from '../config/catalog';
+
+interface Props {
+  resourceType: string;
+}
+
+const { resourceType } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const resourceDefinitions: Record<string, { article: string; label: string; issueType?: string }> = {
+  agents: { article: 'un', label: 'agente', issueType: 'Agente' },
+  skills: { article: 'una', label: 'skill', issueType: 'Skill' },
+  plugins: { article: 'un', label: 'plugin', issueType: 'Plugin' },
+  mcps: { article: 'un', label: 'servidor MCP', issueType: 'MCP' },
+  instructions: { article: 'una', label: 'instrucción', issueType: 'Instrucciones' },
+  extensions: { article: 'una', label: 'extensión' },
+};
+const resourceDefinition = resourceDefinitions[resourceType] ?? { article: 'un', label: resourceType };
+const actionUrl = resourceDefinition.issueType
+  ? `${REPOSITORY_URL}/issues/new?template=resource.yml`
+  : REPOSITORY_URL;
+const actionLabel = resourceDefinition.issueType ? 'Abrir petición' : 'Abrir repositorio';
+---
+
+<aside class="contribute-cta" aria-label="Contribuir">
+  <div class="contribute-cta-inner">
+    <div class="contribute-cta-content">
+      <h2 class="contribute-cta-title">¿Necesitas otra capacidad?</h2>
+      <p class="contribute-cta-description">Propón {resourceDefinition.article} {resourceDefinition.label} para SDLC Engineering AI.</p>
+      <div class="contribute-cta-actions">
+        <a href={actionUrl} class="btn btn-primary" target="_blank" rel="noopener">
+          {actionLabel}
+        </a>
+      </div>
+    </div>
+    <div class="contribute-cta-visual" aria-hidden="true">
+      <img src={`${base}images/bbva-newsletter-illustration.jpg`} alt="" width="620" height="485" />
+    </div>
+  </div>
+</aside>
+
+<style>
+  .contribute-cta {
+    margin-top: 48px;
+    padding: 0 0 16px;
+  }
+
+  .contribute-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    min-height: 180px;
+    padding: 28px 40px;
+    background: var(--bbva-sky);
+    border: 0;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contribute-cta-inner::before {
+    content: none;
+  }
+
+  .contribute-cta-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .contribute-cta-title {
+    max-width: 620px;
+    margin: 0 0 6px;
+    color: var(--bbva-navy);
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.08;
+  }
+
+  .contribute-cta-description {
+    max-width: 620px;
+    color: var(--bbva-medium-blue);
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .contribute-cta-actions {
+    display: flex;
+    margin-top: 18px;
+  }
+
+  .contribute-cta-actions .btn {
+    min-width: 140px;
+    min-height: 44px;
+    justify-content: center;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 4px;
+  }
+
+  .contribute-cta-visual {
+    display: grid;
+    place-items: center;
+    flex: 0 0 180px;
+    height: 132px;
+  }
+
+  .contribute-cta-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  @media (max-width: 768px) {
+    .contribute-cta-inner {
+      align-items: flex-start;
+      min-height: 0;
+      padding: 28px 24px;
+    }
+
+    .contribute-cta-visual {
+      display: none;
+    }
+
+    .contribute-cta-title {
+      font-size: 1.75rem;
+    }
+  }
+</style>

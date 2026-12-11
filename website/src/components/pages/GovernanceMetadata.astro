@@ -1,0 +1,99 @@
+---
+export interface ResourceGovernance {
+  version: string;
+  actionLevel: "Enterprise" | "BU" | "Local" | null;
+  level: "Oro" | "Plata" | "Bronce" | null;
+  sdlcPhases: string[];
+  environments: ("Copilot" | "Codex")[];
+  usageScope: "Global" | "BU" | "Local";
+  audience: string[];
+  impact: { minUsers: number; maxUsers: number } | null;
+  sensitiveDataLevel: "Uso Interno";
+  architecture: string | null;
+  supportedArchitectures: string[];
+  transversalCapability: string | null;
+  owner: string | null;
+  validationStatus: "Estimado" | "Validado" | "Revisión requerida";
+  reviewedAt: string | null;
+  score: number | null;
+  securityRiskScore?: number;
+  scoreSource?: string;
+}
+
+const { metadata } = Astro.props as { metadata: ResourceGovernance };
+const numberFormatter = new Intl.NumberFormat("es-ES");
+const impact = metadata.impact
+  ? `${numberFormatter.format(metadata.impact.minUsers)}-${numberFormatter.format(metadata.impact.maxUsers)} usuarios`
+  : null;
+
+const rows = [
+  { label: "Versión", values: [metadata.version] },
+  { label: "Arquitectura", values: metadata.architecture ? [metadata.architecture] : [] },
+  ...(metadata.transversalCapability
+    ? [
+        { label: "Capacidad transversal", values: [metadata.transversalCapability] },
+        { label: "Arquitecturas compatibles", values: metadata.supportedArchitectures },
+      ]
+    : []),
+  { label: "Responsable", values: metadata.owner ? [metadata.owner] : [] },
+  { label: "Estado de validación", values: [metadata.validationStatus] },
+  { label: "Última revisión", values: metadata.reviewedAt ? [metadata.reviewedAt] : [] },
+  { label: "Nivel de actuación", values: metadata.actionLevel ? [metadata.actionLevel] : [] },
+  { label: "Nivel", values: metadata.level ? [metadata.level] : [] },
+  { label: "Fase SDLC", values: metadata.sdlcPhases },
+  { label: "Entorno", values: metadata.environments },
+  { label: "Ámbito de uso", values: [metadata.usageScope] },
+  { label: "Audiencia", values: metadata.audience },
+  { label: "Impacto", values: impact ? [impact] : [] },
+  { label: "Datos sensibles", values: [metadata.sensitiveDataLevel] },
+];
+---
+
+<section class="detail-card governance-card">
+  <h2>Gobierno y alcance</h2>
+
+  <div class="governance-score">
+    <span class="governance-score-label">Score</span>
+    {
+      metadata.score === null ? (
+        <span class="detail-none">Pendiente</span>
+      ) : (
+        <>
+          <span class="governance-score-value">
+            <strong>{metadata.score}</strong><span>/100</span>
+          </span>
+          <meter min="0" max="100" value={metadata.score} aria-label={`Score ${metadata.score} de 100`}>
+            {metadata.score} de 100
+          </meter>
+          {
+            metadata.scoreSource && (
+              <small class="governance-score-source">
+                {metadata.scoreSource}
+                {typeof metadata.securityRiskScore === "number" && ` · Riesgo ${metadata.securityRiskScore}/100`}
+              </small>
+            )
+          }
+        </>
+      )
+    }
+  </div>
+
+  <dl class="detail-meta governance-meta">
+    {
+      rows.map(({ label, values }) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>
+            {values.length ? (
+              <div class="detail-chips">
+                {values.map((value) => <span class="resource-tag">{value}</span>)}
+              </div>
+            ) : (
+              <span class="detail-none">Pendiente</span>
+            )}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>

@@ -1,0 +1,52 @@
+---
+interface Props {
+  pluginId: string;
+  active: "description" | "analysis";
+}
+
+const { pluginId, active } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const tabs = [
+  { id: "description", label: "Descripción", href: `${base}plugin/${pluginId}/` },
+  { id: "analysis", label: "Análisis", href: `${base}plugin/${pluginId}/analysis/` },
+] as const;
+---
+
+<nav class="plugin-tabs" aria-label="Contenido del plugin">
+  {
+    tabs.map((tab) => (
+      <a href={tab.href} aria-current={active === tab.id ? "page" : undefined}>
+        {tab.label}
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .plugin-tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin: -0.75rem 0 1.5rem;
+    padding-bottom: 0.5rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .plugin-tabs a {
+    flex: 0 0 auto;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 3px solid transparent;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .plugin-tabs a:hover {
+    color: var(--color-link-hover);
+  }
+
+  .plugin-tabs a[aria-current="page"] {
+    border-bottom-color: var(--color-link);
+    color: var(--color-text-emphasis);
+  }
+</style>

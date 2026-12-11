@@ -1,0 +1,95 @@
+name: Validate Agent Plugins 1.0.0
+
+# GitHub Actions interpreta cron en UTC. Se ejecuta a las 07:00 UTC de lunes a viernes
+# y también puede iniciarse manualmente desde la pestaña Actions.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 7 * * 1-5'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agent-plugin-validation-sync
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate all plugins
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install validator dependencies
+        run: python -m pip install "jsonschema==4.25.1"
+
+      - name: Download official Agent Plugins 1.0.0 schemas
+        run: |
+          mkdir -p .agent-plugins-schemas
+          curl --fail --silent --show-error --location --retry 3 \
+            https://agent-plugins.org/schemas/1.0.0/plugin.schema.json \
+            --output .agent-plugins-schemas/plugin.schema.json
+          curl --fail --silent --show-error --location --retry 3 \
+            https://agent-plugins.org/schemas/1.0.0/mcp.schema.json \
+            --output .agent-plugins-schemas/mcp.schema.json
+
+      - name: Validate every plugin
+        id: validation
+        continue-on-error: true
+        run: |
+          python .github/scripts/validate_agent_plugins.py \
+            --plugins-root plugins \
+            --plugin-schema .agent-plugins-schemas/plugin.schema.json \
+            --mcp-schema .agent-plugins-schemas/mcp.schema.json \
+            --marketplace .github/plugin/marketplace.json \
+            --report agent-plugins-validation.md \
+            --json-report website/data/plugin-validation.json
+
+      - name: Publish validation summary
+        if: always() && hashFiles('agent-plugins-validation.md') != ''
+        run: cat agent-plugins-validation.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload validation report
+        if: always() && hashFiles('agent-plugins-validation.md') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: agent-plugins-1.0.0-validation
+          path: |
+            agent-plugins-validation.md
+            website/data/plugin-validation.json
+          retention-days: 30
+
+      - name: Commit validation data
+        if: always() && hashFiles('website/data/plugin-validation.json') != ''
+        env:
+          BRANCH_NAME: ${{ github.event.repository.default_branch }}
+        run: |
+          if [ -z "$(git status --porcelain -- website/data/plugin-validation.json)" ]; then
+            echo "Plugin validation data is already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- website/data/plugin-validation.json
+          git commit -m "chore: update Agent Plugins validation data"
+          git pull --rebase origin "$BRANCH_NAME"
+          git push origin "HEAD:$BRANCH_NAME"
+
+      - name: Enforce Agent Plugins compliance
+        if: steps.validation.outcome == 'failure'
+        run: |
+          echo "::error::One or more plugins do not comply with Agent Plugins v1.0.0. See the job summary."
+          exit 1

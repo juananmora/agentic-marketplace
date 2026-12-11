@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title description">
+  <title id="title">Despliegue del portal BBVA Copilot Hub en GitHub Pages</title>
+  <desc id="description">Los recursos y configuraciones del repositorio entran en un runner de GitHub Actions que genera datos, sincroniza issues y compila Astro antes de desplegar el artefacto en GitHub Pages.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#4f7488"/>
+    </marker>
+    <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#001391"/>
+    </marker>
+    <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#001391"/>
+    </marker>
+    <style>
+      .title { font: 700 28px 'Source Serif 4', Georgia, serif; fill: #071d2d; }
+      .subtitle { font: 400 12px 'Lato', 'Segoe UI', sans-serif; fill: #4f7488; }
+      .zone { font: 700 8px 'Monaspace Argon NF', Consolas, monospace; letter-spacing: 1.2px; fill: #4f7488; }
+      .name { font: 700 12px 'Lato', 'Segoe UI', sans-serif; fill: #12364d; }
+      .detail { font: 400 8px 'Monaspace Argon NF', Consolas, monospace; fill: #4f7488; }
+      .tag { font: 700 8px 'Monaspace Argon NF', Consolas, monospace; letter-spacing: .8px; fill: #001391; }
+      .label { font: 400 8px 'Monaspace Argon NF', Consolas, monospace; letter-spacing: .4px; fill: #001391; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="520" fill="#f4fbfe"/>
+  <text x="48" y="52" class="title">Publicación automática en GitHub Pages</text>
+  <text x="48" y="76" class="subtitle">Qué ejecuta deploy-website.yml después de integrar un cambio</text>
+
+  <rect x="48" y="112" width="304" height="320" rx="8" fill="#ffffff" stroke="#285d78" stroke-dasharray="4 4"/>
+  <rect x="384" y="112" width="488" height="320" rx="8" fill="#ffffff" stroke="#285d78" stroke-dasharray="4 4"/>
+  <rect x="904" y="112" width="248" height="320" rx="8" fill="#dff6ff" stroke="#001391" stroke-dasharray="4 4"/>
+  <rect x="64" y="104" width="96" height="20" fill="#f4fbfe"/>
+  <text x="72" y="118" class="zone">REPOSITORIO</text>
+  <rect x="400" y="104" width="112" height="20" fill="#f4fbfe"/>
+  <text x="408" y="118" class="zone">GITHUB ACTIONS</text>
+  <rect x="920" y="104" width="104" height="20" fill="#f4fbfe"/>
+  <text x="928" y="118" class="zone">GITHUB PAGES</text>
+
+  <path d="M 312 272 H 416" fill="none" stroke="#001391" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+  <path d="M 616 272 H 648" fill="none" stroke="#4f7488" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path d="M 832 272 H 944" fill="none" stroke="#001391" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+
+  <rect x="336" y="236" width="92" height="16" rx="2" fill="#f4fbfe"/>
+  <text x="382" y="247" class="label" text-anchor="middle">PUSH MAIN</text>
+  <rect x="840" y="236" width="104" height="16" rx="2" fill="#f4fbfe"/>
+  <text x="892" y="247" class="label" text-anchor="middle">ARTEFACTO</text>
+
+  <g>
+    <rect x="88" y="160" width="224" height="224" rx="6" fill="#ffffff" stroke="#285d78"/>
+    <rect x="100" y="172" width="40" height="16" rx="2" fill="#e4f3f9" stroke="#4f7488"/>
+    <text x="120" y="183" class="zone" text-anchor="middle">GIT</text>
+    <text x="200" y="212" class="name" text-anchor="middle">Fuentes del catálogo</text>
+    <rect x="112" y="232" width="176" height="32" rx="4" fill="#e4f3f9" stroke="#bdd9e6"/>
+    <text x="124" y="252" class="detail">agents/ · skills/ · plugins/</text>
+    <rect x="112" y="276" width="176" height="32" rx="4" fill="#e4f3f9" stroke="#bdd9e6"/>
+    <text x="124" y="296" class="detail">resource-metadata.json</text>
+    <rect x="112" y="320" width="176" height="32" rx="4" fill="#e4f3f9" stroke="#bdd9e6"/>
+    <text x="124" y="340" class="detail">marketplace · managed settings</text>
+  </g>
+
+  <g>
+    <rect x="416" y="160" width="200" height="224" rx="6" fill="#ffffff" stroke="#285d78"/>
+    <rect x="428" y="172" width="56" height="16" rx="2" fill="#e4f3f9" stroke="#4f7488"/>
+    <text x="456" y="183" class="zone" text-anchor="middle">RUNNER</text>
+    <text x="516" y="212" class="name" text-anchor="middle">Build · Node.js 22</text>
+    <rect x="440" y="232" width="152" height="32" rx="4" fill="#e4f3f9" stroke="#bdd9e6"/>
+    <text x="452" y="252" class="detail">1 · npm ci</text>
+    <rect x="440" y="276" width="152" height="32" rx="4" fill="#e4f3f9" stroke="#bdd9e6"/>
+    <text x="452" y="296" class="detail">2 · data + issues</text>
+    <rect x="440" y="320" width="152" height="32" rx="4" fill="#e4f3f9" stroke="#bdd9e6"/>
+    <text x="452" y="340" class="detail">3 · Astro build</text>
+  </g>
+
+  <g>
+    <rect x="648" y="192" width="184" height="160" rx="6" fill="#ffffff" stroke="#285d78"/>
+    <rect x="660" y="204" width="72" height="16" rx="2" fill="#e4f3f9" stroke="#4f7488"/>
+    <text x="696" y="215" class="zone" text-anchor="middle">ARTEFACTO</text>
+    <text x="740" y="252" class="name" text-anchor="middle">Sitio estático</text>
+    <rect x="672" y="276" width="136" height="32" rx="4" fill="#e4f3f9" stroke="#bdd9e6"/>
+    <text x="684" y="296" class="detail">website/dist</text>
+    <text x="740" y="328" class="detail" text-anchor="middle">upload-pages-artifact</text>
+  </g>
+
+  <g>
+    <rect x="944" y="192" width="168" height="160" rx="6" fill="#dff6ff" stroke="#001391" stroke-width="1.2"/>
+    <rect x="956" y="204" width="64" height="16" rx="2" fill="#001391"/>
+    <text x="988" y="215" class="zone" text-anchor="middle" fill="#ffffff" style="fill:#ffffff">PROD</text>
+    <text x="1028" y="252" class="name" text-anchor="middle">Portal publicado</text>
+    <text x="1028" y="276" class="detail" text-anchor="middle">environment: github-pages</text>
+    <text x="1028" y="296" class="detail" text-anchor="middle">catálogo actualizado</text>
+    <text x="1028" y="328" class="tag" text-anchor="middle">DEPLOY</text>
+  </g>
+
+  <line x1="48" y1="468" x2="1152" y2="468" stroke="#bdd9e6"/>
+  <text x="48" y="492" class="zone">DISPARADORES</text>
+  <text x="160" y="492" class="detail">push a main · cambios en issues · ejecución manual · finalización correcta del escaneo completo</text>
+</svg>

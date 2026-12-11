@@ -1,0 +1,71 @@
+name: Skill Security Scan (Manual)
+
+# Ejecuta SkillSpector sobre las skills seleccionadas y genera el mismo
+# informe Markdown + SARIF que el scan completo semanal.
+
+on:
+  workflow_dispatch:
+    inputs:
+      skill_path:
+        description: 'Raíz a escanear. Dejar . para revisar todas las skills del repositorio.'
+        required: false
+        default: '.'
+        type: string
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  scan:
+    name: SkillSpector (manual)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install SkillSpector from NVIDIA GitHub
+        run: pip install "git+https://github.com/NVIDIA/skillspector.git@main"
+
+      - name: Scan skills and generate report
+        id: scan
+        continue-on-error: true
+        env:
+          SKILLS_ROOT: ${{ inputs.skill_path }}
+        run: |
+          python .github/scripts/skillspector_scan.py \
+            --all \
+            --root "${SKILLS_ROOT:-.}" \
+            --threshold 50 \
+            --output-md skillspector-report.md \
+            --output-sarif skillspector.sarif
+
+      - name: Publish summary
+        if: always()
+        run: cat skillspector-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: skillspector-manual-report
+          path: |
+            skillspector-report.md
+            skillspector.sarif
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Upload SARIF to code scanning
+        if: always() && hashFiles('skillspector.sarif') != ''
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: skillspector.sarif
+          category: skillspector-manual

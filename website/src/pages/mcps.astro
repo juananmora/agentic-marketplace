@@ -1,0 +1,45 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import PageHeader from "../components/PageHeader.astro";
+import ContributeCTA from "../components/ContributeCTA.astro";
+import BackToTop from "../components/BackToTop.astro";
+import mcpsData from "../../public/data/mcps.json";
+import { repositoryFileUrl } from "../config/catalog";
+
+const items = mcpsData.items;
+---
+
+<StarlightPage frontmatter={{ title: "Servidores MCP", description: "Servidores Model Context Protocol declarados por los plugins del repositorio", template: "splash", prev: false, next: false, editUrl: false }}>
+  <div id="main-content" class="listing-cards-page">
+    <PageHeader title="Servidores MCP" description="Servidores Model Context Protocol declarados por los plugins del repositorio" icon="plug" />
+    <div class="page-content">
+      <div class="container">
+        <div class="resource-list mcp-list" role="list">
+          {items.length === 0 ? <div class="empty-state"><h3>No se encontraron servidores MCP</h3><p>Ningún plugin declara actualmente un servidor MCP.</p></div> : items.map((item) => (
+            <div class="resource-item mcp-item" role="listitem">
+              <div class="resource-info">
+                <a class="resource-title" href={`/mcp/${item.id}/`}>{item.title}</a>
+                <div class="resource-description">{item.description}</div>
+                <div class="resource-meta">
+                  <span class="resource-tag">{item.type}</span>
+                  <span class="resource-tag">plugin: {item.plugin}</span>
+                </div>
+              </div>
+              <div class="resource-actions">
+                <a class="btn btn-secondary btn-small" href={repositoryFileUrl(item.path)} target="_blank" rel="noopener">Código fuente</a>
+              </div>
+            </div>
+          ))}
+        </div>
+        <ContributeCTA resourceType="mcps" />
+      </div>
+    </div>
+  </div>
+  <BackToTop />
+</StarlightPage>
+
+<style>
+  .mcp-item { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .mcp-item .resource-info { min-width: 0; }
+  @media (max-width: 640px) { .mcp-item { align-items: flex-start; flex-direction: column; } }
+</style>

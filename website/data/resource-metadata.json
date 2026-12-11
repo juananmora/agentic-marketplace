@@ -1,0 +1,1165 @@
+{
+  "version": 1,
+  "status": "Datos iniciales estimados; requieren validación por los responsables de cada recurso.",
+  "defaults": {
+    "version": "1.0.0",
+    "actionLevel": null,
+    "level": null,
+    "sdlcPhases": [],
+    "environments": [],
+    "usageScope": "Global",
+    "audience": [],
+    "impact": null,
+    "sensitiveDataLevel": "Uso Interno",
+    "architecture": null,
+    "supportedArchitectures": [],
+    "transversalCapability": null,
+    "owner": null,
+    "validationStatus": "Estimado",
+    "reviewedAt": null,
+    "score": null
+  },
+  "agents": {
+    "ada_hammurabi_assistant": {
+      "version": "0.1.0",
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "ADA",
+      "owner": "Equipo ADA",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos ADA de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "ada_kirby_assistant": {
+      "version": "1.1.0",
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "ADA",
+      "owner": "Equipo ADA",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos ADA de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "apx_bitacora": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "APX",
+      "owner": "Equipo APX",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Documentación"
+      ],
+      "environments": [
+        "Copilot",
+        "Codex"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos APX de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "apx_code_generator": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "APX",
+      "owner": "Equipo APX",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos APX de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "apx_construction": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "APX",
+      "owner": "Equipo APX",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot",
+        "Codex"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos APX de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "apx_dtos_generate": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "APX",
+      "owner": "Equipo APX",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot",
+        "Codex"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos APX de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "apx_exception_handler": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "APX",
+      "owner": "Equipo APX",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos APX de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "apx_functional_test": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "APX",
+      "owner": "Equipo APX",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Testing"
+      ],
+      "environments": [
+        "Copilot",
+        "Codex"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos APX de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "aso_apx_unit_test": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "ASO",
+      "owner": "Equipo ASO",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Testing"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos ASO de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "aso_backend_adapter": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "ASO",
+      "owner": "Equipo ASO",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Análisis"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos ASO de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "aso_business_logic_generator": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "ASO",
+      "owner": "Equipo ASO",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos ASO de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "aso_dependency_configurator": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "ASO",
+      "owner": "Equipo ASO",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos ASO de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "aso_functional_test_generator": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "ASO",
+      "owner": "Equipo ASO",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Testing"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos ASO de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "aso_mapper_generator": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "ASO",
+      "owner": "Equipo ASO",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos ASO de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "cells_branch_navigation_developer": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "CELLS",
+      "owner": "Equipo Cells",
+      "actionLevel": "BU",
+      "level": "Bronce",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos Cells de desarrollo"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 70
+    },
+    "cells_branch_service_dm_generator": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "CELLS",
+      "owner": "Equipo Cells",
+      "actionLevel": "BU",
+      "level": "Bronce",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos Cells de desarrollo"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 70
+    },
+    "cells_navigation_developer": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "CELLS",
+      "owner": "Equipo Cells",
+      "actionLevel": "BU",
+      "level": "Bronce",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos Cells de desarrollo"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 70
+    },
+    "cells_service_dm_generator": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "CELLS",
+      "owner": "Equipo Cells",
+      "actionLevel": "BU",
+      "level": "Bronce",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos Cells de desarrollo"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 70
+    },
+    "doc_generator": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "Transversal",
+      "owner": "Equipo Enablement",
+      "actionLevel": "Enterprise",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Documentación"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos de desarrollo, arquitectura y documentación"
+      ],
+      "impact": {
+        "minUsers": 501,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "lra_bitacora": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "LRA",
+      "owner": "Equipo LRA",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Documentación"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos LRA de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "lra_business_logic": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "LRA",
+      "owner": "Equipo LRA",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos LRA de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "lra_client_impl": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "LRA",
+      "owner": "Equipo LRA",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos LRA de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "lra_event_publisher": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "LRA",
+      "owner": "Equipo LRA",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos LRA de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "lra_functional_test_generator": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "LRA",
+      "owner": "Equipo LRA",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Testing"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos LRA de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "lra_mapstruct_mapper": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "LRA",
+      "owner": "Equipo LRA",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos LRA de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "lra_operation_builder": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "LRA",
+      "owner": "Equipo LRA",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos LRA de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "lra_properties_manager": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "LRA",
+      "owner": "Equipo LRA",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos LRA de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "lra_query_manager": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "LRA",
+      "owner": "Equipo LRA",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos LRA de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "lrba-bitacora": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "LRBA",
+      "owner": "Equipo LRBA",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Documentación"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos LRBA de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "lrba-construction": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "LRBA",
+      "owner": "Equipo LRBA",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos LRBA de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "lrba-modifier": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "LRBA",
+      "owner": "Equipo LRBA",
+      "actionLevel": "BU",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos LRBA de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "python_expert": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "Python",
+      "owner": "Comunidad Python",
+      "actionLevel": "Enterprise",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos de desarrollo Python y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 501,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "python_senior_architect": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "Python",
+      "owner": "Comunidad Python",
+      "actionLevel": "Enterprise",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos de desarrollo Python y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 501,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "security_fix_recomendations": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "Seguridad",
+      "supportedArchitectures": [
+        "APX",
+        "ASO",
+        "CELLS"
+      ],
+      "transversalCapability": "Recomendaciones",
+      "owner": "Equipo de Seguridad",
+      "actionLevel": "Enterprise",
+      "level": "Oro",
+      "sdlcPhases": [
+        "Análisis"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos de desarrollo, arquitectura y seguridad"
+      ],
+      "impact": {
+        "minUsers": 501,
+        "maxUsers": 5000
+      },
+      "score": 90
+    },
+    "security_remediator": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "Seguridad",
+      "supportedArchitectures": [
+        "APX",
+        "ASO",
+        "CELLS"
+      ],
+      "transversalCapability": "Remediación",
+      "owner": "Equipo de Seguridad",
+      "actionLevel": "Enterprise",
+      "level": "Oro",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos de desarrollo, arquitectura y seguridad"
+      ],
+      "impact": {
+        "minUsers": 501,
+        "maxUsers": 5000
+      },
+      "score": 90
+    },
+    "security_reviewer": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "Seguridad",
+      "supportedArchitectures": [
+        "APX",
+        "ASO",
+        "CELLS"
+      ],
+      "transversalCapability": "Revisión",
+      "owner": "Equipo de Seguridad",
+      "actionLevel": "Enterprise",
+      "level": "Oro",
+      "sdlcPhases": [
+        "Análisis"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos de desarrollo, arquitectura y seguridad"
+      ],
+      "impact": {
+        "minUsers": 501,
+        "maxUsers": 5000
+      },
+      "score": 90
+    },
+    "speckit.specify": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "Transversal",
+      "supportedArchitectures": [
+        "APX",
+        "ASO",
+        "LRA",
+        "LRBA",
+        "CELLS",
+        "ADA"
+      ],
+      "transversalCapability": "Especificación",
+      "owner": "Equipo de Arquitectura",
+      "actionLevel": "Enterprise",
+      "level": "Oro",
+      "sdlcPhases": [
+        "Especificación"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos de desarrollo, producto y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 501,
+        "maxUsers": 5000
+      },
+      "validationStatus": "Estimado",
+      "reviewedAt": "2026-08-24",
+      "score": 100
+    },
+    "sonar-rules": {
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "Seguridad",
+      "supportedArchitectures": [
+        "APX",
+        "ASO",
+        "LRA",
+        "LRBA"
+      ],
+      "transversalCapability": "Calidad Sonar",
+      "owner": "Equipo de Seguridad",
+      "actionLevel": "Enterprise",
+      "level": "Oro",
+      "sdlcPhases": [
+        "Análisis"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos de desarrollo, arquitectura y seguridad"
+      ],
+      "impact": {
+        "minUsers": 501,
+        "maxUsers": 5000
+      },
+      "score": 90
+    },
+    "browser_debugger": {
+      "version": "1.0.0",
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "Transversal",
+      "owner": "Equipo de Plataforma de IA",
+      "actionLevel": "Enterprise",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Testing"
+      ],
+      "environments": [
+        "Codex"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos de desarrollo, testing y experiencia de usuario"
+      ],
+      "impact": {
+        "minUsers": 1,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "code_mapper": {
+      "version": "1.0.0",
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "Transversal",
+      "owner": "Equipo de Plataforma de IA",
+      "actionLevel": "Enterprise",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Análisis"
+      ],
+      "environments": [
+        "Codex"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 1,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "docs_researcher": {
+      "version": "1.0.0",
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "Transversal",
+      "owner": "Equipo de Plataforma de IA",
+      "actionLevel": "Enterprise",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Documentación"
+      ],
+      "environments": [
+        "Codex"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos de desarrollo, documentación y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 1,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "pr_explorer": {
+      "version": "1.0.0",
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "Transversal",
+      "owner": "Equipo de Plataforma de IA",
+      "actionLevel": "Enterprise",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Análisis"
+      ],
+      "environments": [
+        "Codex"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos de desarrollo y revisión de código"
+      ],
+      "impact": {
+        "minUsers": 1,
+        "maxUsers": 5000
+      },
+      "score": 80
+    },
+    "reviewer": {
+      "version": "1.0.0",
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "Transversal",
+      "transversalCapability": "Revisión",
+      "owner": "Equipo de Plataforma de IA",
+      "actionLevel": "Enterprise",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Testing"
+      ],
+      "environments": [
+        "Codex"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos de desarrollo, seguridad y calidad"
+      ],
+      "impact": {
+        "minUsers": 1,
+        "maxUsers": 5000
+      },
+      "score": 80
+    }
+  },
+  "skills": {
+    "skills/ai-team-orchestration": {
+      "version": "1.0.0",
+      "sensitiveDataLevel": "Uso Interno",
+      "architecture": "Transversal",
+      "supportedArchitectures": [
+        "APX",
+        "ASO",
+        "LRA",
+        "LRBA",
+        "CELLS",
+        "ADA",
+        "Python",
+        "Seguridad"
+      ],
+      "transversalCapability": "Revisión",
+      "owner": "Equipo GenAI Developer Experience",
+      "actionLevel": "Enterprise",
+      "level": "Oro",
+      "sdlcPhases": [
+        "Especificación",
+        "Análisis",
+        "Diseño",
+        "Construcción",
+        "Testing",
+        "Documentación"
+      ],
+      "environments": [
+        "Copilot",
+        "Codex"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos de producto, desarrollo, arquitectura y calidad"
+      ],
+      "impact": {
+        "minUsers": 51,
+        "maxUsers": 5000
+      },
+      "validationStatus": "Estimado",
+      "reviewedAt": "2026-09-03",
+      "score": 97,
+      "securityRiskScore": 3,
+      "scoreSource": "SkillSpector"
+    },
+    "plugins/jon-plugin/skills/caveman": {
+      "version": "0.1.0",
+      "sensitiveDataLevel": "Uso Interno",
+      "actionLevel": "Enterprise",
+      "level": "Bronce",
+      "sdlcPhases": [
+        "Construcción"
+      ],
+      "environments": [
+        "Copilot",
+        "Codex"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos de desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 501,
+        "maxUsers": 5000
+      },
+      "score": 100,
+      "securityRiskScore": 0,
+      "scoreSource": "SkillSpector"
+    },
+    "plugins/jon-plugin/skills/make-repo-contribution": {
+      "version": "1.1.0",
+      "sensitiveDataLevel": "Uso Interno",
+      "actionLevel": "Enterprise",
+      "level": "Plata",
+      "sdlcPhases": [
+        "Análisis",
+        "Construcción",
+        "Documentación"
+      ],
+      "environments": [
+        "Copilot"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Personas contribuidoras y mantenedoras de repositorios"
+      ],
+      "impact": {
+        "minUsers": 501,
+        "maxUsers": 5000
+      },
+      "score": 87,
+      "securityRiskScore": 13,
+      "scoreSource": "SkillSpector"
+    },
+    "plugins/migrate-agent-plugin/skills/migrate-agent-plugin": {
+      "version": "2.0.0",
+      "sensitiveDataLevel": "Uso Interno",
+      "actionLevel": "Enterprise",
+      "level": "Oro",
+      "sdlcPhases": [
+        "Análisis",
+        "Diseño",
+        "Construcción",
+        "Testing"
+      ],
+      "environments": [
+        "Copilot",
+        "Codex"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos de plataforma, desarrollo y arquitectura"
+      ],
+      "impact": {
+        "minUsers": 501,
+        "maxUsers": 5000
+      },
+      "score": 92,
+      "securityRiskScore": 8,
+      "scoreSource": "SkillSpector"
+    },
+    "plugins/migrate-agent-plugin/skills/skill-creator": {
+      "version": "1.0.0",
+      "sensitiveDataLevel": "Uso Interno",
+      "actionLevel": "Enterprise",
+      "level": "Oro",
+      "sdlcPhases": [
+        "Construcción",
+        "Testing"
+      ],
+      "environments": [
+        "Copilot",
+        "Codex"
+      ],
+      "usageScope": "Global",
+      "audience": [
+        "Equipos que crean y mantienen skills"
+      ],
+      "impact": {
+        "minUsers": 1,
+        "maxUsers": 5000
+      },
+      "score": 0,
+      "securityRiskScore": 100,
+      "scoreSource": "SkillSpector"
+    }
+  }
+}

@@ -1,0 +1,1249 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import agentsData from '../../public/data/agents.json';
+import sdlcTaxonomy from '../../data/sdlc-taxonomy.json';
+import BackToTop from '../components/BackToTop.astro';
+import MatrixEnvironmentLogos from '../components/MatrixEnvironmentLogos.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+interface AgentItem {
+  id: string;
+  title: string;
+  description?: string;
+  governance?: {
+    sdlcPhases?: string[];
+    architecture?: string | null;
+    supportedArchitectures?: string[];
+    transversalCapability?: string | null;
+    owner?: string | null;
+    validationStatus?: string;
+    reviewedAt?: string | null;
+    level?: string | null;
+    environments?: string[];
+    score?: number | null;
+  };
+}
+
+const architectureDefinitions = sdlcTaxonomy.architectures.filter(
+  ({ key, includeInMatrix }) => includeInMatrix || key === 'Transversal'
+);
+
+const agents = agentsData.items as AgentItem[];
+const architectures = architectureDefinitions.map((definition) => ({
+  ...definition,
+  agents: agents.filter(
+    (agent) =>
+      agent.governance?.architecture === definition.key ||
+      agent.governance?.supportedArchitectures?.includes(definition.key)
+  ),
+}));
+
+const canonicalPhaseOrder = sdlcTaxonomy.phases;
+const discoveredPhases = new Set(
+  architectures.flatMap(({ agents: architectureAgents }) =>
+    architectureAgents.flatMap((agent) => agent.governance?.sdlcPhases ?? [])
+  )
+);
+const phases = [
+  ...canonicalPhaseOrder,
+  ...[...discoveredPhases]
+    .filter((phase) => !canonicalPhaseOrder.includes(phase))
+    .sort((left, right) => left.localeCompare(right, 'es')),
+];
+
+const coverage = architectures.map((architecture) => ({
+  ...architecture,
+  cells: phases.map((phase) => ({
+    phase,
+    agents: architecture.agents.filter((agent) =>
+      agent.governance?.sdlcPhases?.includes(phase)
+    ),
+  })),
+}));
+
+const transversalCapabilities = sdlcTaxonomy.transversalCapabilities;
+const transversalAgents = agents.filter((agent) => agent.governance?.transversalCapability);
+const transversalCoverage = architectures.map((architecture) => ({
+  ...architecture,
+  capabilities: transversalCapabilities.map((capability) => ({
+    capability,
+    agents: transversalAgents.filter((agent) =>
+      agent.governance?.transversalCapability === capability &&
+      agent.governance?.supportedArchitectures?.includes(architecture.key)
+    ),
+  })),
+}));
+
+const coveredCells = coverage.reduce(
+  (total, architecture) =>
+    total + architecture.cells.filter((cell) => cell.agents.length > 0).length,
+  0
+);
+const totalCells = architectures.length * phases.length;
+const coveragePercentage = totalCells
+  ? Math.round((coveredCells / totalCells) * 100)
+  : 0;
+const matrixAgents = agents.length;
+
+const levels = [...new Set(architectures.flatMap(({ agents }) => agents.map((agent) => agent.governance?.level).filter(Boolean)))];
+const environments = [...new Set(architectures.flatMap(({ agents }) => agents.flatMap((agent) => agent.governance?.environments ?? [])))];
+
+function agentLabel(agent: AgentItem, architecture: string) {
+  return agent.id.replace(new RegExp(`^${architecture}[_-]`, 'i'), '').replace(/[_-]+/g, ' ');
+}
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Matriz SDLC',
+    description: 'Cobertura de agentes por arquitectura y fase del ciclo de vida',
+    template: 'splash',
+    prev: false,
+    next: false,
+    editUrl: false,
+  }}
+>
+  <div id="main-content" class="sdlc-page">
+    <PageHeader
+      title="Matriz SDLC"
+      description="Descubre qué agentes acompañan a cada arquitectura durante el ciclo de vida de desarrollo"
+      icon="workflow"
+    />
+
+    <main class="sdlc-content">
+      <div class="container">
+        <section class="sdlc-summary" aria-label="Resumen de cobertura SDLC">
+          <div>
+            <strong>{architectures.length}</strong>
+            <span>Arquitecturas</span>
+          </div>
+          <div>
+            <strong>{phases.length}</strong>
+            <span>Fases SDLC</span>
+          </div>
+          <div>
+            <strong>{matrixAgents}</strong>
+            <span>Agentes mapeados</span>
+          </div>
+          <div class="sdlc-summary__coverage">
+            <strong>{coveragePercentage}%</strong>
+            <span>Cobertura de matriz</span>
+            <meter min="0" max="100" value={coveragePercentage} aria-label={`Cobertura ${coveragePercentage}%`}>
+              {coveragePercentage}%
+            </meter>
+          </div>
+        </section>
+
+        <section class="analysis-controls" aria-labelledby="filters-heading">
+          <div class="controls-heading">
+            <div>
+              <span class="matrix-eyebrow">Explorar cobertura</span>
+              <h2 id="filters-heading">Filtros de análisis</h2>
+            </div>
+            <button id="reset-filters" class="secondary-action" type="button">Restablecer</button>
+          </div>
+          <div class="filter-grid">
+            <label>Arquitectura
+              <select id="architecture-filter">
+                <option value="">Todas</option>
+                {architectures.map(({ key, name }) => <option value={key}>{name}</option>)}
+              </select>
+            </label>
+            <label>Fase
+              <select id="phase-filter">
+                <option value="">Todas</option>
+                {phases.map((phase) => <option value={phase}>{phase}</option>)}
+              </select>
+            </label>
+            <label>Nivel
+              <select id="level-filter">
+                <option value="">Todos</option>
+                {levels.map((level) => <option value={level}>{level}</option>)}
+              </select>
+            </label>
+            <label>Entorno
+              <select id="environment-filter">
+                <option value="">Todos</option>
+                {environments.map((environment) => <option value={environment}>{environment}</option>)}
+              </select>
+            </label>
+            <label class="toggle-control">
+              <input id="gaps-filter" type="checkbox" />
+              <span>Solo arquitecturas con gaps</span>
+            </label>
+          </div>
+          <p id="filter-status" class="filter-status" aria-live="polite"></p>
+        </section>
+
+        <section id="matrix-panel" class="matrix-panel" aria-labelledby="matrix-heading">
+          <div class="matrix-panel__header">
+            <div>
+              <span class="matrix-eyebrow">Mapa de capacidades</span>
+              <h2 id="matrix-heading">Arquitectura × fase</h2>
+              <p>Cada agente aparece en su fase primaria declarada en <code>sdlcPhases</code>.</p>
+            </div>
+            <div class="matrix-legend" aria-label="Leyenda">
+              <span><i class="legend-dot legend-dot--covered"></i> Cobertura</span>
+              <span><i class="legend-dot legend-dot--multiple"></i> Cobertura múltiple</span>
+              <span><i class="legend-dot legend-dot--gap"></i> Gap</span>
+            </div>
+            <div class="export-actions">
+              <button id="export-csv" class="secondary-action" type="button">Exportar CSV</button>
+              <button id="export-image" class="primary-action" type="button">Exportar PNG</button>
+            </div>
+          </div>
+
+          <div class="matrix-scroll" role="region" aria-label="Matriz de cobertura SDLC" tabindex="0">
+            <table class="sdlc-matrix">
+              <caption>Agentes disponibles por arquitectura y fase SDLC</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="architecture-column">Arquitectura</th>
+                  {phases.map((phase, index) => (
+                    <th scope="col" data-phase={phase}>
+                      <span class="phase-index">0{index + 1}</span>
+                      <span>{phase}</span>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {coverage.map((architecture) => (
+                  <tr data-architecture={architecture.key}>
+                    <th scope="row" class="architecture-cell">
+                      <strong>{architecture.key}</strong>
+                      <span>{architecture.agents.length} agentes</span>
+                      <span class="architecture-governance">
+                        {architecture.agents[0]?.governance?.owner ?? 'Responsable pendiente'} · {architecture.agents[0]?.governance?.validationStatus ?? 'Sin validar'}
+                      </span>
+                    </th>
+                    {architecture.cells.map((cell) => (
+                      <td
+                        data-phase={cell.phase}
+                        class:list={[
+                          'coverage-cell',
+                          { 'coverage-cell--empty': cell.agents.length === 0 },
+                          { 'coverage-cell--multiple': cell.agents.length > 1 },
+                        ]}
+                      >
+                        {cell.agents.length ? (
+                          <div class="cell-agents">
+                            {cell.agents.map((agent) => (
+                              <a
+                                href={`/agent/${agent.id}/`}
+                                class="matrix-agent"
+                                data-agent-id={agent.id}
+                                data-agent-title={agent.title}
+                                data-level={agent.governance?.level ?? ''}
+                                data-environments={(agent.governance?.environments ?? []).join(',')}
+                                data-score={agent.governance?.score ?? ''}
+                                title={`${agent.title}: ${agent.description ?? ''}`}
+                              >
+                                <span>{agentLabel(agent, architecture.key)}</span>
+                                <small class:list={['agent-score', { 'agent-score--pending': agent.governance?.score == null }]}>
+                                  {agent.governance?.score == null ? 'Pendiente' : `${agent.governance.score}/100`}
+                                </small>
+                                <MatrixEnvironmentLogos environments={agent.governance?.environments} />
+                              </a>
+                            ))}
+                          </div>
+                        ) : (
+                          <span class="coverage-gap" aria-label={`Sin cobertura para ${architecture.key} en ${cell.phase}`}>
+                            Sin cobertura
+                          </span>
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p class="matrix-note">
+            La arquitectura y la cobertura proceden de metadatos explícitos del catálogo. Los filtros recalculan los gaps en tiempo real.
+          </p>
+        </section>
+
+        <section class="matrix-panel transversal-panel" aria-labelledby="transversal-heading">
+          <div class="matrix-panel__header">
+            <div>
+              <span class="matrix-eyebrow">Capacidades transversales</span>
+              <h2 id="transversal-heading">Seguridad y calidad por arquitectura</h2>
+              <p>La cobertura se basa en las tecnologías y flujos declarados por cada agente.</p>
+            </div>
+            <div class="matrix-legend" aria-label="Leyenda de cobertura transversal">
+              <span><i class="legend-dot legend-dot--covered"></i> Soporte explícito</span>
+              <span><i class="legend-dot legend-dot--gap"></i> Sin soporte declarado</span>
+            </div>
+          </div>
+
+          <div class="matrix-scroll transversal-scroll" role="region" aria-label="Cobertura transversal por arquitectura" tabindex="0">
+            <table class="sdlc-matrix transversal-matrix">
+              <caption>Agentes transversales de seguridad y calidad disponibles por arquitectura</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="architecture-column">Arquitectura</th>
+                  {transversalCapabilities.map((capability, index) => (
+                    <th scope="col">
+                      <span class="phase-index">0{index + 1}</span>
+                      <span>{capability}</span>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {transversalCoverage.map((architecture) => (
+                  <tr data-transversal-architecture={architecture.key}>
+                    <th scope="row" class="architecture-cell">
+                      <strong>{architecture.key}</strong>
+                    </th>
+                    {architecture.capabilities.map((cell) => (
+                      <td class:list={['coverage-cell', { 'coverage-cell--empty': cell.agents.length === 0 }]}>
+                        {cell.agents.length ? (
+                          <div class="cell-agents">
+                            {cell.agents.map((agent) => (
+                              <a href={`/agent/${agent.id}/`} class="matrix-agent" title={agent.description}>
+                                <span>{agent.title}</span>
+                                <small class="agent-score">{agent.governance?.score ?? 'Pendiente'}/100</small>
+                                <MatrixEnvironmentLogos environments={agent.governance?.environments} />
+                              </a>
+                            ))}
+                          </div>
+                        ) : (
+                          <span class="coverage-gap">Sin soporte declarado</span>
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="matrix-note">Los gaps indican que el agente no declara soporte para esa arquitectura; no implican ausencia de controles de seguridad en la plataforma.</p>
+        </section>
+
+        <section class="insight-grid" aria-label="Análisis por arquitectura">
+          <article class="insight-panel journey-panel">
+            <div class="insight-heading">
+              <div>
+                <span class="matrix-eyebrow">Vista de recorrido</span>
+                <h2>Journey por arquitectura</h2>
+              </div>
+              <label>Arquitectura
+                <select id="journey-architecture">
+                  {architectures.map(({ key, name }) => <option value={key}>{name}</option>)}
+                </select>
+              </label>
+            </div>
+            <div class="journeys">
+              {coverage.map((architecture, architectureIndex) => (
+                <div class="journey" data-journey={architecture.key} hidden={architectureIndex !== 0}>
+                  {architecture.cells.map((cell, phaseIndex) => (
+                    <div class:list={['journey-step', { 'journey-step--gap': cell.agents.length === 0 }]}>
+                      <span class="phase-index">0{phaseIndex + 1}</span>
+                      <h3>{cell.phase}</h3>
+                      <strong>{cell.agents.length ? `${cell.agents.length} ${cell.agents.length === 1 ? 'agente' : 'agentes'}` : 'Gap'}</strong>
+                      <p>{cell.agents.length ? cell.agents.map((agent) => agentLabel(agent, architecture.key)).join(', ') : 'Sin capacidad declarada'}</p>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </article>
+
+          <article class="insight-panel comparison-panel">
+            <div class="insight-heading">
+              <div>
+                <span class="matrix-eyebrow">Comparador</span>
+                <h2>Arquitectura frente a arquitectura</h2>
+              </div>
+              <div class="compare-selectors">
+                <label>Primera<select id="compare-left">{architectures.map(({ key }) => <option value={key}>{key}</option>)}</select></label>
+                <label>Segunda<select id="compare-right">{architectures.map(({ key }, index) => <option value={key} selected={index === 1}>{key}</option>)}</select></label>
+              </div>
+            </div>
+            <div id="comparison-result" class="comparison-result" aria-live="polite"></div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <BackToTop />
+</StarlightPage>
+
+<script is:inline>
+  const matrixRows = [...document.querySelectorAll('#matrix-panel .sdlc-matrix tbody tr')];
+  const phaseHeaders = [...document.querySelectorAll('#matrix-panel .sdlc-matrix thead th[data-phase]')];
+  const architectureFilter = document.querySelector('#architecture-filter');
+  const phaseFilter = document.querySelector('#phase-filter');
+  const levelFilter = document.querySelector('#level-filter');
+  const environmentFilter = document.querySelector('#environment-filter');
+  const gapsFilter = document.querySelector('#gaps-filter');
+  const filterStatus = document.querySelector('#filter-status');
+
+  function getVisibleState() {
+    const rows = matrixRows.filter((row) => !row.hidden).map((row) => ({
+      architecture: row.dataset.architecture,
+      cells: [...row.querySelectorAll('td[data-phase]')]
+        .filter((cell) => !cell.hidden)
+        .map((cell) => ({
+          phase: cell.dataset.phase,
+          agents: [...cell.querySelectorAll('.matrix-agent')]
+            .filter((agent) => !agent.hidden)
+            .map((agent) => ({
+              id: agent.dataset.agentId,
+              title: agent.dataset.agentTitle,
+              score: agent.dataset.score,
+            })),
+        })),
+    }));
+    const phases = phaseHeaders.filter((header) => !header.hidden).map((header) => header.dataset.phase);
+    return { rows, phases };
+  }
+
+  function applyFilters() {
+    const architecture = architectureFilter.value;
+    const phase = phaseFilter.value;
+    const level = levelFilter.value;
+    const environment = environmentFilter.value;
+    const onlyGaps = gapsFilter.checked;
+
+    phaseHeaders.forEach((header) => { header.hidden = Boolean(phase && header.dataset.phase !== phase); });
+    let visibleAgents = 0;
+    let visibleGaps = 0;
+
+    matrixRows.forEach((row) => {
+      let rowGaps = 0;
+      let rowAgents = 0;
+      [...row.querySelectorAll('td[data-phase]')].forEach((cell) => {
+        const phaseVisible = !phase || cell.dataset.phase === phase;
+        cell.hidden = !phaseVisible;
+        if (!phaseVisible) return;
+
+        const links = [...cell.querySelectorAll('.matrix-agent')];
+        links.forEach((link) => {
+          const environments = (link.dataset.environments || '').split(',');
+          const matches = (!level || link.dataset.level === level) && (!environment || environments.includes(environment));
+          link.hidden = !matches;
+        });
+        const count = links.filter((link) => !link.hidden).length;
+        cell.classList.toggle('coverage-cell--filtered-empty', count === 0);
+        cell.dataset.visibleCount = String(count);
+        rowAgents += count;
+        if (count === 0) rowGaps += 1;
+      });
+
+      const architectureVisible = !architecture || row.dataset.architecture === architecture;
+      row.hidden = !architectureVisible || (onlyGaps && rowGaps === 0);
+      if (!row.hidden) {
+        visibleAgents += rowAgents;
+        visibleGaps += rowGaps;
+      }
+    });
+
+    document.querySelectorAll('[data-transversal-architecture]').forEach((row) => {
+      row.hidden = Boolean(architecture && row.dataset.transversalArchitecture !== architecture);
+    });
+
+    const visibleRows = matrixRows.filter((row) => !row.hidden).length;
+    filterStatus.textContent = `${visibleRows} arquitecturas · ${visibleAgents} relaciones agente-fase · ${visibleGaps} gaps`;
+  }
+
+  [architectureFilter, phaseFilter, levelFilter, environmentFilter, gapsFilter].forEach((control) => {
+    control.addEventListener('change', applyFilters);
+  });
+
+  document.querySelector('#reset-filters').addEventListener('click', () => {
+    [architectureFilter, phaseFilter, levelFilter, environmentFilter].forEach((control) => { control.value = ''; });
+    gapsFilter.checked = false;
+    applyFilters();
+  });
+
+  const journeySelect = document.querySelector('#journey-architecture');
+  journeySelect.addEventListener('change', () => {
+    document.querySelectorAll('[data-journey]').forEach((journey) => {
+      journey.hidden = journey.dataset.journey !== journeySelect.value;
+    });
+  });
+
+  const compareLeft = document.querySelector('#compare-left');
+  const compareRight = document.querySelector('#compare-right');
+  const comparisonResult = document.querySelector('#comparison-result');
+
+  function architectureSummary(key) {
+    const row = matrixRows.find((candidate) => candidate.dataset.architecture === key);
+    const links = [...row.querySelectorAll('.matrix-agent')];
+    const uniqueAgents = new Map(links.map((link) => [link.dataset.agentId, link]));
+    const scores = [...uniqueAgents.values()].map((link) => Number(link.dataset.score)).filter(Number.isFinite);
+    const covered = [...row.querySelectorAll('td[data-phase]')].filter((cell) => cell.querySelector('.matrix-agent')).length;
+    return {
+      key,
+      agents: uniqueAgents.size,
+      covered,
+      gaps: phaseHeaders.length - covered,
+      score: scores.length ? Math.round(scores.reduce((total, score) => total + score, 0) / scores.length) : null,
+    };
+  }
+
+  function renderComparison() {
+    comparisonResult.replaceChildren();
+    [architectureSummary(compareLeft.value), architectureSummary(compareRight.value)].forEach((summary) => {
+      const column = document.createElement('div');
+      column.className = 'comparison-column';
+      const title = document.createElement('h3');
+      title.textContent = summary.key;
+      column.append(title);
+      [['Agentes', summary.agents], ['Fases cubiertas', `${summary.covered}/${phaseHeaders.length}`], ['Gaps', summary.gaps], ['Score medio', summary.score === null ? 'Pendiente' : `${summary.score}/100`]].forEach(([label, value]) => {
+        const metric = document.createElement('div');
+        metric.innerHTML = `<span>${label}</span><strong>${value}</strong>`;
+        column.append(metric);
+      });
+      comparisonResult.append(column);
+    });
+  }
+
+  [compareLeft, compareRight].forEach((select) => select.addEventListener('change', renderComparison));
+
+  function downloadBlob(blob, filename) {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+
+  document.querySelector('#export-csv').addEventListener('click', () => {
+    const { rows } = getVisibleState();
+    const csvRows = [['Arquitectura', 'Fase', 'Agente', 'ID', 'Score']];
+    rows.forEach((row) => row.cells.forEach((cell) => {
+      if (!cell.agents.length) csvRows.push([row.architecture, cell.phase, 'Sin cobertura', '', '']);
+      cell.agents.forEach((agent) => csvRows.push([row.architecture, cell.phase, agent.title, agent.id, agent.score]));
+    }));
+    const escape = (value) => `"${String(value ?? '').replaceAll('"', '""')}"`;
+    downloadBlob(new Blob([`\uFEFF${csvRows.map((row) => row.map(escape).join(',')).join('\r\n')}`], { type: 'text/csv;charset=utf-8' }), 'matriz-sdlc.csv');
+  });
+
+  document.querySelector('#export-image').addEventListener('click', () => {
+    const { rows, phases } = getVisibleState();
+    const columnWidth = 210;
+    const architectureWidth = 150;
+    const rowHeight = 90;
+    const headerHeight = 96;
+    const canvas = document.createElement('canvas');
+    canvas.width = architectureWidth + phases.length * columnWidth;
+    canvas.height = headerHeight + Math.max(rows.length, 1) * rowHeight;
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#ffffff';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.fillStyle = '#001391';
+    context.fillRect(0, 0, canvas.width, 48);
+    context.fillStyle = '#ffffff';
+    context.font = '700 20px sans-serif';
+    context.fillText('Matriz SDLC', 18, 31);
+    context.fillStyle = '#edf3f6';
+    context.fillRect(0, 48, canvas.width, 48);
+    context.fillStyle = '#233f52';
+    context.font = '700 13px sans-serif';
+    context.fillText('ARQUITECTURA', 14, 78);
+    phases.forEach((phase, index) => context.fillText(phase.toUpperCase(), architectureWidth + index * columnWidth + 14, 78));
+    rows.forEach((row, rowIndex) => {
+      const top = headerHeight + rowIndex * rowHeight;
+      context.fillStyle = rowIndex % 2 ? '#f7f9fa' : '#ffffff';
+      context.fillRect(0, top, canvas.width, rowHeight);
+      context.fillStyle = '#001391';
+      context.font = '700 17px sans-serif';
+      context.fillText(row.architecture, 14, top + 34);
+      row.cells.forEach((cell) => {
+        const columnIndex = phases.indexOf(cell.phase);
+        if (columnIndex < 0) return;
+        const left = architectureWidth + columnIndex * columnWidth;
+        context.strokeStyle = '#dbe4e9';
+        context.strokeRect(left, top, columnWidth, rowHeight);
+        context.fillStyle = cell.agents.length ? '#12364d' : '#8296a1';
+        context.font = '700 13px sans-serif';
+        context.fillText(cell.agents.length ? `${cell.agents.length} agente${cell.agents.length === 1 ? '' : 's'}` : 'Sin cobertura', left + 14, top + 30);
+        context.fillStyle = '#526b7b';
+        context.font = '12px sans-serif';
+        const scoreValues = cell.agents.map((agent) => Number(agent.score)).filter(Number.isFinite);
+        if (scoreValues.length) context.fillText(`Score medio ${Math.round(scoreValues.reduce((sum, score) => sum + score, 0) / scoreValues.length)}/100`, left + 14, top + 53);
+      });
+    });
+    canvas.toBlob((blob) => { if (blob) downloadBlob(blob, 'matriz-sdlc.png'); }, 'image/png');
+  });
+
+  applyFilters();
+  renderComparison();
+</script>
+
+<style>
+  .sdlc-content {
+    padding: 2rem max(1rem, calc((100% - 1280px) / 2)) 4rem;
+    background: #f4f7f8;
+  }
+
+  .sdlc-content .container {
+    width: 100%;
+    max-width: 1280px;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .sdlc-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(130px, 0.75fr)) minmax(220px, 1.5fr);
+    margin-bottom: 1.25rem;
+    gap: 0.75rem;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .sdlc-summary > div {
+    display: flex;
+    min-height: 88px;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin-top: 0;
+    padding: 1rem 1.2rem;
+    background: #ffffff;
+    border: 0;
+    border-radius: 14px;
+  }
+
+  .sdlc-summary > div:last-child {
+    background: var(--bbva-core-blue);
+    border-right: 0;
+  }
+
+  .sdlc-summary > div:last-child strong {
+    color: #ffffff;
+  }
+
+  .sdlc-summary > div:last-child span {
+    color: #d9efff;
+  }
+
+  .sdlc-summary strong {
+    color: #001391;
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
+    line-height: 1;
+  }
+
+  .sdlc-summary span {
+    margin-top: 0.35rem;
+    color: #526b7b;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .sdlc-summary meter {
+    width: 100%;
+    height: 5px;
+    margin-top: 0.65rem;
+    border: 0;
+    background: #dce6eb;
+  }
+
+  .sdlc-summary meter::-webkit-meter-bar {
+    background: #dce6eb;
+    border: 0;
+    border-radius: 4px;
+  }
+
+  .sdlc-summary meter::-webkit-meter-optimum-value {
+    background: #028484;
+    border-radius: 4px;
+  }
+
+  .sdlc-summary meter::-moz-meter-bar {
+    background: #028484;
+    border-radius: 4px;
+  }
+
+  .analysis-controls,
+  .insight-panel {
+    margin-bottom: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    background: #ffffff;
+    border: 0;
+    border-radius: 14px;
+    box-shadow: none;
+  }
+
+  .controls-heading,
+  .insight-heading,
+  .compare-selectors,
+  .export-actions {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .analysis-controls h2,
+  .insight-panel h2 {
+    margin: 0.15rem 0 0;
+    color: #070e46;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+  }
+
+  .filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.8rem;
+    margin-top: 1rem;
+  }
+
+  .filter-grid label,
+  .insight-heading label {
+    color: #526b7b;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .filter-grid > label {
+    margin-top: 0;
+  }
+
+  .insight-grid > .insight-panel,
+  .compare-selectors > label,
+  .export-actions > button {
+    margin-top: 0;
+  }
+
+  .comparison-result > :global(.comparison-column) {
+    margin-top: 0;
+  }
+
+  select {
+    width: 100%;
+    min-height: 38px;
+    margin-top: 0.3rem;
+    padding: 0.45rem 2rem 0.45rem 0.65rem;
+    color: #12364d;
+    background: #ffffff;
+    border: 1px solid #b7c9d3;
+    border-radius: 4px;
+    font: inherit;
+    text-transform: none;
+  }
+
+  .toggle-control {
+    display: flex;
+    min-height: 38px;
+    align-items: center;
+    align-self: end;
+    gap: 0.55rem;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid #b7c9d3;
+    border-radius: 4px;
+  }
+
+  .toggle-control input {
+    width: 18px;
+    height: 18px;
+    accent-color: #001391;
+  }
+
+  .primary-action,
+  .secondary-action {
+    min-height: 36px;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid #001391;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .primary-action { color: #ffffff; background: #001391; }
+  .secondary-action { color: #001391; background: #ffffff; }
+  .filter-status { min-height: 1.2rem; margin: 0.75rem 0 0; color: #526b7b; font-size: 0.72rem; }
+
+  .matrix-panel {
+    min-width: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 0;
+    border-radius: 14px;
+    box-shadow: none;
+  }
+
+  .matrix-panel__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.35rem 1.5rem 1.15rem;
+    color: #ffffff;
+    background: var(--bbva-core-blue);
+    border-bottom: 0;
+    flex-wrap: wrap;
+  }
+
+  .matrix-eyebrow,
+  .phase-index {
+    color: #0072c8;
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .matrix-panel__header .matrix-eyebrow {
+    display: inline-flex;
+    padding: 0.2rem 0.65rem;
+    color: #001391;
+    background: #85c8ff;
+    border-radius: 999px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .matrix-panel h2 {
+    margin: 0.15rem 0 0.25rem;
+    color: #070e46;
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+  }
+
+  .matrix-panel__header h2 {
+    color: #ffffff;
+  }
+
+  .matrix-panel__header p,
+  .matrix-note {
+    margin: 0;
+    color: #526b7b;
+    font-size: 0.76rem;
+  }
+
+  .matrix-panel__header p,
+  .matrix-panel__header .matrix-legend {
+    color: #d9efff;
+  }
+
+  .transversal-panel {
+    margin-top: 1.25rem;
+  }
+
+  .transversal-scroll {
+    max-height: none;
+  }
+
+  .transversal-scroll > .transversal-matrix {
+    min-width: 760px;
+  }
+
+  .transversal-matrix .architecture-cell {
+    vertical-align: middle;
+  }
+
+  .matrix-panel__header code {
+    color: #001391;
+    background: #85c8ff;
+    border-radius: 3px;
+    padding: 0.1rem 0.3rem;
+  }
+
+  .matrix-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem 1rem;
+    color: #526b7b;
+    font-size: 0.68rem;
+    white-space: nowrap;
+  }
+
+  .matrix-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #028484;
+  }
+
+  .legend-dot--multiple {
+    background: #0072c8;
+  }
+
+  .legend-dot--gap {
+    background: #c8d4da;
+  }
+
+  .matrix-scroll {
+    max-height: min(64vh, 700px);
+    overflow: auto;
+    scrollbar-color: #9ab7c5 transparent;
+  }
+
+  .matrix-scroll:focus-visible {
+    outline: 3px solid #49a5e6;
+    outline-offset: -3px;
+  }
+
+  .sdlc-matrix {
+    display: table;
+    width: 100%;
+    min-width: 1080px;
+    overflow: visible;
+    border-spacing: 0;
+    table-layout: fixed;
+  }
+
+  .sdlc-matrix caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .sdlc-matrix th,
+  .sdlc-matrix td {
+    border-right: 1px solid #e1e8ec;
+    border-bottom: 1px solid #e1e8ec;
+    vertical-align: top;
+  }
+
+  .sdlc-matrix tr:last-child th,
+  .sdlc-matrix tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .sdlc-matrix tr > :last-child {
+    border-right: 0;
+  }
+
+  .sdlc-matrix thead th {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    height: 70px;
+    padding: 0.8rem 0.75rem;
+    color: #ffffff;
+    background: #001391;
+    font-size: 0.78rem;
+    text-align: left;
+  }
+
+  .sdlc-matrix thead th span {
+    display: block;
+  }
+
+  .sdlc-matrix thead .phase-index {
+    color: #ffffff;
+  }
+
+  .sdlc-matrix .architecture-column,
+  .architecture-cell {
+    position: sticky;
+    left: 0;
+    width: 145px;
+    z-index: 2;
+  }
+
+  .sdlc-matrix .architecture-column {
+    z-index: 4;
+  }
+
+  .architecture-cell {
+    padding: 1rem;
+    background: #f7f9fa;
+    text-align: left;
+  }
+
+  .architecture-cell strong,
+  .architecture-cell span {
+    display: block;
+  }
+
+  .architecture-cell strong {
+    color: #001391;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+  }
+
+  .architecture-cell span {
+    margin-top: 0.25rem;
+    color: #637b89;
+    font-size: 0.65rem;
+    font-weight: 600;
+  }
+
+  .architecture-cell .architecture-governance {
+    margin-top: 0.55rem;
+    color: #526b7b;
+    font-size: 0.58rem;
+    line-height: 1.35;
+  }
+
+  .coverage-cell {
+    min-width: 185px;
+    padding: 0.7rem;
+    background: #ffffff;
+  }
+
+  .coverage-cell--multiple {
+    background: #ffffff;
+  }
+
+  .coverage-cell--empty {
+    background: #ffffff;
+  }
+
+  .cell-agents {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .matrix-agent {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    min-height: 3.15rem;
+    padding: 0.42rem 1.8rem 1.15rem 0.55rem;
+    color: #12364d !important;
+    background: #edf7ff;
+    border: 0;
+    border-left: 3px solid #49a5e6;
+    border-radius: 6px;
+    font-size: 0.69rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none !important;
+    text-overflow: ellipsis;
+    white-space: normal;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  }
+
+  .matrix-agent > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .agent-score { position: absolute; bottom: 0.4rem; left: 0.55rem; display: block; color: #028484; font-size: 0.58rem; }
+  .agent-score--pending { color: #637b89; }
+  .matrix-agent :global(.matrix-agent-environments) { position: absolute; right: 0.42rem; bottom: 0.32rem; display: inline-flex; align-items: center; gap: 0.2rem; height: 16px; line-height: 0; }
+  .matrix-agent :global(.matrix-agent-environments img),
+  .matrix-agent :global(.matrix-agent-environments svg) { display: block; flex: 0 0 16px; width: 16px; height: 16px; margin: 0 !important; border-radius: 50%; object-fit: cover; }
+  .coverage-cell--filtered-empty .cell-agents::after { content: 'Sin cobertura con estos filtros'; display: flex; min-height: 32px; align-items: center; justify-content: center; color: #8296a1; font-size: 0.62rem; font-weight: 700; }
+
+  .insight-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.75fr); gap: 1.25rem; margin-top: 1.25rem; }
+  .insight-panel { min-width: 0; margin-bottom: 0; }
+  .journey { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 1px; margin-top: 1rem; overflow: hidden; background: #dbe4e9; border: 1px solid #dbe4e9; border-radius: 6px; }
+  .journey[hidden], .matrix-agent[hidden], .sdlc-matrix tr[hidden], .sdlc-matrix th[hidden], .sdlc-matrix td[hidden] { display: none !important; }
+  .journey-step { min-height: 150px; margin-top: 0; padding: 0.9rem; background: #edf7ff; }
+  .journey-step--gap { background: repeating-linear-gradient(-45deg, #fafcfc, #fafcfc 7px, #f0f4f6 7px, #f0f4f6 14px); }
+  .journey-step h3 { margin: 0.3rem 0 0.65rem; color: #070e46; font-size: 0.85rem; }
+  .journey-step strong { color: #028484; font-size: 0.75rem; }
+  .journey-step--gap strong { color: #9c2c2c; }
+  .journey-step p { margin: 0.45rem 0 0; color: #526b7b; font-size: 0.65rem; line-height: 1.45; }
+  .compare-selectors label { min-width: 90px; }
+  .comparison-panel .insight-heading { align-items: flex-start; flex-direction: column; }
+  .comparison-panel .compare-selectors { width: 100%; }
+  .comparison-panel .compare-selectors label { flex: 1; }
+  .comparison-result { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 1rem; overflow: hidden; background: #dbe4e9; border: 1px solid #dbe4e9; border-radius: 6px; }
+  .comparison-result :global(.comparison-column) { min-width: 0; padding: 1rem; background: #edf7ff; }
+  .comparison-result :global(.comparison-column h3) { margin: 0 0 0.75rem; color: #001391; font-family: var(--font-serif); font-size: 1.1rem; }
+  .comparison-result :global(.comparison-column div) { display: flex; flex-direction: column; gap: 0.1rem; margin-top: 0; padding: 0.55rem 0; border-top: 1px solid #dbe4e9; color: #526b7b; font-size: 0.7rem; line-height: 1.35; }
+  .comparison-result :global(.comparison-column strong) { color: #12364d; font-size: 0.82rem; }
+
+  .matrix-agent:hover,
+  .matrix-agent:focus-visible {
+    color: #001391 !important;
+    border-color: #49a5e6;
+    box-shadow: 0 4px 10px rgba(7, 33, 70, 0.1);
+    transform: translateX(2px);
+  }
+
+  .coverage-gap {
+    display: flex;
+    min-height: 32px;
+    align-items: center;
+    justify-content: center;
+    color: #8296a1;
+    font-size: 0.64rem;
+    font-weight: 700;
+  }
+
+  .matrix-note {
+    padding: 0.85rem 1.5rem;
+    border-top: 1px solid #dbe4e9;
+  }
+
+  :global(:root[data-theme='dark']) .sdlc-content {
+    background:
+      linear-gradient(145deg, transparent 0 35%, rgba(73, 165, 230, 0.09) 35% 44%, transparent 44% 100%),
+      linear-gradient(35deg, transparent 0 62%, rgba(2, 132, 132, 0.075) 62% 70%, transparent 70% 100%),
+      linear-gradient(180deg, #050b2f 0%, #071642 100%);
+    background-attachment: fixed;
+  }
+
+  :global(:root[data-theme='dark']) .sdlc-summary,
+  :global(:root[data-theme='dark']) .matrix-panel,
+  :global(:root[data-theme='dark']) .analysis-controls,
+  :global(:root[data-theme='dark']) .insight-panel {
+    background: #09184d;
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  :global(:root[data-theme='dark']) .sdlc-summary > div,
+  :global(:root[data-theme='dark']) .matrix-panel__header,
+  :global(:root[data-theme='dark']) .matrix-note,
+  :global(:root[data-theme='dark']) .sdlc-matrix th,
+  :global(:root[data-theme='dark']) .sdlc-matrix td {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  :global(:root[data-theme='dark']) .sdlc-summary strong,
+  :global(:root[data-theme='dark']) .architecture-cell strong,
+  :global(:root[data-theme='dark']) .matrix-eyebrow,
+  :global(:root[data-theme='dark']) .phase-index {
+    color: #85c8ff;
+  }
+
+  :global(:root[data-theme='dark']) .sdlc-summary span,
+  :global(:root[data-theme='dark']) .matrix-panel__header p,
+  :global(:root[data-theme='dark']) .matrix-note,
+  :global(:root[data-theme='dark']) .matrix-legend,
+  :global(:root[data-theme='dark']) .architecture-cell span {
+    color: #b8c9dc;
+  }
+
+  :global(:root[data-theme='dark']) .matrix-panel h2,
+  :global(:root[data-theme='dark']) .analysis-controls h2,
+  :global(:root[data-theme='dark']) .insight-panel h2,
+  :global(:root[data-theme='dark']) .sdlc-matrix thead th {
+    color: #ffffff;
+  }
+
+  :global(:root[data-theme='dark']) .sdlc-matrix thead th {
+    background: #10245b;
+  }
+
+  :global(:root[data-theme='dark']) .architecture-cell {
+    background: #0d1f55;
+  }
+
+  :global(:root[data-theme='dark']) .coverage-cell,
+  :global(:root[data-theme='dark']) .coverage-cell--multiple {
+    background: #09184d;
+  }
+
+  :global(:root[data-theme='dark']) .coverage-cell--multiple {
+    background: #0c235a;
+  }
+
+  :global(:root[data-theme='dark']) .coverage-cell--empty {
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 7px,
+        rgba(255, 255, 255, 0.025) 7px,
+        rgba(255, 255, 255, 0.025) 14px
+      ),
+      #081442;
+  }
+
+  :global(:root[data-theme='dark']) .matrix-agent {
+    color: #e7f2ff !important;
+    background: #10245b;
+    border-color: rgba(133, 200, 255, 0.28);
+    border-left-color: #49a5e6;
+  }
+
+  :global(:root[data-theme='dark']) .matrix-agent:hover,
+  :global(:root[data-theme='dark']) .matrix-agent:focus-visible {
+    color: #ffffff !important;
+    border-color: #85c8ff;
+  }
+
+  :global(:root[data-theme='dark']) select,
+  :global(:root[data-theme='dark']) .secondary-action { color: #e7f2ff; background: #10245b; border-color: rgba(133, 200, 255, 0.4); }
+  :global(:root[data-theme='dark']) .toggle-control { border-color: rgba(133, 200, 255, 0.4); }
+  :global(:root[data-theme='dark']) .journey,
+  :global(:root[data-theme='dark']) .comparison-result { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.1); }
+  :global(:root[data-theme='dark']) .journey-step,
+  :global(:root[data-theme='dark']) .comparison-result :global(.comparison-column) { background: #0d1f55; }
+  :global(:root[data-theme='dark']) .journey-step--gap { background: repeating-linear-gradient(-45deg, #081442, #081442 7px, #0d1f55 7px, #0d1f55 14px); }
+  :global(:root[data-theme='dark']) .journey-step h3,
+  :global(:root[data-theme='dark']) .comparison-result :global(.comparison-column h3),
+  :global(:root[data-theme='dark']) .comparison-result :global(.comparison-column strong) { color: #ffffff; }
+  :global(:root[data-theme='dark']) .journey-step p,
+  :global(:root[data-theme='dark']) .comparison-result :global(.comparison-column div),
+  :global(:root[data-theme='dark']) .filter-status { color: #b8c9dc; }
+
+  @media (max-width: 800px) {
+    .sdlc-content {
+      padding: 1rem 0.75rem 3rem;
+    }
+
+    .sdlc-summary {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sdlc-summary > div:nth-child(2) {
+      border-right: 0;
+    }
+
+    .sdlc-summary > div:nth-child(-n + 2) {
+      border-bottom: 1px solid #e1e8ec;
+    }
+
+    .matrix-panel__header {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .matrix-legend {
+      justify-content: flex-start;
+    }
+
+    .matrix-scroll {
+      max-height: 65vh;
+    }
+
+    .filter-grid { grid-template-columns: 1fr 1fr; }
+    .toggle-control { grid-column: 1 / -1; }
+    .insight-grid { grid-template-columns: 1fr; }
+    .insight-heading { align-items: flex-start; flex-direction: column; }
+    .journey { grid-template-columns: minmax(130px, 1fr); }
+    .journey-step { min-height: auto; }
+  }
+
+  @media (max-width: 480px) {
+    .filter-grid { grid-template-columns: 1fr; }
+    .toggle-control { grid-column: auto; }
+    .comparison-result { grid-template-columns: 1fr; }
+    .compare-selectors { width: 100%; }
+    .compare-selectors label { flex: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .matrix-agent {
+      transition: none;
+    }
+
+    .matrix-agent:hover,
+    .matrix-agent:focus-visible {
+      transform: none;
+    }
+  }
+</style>

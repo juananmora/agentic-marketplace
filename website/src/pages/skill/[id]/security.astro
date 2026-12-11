@@ -1,0 +1,70 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import BackToTop from "../../../components/BackToTop.astro";
+import Breadcrumb from "../../../components/pages/Breadcrumb.astro";
+import DetailHeader from "../../../components/pages/Header.astro";
+import SkillSecurity from "../../../components/pages/SkillSecurity.astro";
+import SkillTabs from "../../../components/SkillTabs.astro";
+import type { HeaderItem } from "../../../components/pages/Header.astro";
+import type { ResourceGovernance } from "../../../components/pages/GovernanceMetadata.astro";
+import skillsData from "../../../../public/data/skills.json";
+import { readSkillSecurityReport } from "../../../lib/skill-security";
+
+interface SkillItem extends HeaderItem {
+  id: string;
+  title: string;
+  description?: string;
+  governance?: ResourceGovernance;
+}
+
+export function getStaticPaths() {
+  return (skillsData.items as SkillItem[]).map((item) => ({
+    params: { id: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props as { item: SkillItem };
+const securityReport = readSkillSecurityReport(item.id);
+---
+
+<StarlightPage
+  frontmatter={{
+    title: `${item.title}: seguridad`,
+    description: `Resultados de seguridad de ${item.title}`,
+    template: "splash",
+    prev: false,
+    next: false,
+    editUrl: false,
+  }}
+>
+  <div id="main-content" class="resource-detail-page skill-security-page">
+    <div class="container">
+      <Breadcrumb
+        paths={[
+          { name: "Home", href: "/" },
+          { name: "Skills", href: "/skills/" },
+        ]}
+        title={item.title}
+      />
+
+      <DetailHeader item={{ ...item, environments: ["Copilot", "Codex"] }} />
+      <SkillTabs skillId={item.id} active="security" />
+      <SkillSecurity
+        report={securityReport}
+        riskScore={item.governance?.securityRiskScore}
+        scoreSource={item.governance?.scoreSource}
+      />
+    </div>
+  </div>
+
+  <BackToTop />
+</StarlightPage>
+
+<style>
+  .skill-security-page :global(.skill-security) {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+</style>

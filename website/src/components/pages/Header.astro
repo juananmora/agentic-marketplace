@@ -1,0 +1,180 @@
+---
+export type HeaderItem = {
+  title: string;
+  description?: string;
+  descriptions?: Record<string, string>;
+  environments?: string[];
+  governance?: {
+    environments?: string[];
+  };
+};
+
+const { item } = Astro.props as { item: HeaderItem };
+const base = import.meta.env.BASE_URL;
+const environments = item.environments ?? item.governance?.environments ?? ["Copilot"];
+const showCopilot = environments.includes("Copilot");
+const showCodex = environments.includes("Codex");
+const environmentDescriptions = environments
+  .map((environment) => ({ environment, description: item.descriptions?.[environment] }))
+  .filter((entry): entry is { environment: string; description: string } => Boolean(entry.description));
+---
+
+<header class="detail-header">
+  <div class="detail-header__content">
+    <h1>{item.title}</h1>
+    {environmentDescriptions.length <= 1 && item.description && <p class="detail-description">{item.description}</p>}
+  </div>
+  <div class="detail-header__platforms" aria-label="Entornos compatibles">
+    {showCopilot && (
+      <img
+        class="detail-header__platform-logo detail-header__copilot"
+        src={`${base}images/github-copilot-3d.jpg`}
+        alt="GitHub Copilot"
+        width="1200"
+        height="1200"
+      />
+    )}
+    {showCodex && (
+      <span class="detail-header__platform-logo detail-header__codex">
+        <svg viewBox="0 0 24 24" role="img" aria-label="Codex">
+          <defs>
+            <linearGradient id="detail-codex-gradient" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#9d96ff" />
+              <stop offset="1" stop-color="#3346ff" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#detail-codex-gradient)" d="M9.9 2.2a6.2 6.2 0 0 1 5.6 1.2 4.7 4.7 0 0 1 5.3 5.7 4.7 4.7 0 0 1-2 8.8 5.7 5.7 0 0 1-8.3 3.3 5.8 5.8 0 0 1-7.8-6.5A5.6 5.6 0 0 1 5 5.8a6.2 6.2 0 0 1 4.9-3.6Z" />
+          <path d="m7.7 8.2 2.3 3.8-2.3 3.8M12.4 15.8h4" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+    )}
+  </div>
+  {environmentDescriptions.length > 1 && (
+    <div class="detail-description-switcher" data-description-switcher>
+      <div class="detail-environment-control">
+        <span class="detail-environment-label">Entorno</span>
+        <div class="detail-description-tabs" role="tablist" aria-label="Entorno de la descripción">
+          {environmentDescriptions.map(({ environment }, index) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={index === 0 ? "true" : "false"}
+              aria-controls={`description-${environment.toLowerCase()} definition-${environment.toLowerCase()}`}
+              data-description-tab={environment}
+            >
+              {environment}
+            </button>
+          ))}
+        </div>
+      </div>
+      {environmentDescriptions.map(({ environment, description }, index) => (
+        <p
+          id={`description-${environment.toLowerCase()}`}
+          class="detail-description"
+          role="tabpanel"
+          data-description-panel={environment}
+          data-environment-panel={environment}
+          hidden={index !== 0}
+        >
+          {description}
+        </p>
+      ))}
+    </div>
+  )}
+</header>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-description-switcher]').forEach((switcher) => {
+    const tabs = Array.from(switcher.querySelectorAll<HTMLButtonElement>('[data-description-tab]'));
+    const detailPage = switcher.closest<HTMLElement>('[data-resource-detail]');
+    const panels = Array.from(detailPage?.querySelectorAll<HTMLElement>('[data-environment-panel]') ?? []);
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const environment = tab.dataset.descriptionTab;
+        tabs.forEach((candidate) => candidate.setAttribute('aria-selected', String(candidate === tab)));
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.environmentPanel !== environment;
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .detail-description-switcher {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin-top: -0.25rem;
+  }
+
+  .detail-environment-control {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0 0 0.75rem;
+    padding: 0.45rem 0.7rem;
+    border-top: 1px solid #c7dce5;
+    border-bottom: 1px solid #c7dce5;
+    background: #f4fbfe;
+  }
+
+  .detail-environment-label {
+    color: #4f7488;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .detail-description-tabs {
+    display: inline-flex;
+    align-items: stretch;
+    gap: 0;
+    border-bottom: 1px solid #c7dce5;
+  }
+
+  .detail-description-tabs > button,
+  .detail-description-tabs > button + button {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    margin: 0 !important;
+    padding: 0.25rem 0.6rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: #285d78;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .detail-description-tabs button[aria-selected='true'] {
+    border-bottom-color: #001391;
+    color: #001391;
+  }
+
+  .detail-description-tabs button:focus-visible {
+    outline: 2px solid #001391;
+    outline-offset: 2px;
+  }
+
+  .detail-description-switcher .detail-description {
+    margin-top: 0;
+  }
+
+  [data-environment-panel][hidden] {
+    display: none;
+  }
+
+  @media (max-width: 480px) {
+    .detail-environment-control {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 0.45rem 0.6rem;
+    }
+  }
+</style>

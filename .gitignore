@@ -1,0 +1,17 @@
+# Artefactos generados por la validación de Agent Plugins
+agent-plugins-validation*.md
+/.agent-plugins-schemas/
+
+# Cachés y bytecode de Python
+__pycache__/
+*.py[cod]
+
+# Artefactos generados por el sitio Astro
+/website/node_modules/
+/website/.astro/
+/website/dist/
+/website/public/data/
+/website/public/repository/
+
+# Diagramas generados desde las especificaciones
+/specs/diagrams/

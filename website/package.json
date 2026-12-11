@@ -1,0 +1,42 @@
+{
+  "name": "bbva-copilot-hub",
+  "version": "1.0.0",
+  "description": "BBVA Copilot Hub website",
+  "type": "module",
+  "scripts": {
+    "data": "node ./scripts/generate-data.mjs && node ./scripts/generate-external-agents.mjs",
+    "issues": "node ./scripts/sync-issues.mjs",
+    "dev": "npm run data && npm run issues && astro dev",
+    "build": "npm run data && npm run issues && node ./scripts/build.mjs",
+    "a11y": "node ./scripts/a11y-audit.mjs",
+    "e2e": "node ./scripts/e2e-portal.mjs",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "keywords": [
+    "github",
+    "copilot",
+    "agents",
+    "prompts"
+  ],
+  "author": "BBVA",
+  "license": "MIT",
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.2.0",
+    "@astrojs/sitemap": "^3.7.2",
+    "@astrojs/starlight": "^0.41.1",
+    "astro": "^7.1.3",
+    "choices.js": "^11.2.2",
+    "front-matter": "^4.0.2",
+    "gray-matter": "^4.0.3",
+    "isomorphic-dompurify": "^2.36.0",
+    "jszip": "^3.10.1",
+    "marked": "^18.0.2",
+    "remark-github-admonitions-to-directives": "^2.1.0",
+    "shiki": "^4.0.2"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.2",
+    "playwright": "^1.49.0"
+  }
+}

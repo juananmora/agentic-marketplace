@@ -1,0 +1,30 @@
+---
+import skillsData from "../../../../public/data/skills.json";
+import SkillDocumentationPage from "../../../components/SkillDocumentationPage.astro";
+
+interface SkillItem {
+  id: string;
+  title: string;
+  description?: string;
+  path: string;
+  specificationPath?: string | null;
+  examplesPath?: string | null;
+}
+
+type Section = "specification" | "examples";
+
+export function getStaticPaths() {
+  const sections = ["specification", "examples"] as const;
+  return (skillsData.items as SkillItem[]).flatMap((item) =>
+    sections.map((section) => ({
+      params: { id: item.id, section },
+      props: { item, section },
+    }))
+  );
+}
+
+const { item, section } = Astro.props as { item: SkillItem; section: Section };
+const documentPath = section === "specification" ? item.specificationPath : item.examplesPath;
+---
+
+<SkillDocumentationPage item={item} active={section} documentPath={documentPath} />

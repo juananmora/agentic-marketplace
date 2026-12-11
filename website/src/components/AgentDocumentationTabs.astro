@@ -1,0 +1,56 @@
+---
+interface Props {
+  agentId: string;
+  active: 'description' | 'documentation' | 'specification' | 'examples' | 'instructions';
+  hasInstructions?: boolean;
+}
+
+const { agentId, active, hasInstructions = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const tabs = [
+  { id: 'description', label: 'Descripción', href: `${base}agent/${agentId}/` },
+  { id: 'documentation', label: 'Documentación', href: `${base}agent-docs/${agentId}/` },
+  { id: 'specification', label: 'Especificación', href: `${base}agent-docs/${agentId}/specification/` },
+  { id: 'examples', label: 'Ejemplos', href: `${base}agent-docs/${agentId}/examples/` },
+  ...(hasInstructions ? [{ id: 'instructions', label: 'Instrucciones', href: `${base}agent-docs/${agentId}/instructions/` }] : []),
+] as const;
+---
+
+<nav class="agent-documentation-tabs" aria-label="Contenido del agente">
+  {
+    tabs.map((tab) => (
+      <a href={tab.href} aria-current={active === tab.id ? 'page' : undefined}>
+        {tab.label}
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .agent-documentation-tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin: -0.75rem 0 1.5rem;
+    padding-bottom: 0.5rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .agent-documentation-tabs a {
+    flex: 0 0 auto;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 3px solid transparent;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .agent-documentation-tabs a:hover {
+    color: var(--color-link-hover);
+  }
+
+  .agent-documentation-tabs a[aria-current='page'] {
+    border-bottom-color: var(--color-link);
+    color: var(--color-text-emphasis);
+  }
+</style>

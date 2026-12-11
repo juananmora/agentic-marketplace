@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="use-cases-title use-cases-desc">
+  <title id="use-cases-title">Casos de uso de APX Code Generator</title>
+  <desc id="use-cases-desc">El usuario solicita cambios APX, el agente analiza el contexto, aplica normas, genera código y valida el resultado para que el equipo revisor lo evalúe.</desc>
+  <defs>
+    <marker id="use-cases-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0 0 8 3 0 6Z" fill="#4f7488"/></marker>
+    <style>
+      .title{font:700 24px 'Source Serif 4',Georgia,serif;fill:#071d2d}.subtitle{font:400 13px Lato,'Segoe UI',sans-serif;fill:#4f7488}.boundary{fill:#fff;fill-opacity:.35;stroke:#bdd9e6;stroke-width:1.2}.boundary-label,.stereotype{font:600 9px 'Monaspace Argon NF',Consolas,monospace;fill:#4f7488;text-anchor:middle;letter-spacing:1px}.use-case{fill:#fff;stroke:#4f7488;stroke-width:1.2}.use-case-main{fill:#e4f3f9;stroke:#001391;stroke-width:1.6}.name{font:700 13px Lato,'Segoe UI',sans-serif;fill:#071d2d;text-anchor:middle}.copy{font:400 10px Lato,'Segoe UI',sans-serif;fill:#4f7488;text-anchor:middle}.actor-line{fill:none;stroke:#12364d;stroke-width:1.5;stroke-linecap:round}.association{fill:none;stroke:#4f7488;stroke-width:1.4}.include{fill:none;stroke:#4f7488;stroke-width:1.2;stroke-dasharray:5 4;marker-end:url(#use-cases-arrow)}.label-bg{fill:#f4fbfe}.include-label{font:600 9px 'Monaspace Argon NF',Consolas,monospace;fill:#4f7488;text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="1200" height="720" fill="#f4fbfe"/>
+  <text class="title" x="40" y="42">Capacidades observables</text>
+  <text class="subtitle" x="40" y="66">Qué solicita cada actor y qué responsabilidades asume el agente</text>
+
+  <rect class="boundary" x="280" y="100" width="640" height="560" rx="8"/>
+  <rect x="304" y="102" width="190" height="18" fill="#f4fbfe"/>
+  <text class="boundary-label" x="399" y="116">APX CODE GENERATOR</text>
+
+  <path class="association" d="M190 278H390"/>
+  <path class="association" d="M810 234H1010"/>
+  <path class="association" d="M810 526H1010"/>
+  <path class="include" d="M600 300V350"/>
+  <rect class="label-bg" x="612" y="316" width="72" height="14"/><text class="include-label" x="648" y="327">«include»</text>
+  <path class="include" d="M526 430H470Q458 430 458 442V488"/>
+  <rect class="label-bg" x="465" y="441" width="72" height="14"/><text class="include-label" x="501" y="452">«include»</text>
+  <path class="include" d="M674 430H730Q742 430 742 442V488"/>
+  <rect class="label-bg" x="663" y="441" width="72" height="14"/><text class="include-label" x="699" y="452">«include»</text>
+
+  <circle class="actor-line" cx="150" cy="190" r="20"/>
+  <path class="actor-line" d="M150 210V270M112 232H188M150 270 120 312M150 270 180 312"/>
+  <text class="name" x="150" y="340">Usuario solicitante</text>
+  <text class="copy" x="150" y="358">Define requisito y criterios</text>
+
+  <circle class="actor-line" cx="1050" cy="146" r="20"/>
+  <path class="actor-line" d="M1050 166V226M1012 188H1088M1050 226 1020 268M1050 226 1080 268"/>
+  <text class="name" x="1050" y="296">Equipo revisor</text>
+  <text class="copy" x="1050" y="314">Evalúa el resultado</text>
+
+  <rect class="use-case" x="990" y="460" width="120" height="86" rx="6"/>
+  <text class="stereotype" x="1050" y="483">SISTEMAS</text>
+  <text class="name" x="1050" y="507">Fuentes APX</text>
+  <text class="copy" x="1050" y="526">Repositorio · normas</text>
+  <text class="copy" x="1050" y="541">Toolchain</text>
+
+  <ellipse class="use-case" cx="500" cy="234" rx="110" ry="48"/>
+  <text class="name" x="500" y="230">Solicitar creación</text><text class="name" x="500" y="248">o modificación APX</text>
+  <ellipse class="use-case" cx="700" cy="234" rx="110" ry="48"/>
+  <text class="name" x="700" y="230">Revisar propuesta</text><text class="name" x="700" y="248">y resultados</text>
+
+  <ellipse class="use-case-main" cx="600" cy="398" rx="128" ry="48"/>
+  <text class="name" x="600" y="394">Generar cambio</text><text class="name" x="600" y="412">APX revisable</text>
+  <ellipse class="use-case" cx="430" cy="536" rx="108" ry="48"/>
+  <text class="name" x="430" y="532">Analizar contexto</text><text class="name" x="430" y="550">y aplicar normas</text>
+  <ellipse class="use-case" cx="770" cy="536" rx="108" ry="48"/>
+  <text class="name" x="770" y="532">Validar código</text><text class="name" x="770" y="550">y pruebas</text>
+</svg>

@@ -1,0 +1,35 @@
+{
+  "name": "bbva-plugins",
+  "metadata": {
+    "description": "Community-driven collection of BBVA Copilot plugins, agents, prompts, and skills",
+    "version": "1.0.0"
+  },
+  "owner": {
+    "name": "bbva",
+    "email": "copilot@bbva.com"
+  },
+  "plugins": [
+    {
+      "name": "jon-plugin",
+      "source": "plugins/jon-plugin",
+      "description": "Interactive BBVA Copilot Jon Plugin",
+      "version": "1.0.0"
+    },
+    {
+      "name": "migrate-agent",
+      "source": "plugins/migrate-agent-plugin",
+      "description": "Interactive BBVA Copilot Migrate Agent",
+      "version": "1.0.0"
+    },
+    {
+      "name": "advanced-security",
+      "source": {
+        "source": "github",
+        "repo": "github/copilot-advanced-security-plugin"
+      },
+      "description": "Advanced Security plugin for GitHub Copilot.",
+      "version": "1.0.0",
+      "repository": "https://github.com/github/copilot-advanced-security-plugin"
+    }
+  ]
+}

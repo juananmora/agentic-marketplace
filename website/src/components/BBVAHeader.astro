@@ -1,0 +1,158 @@
+---
+import Search from 'virtual:starlight/components/Search';
+import ThemeToggle from './ThemeToggle.astro';
+
+const base = import.meta.env.BASE_URL;
+const path = Astro.url.pathname;
+
+const navItems = [
+  { label: 'Agentes', href: `${base}agents/` },
+  { label: 'Agentes externos', href: `${base}external-agents/` },
+  { label: 'SDLC', href: `${base}sdlc/` },
+  { label: 'Instrucciones', href: `${base}instructions/` },
+  { label: 'Skills', href: `${base}skills/` },
+  { label: 'Plugins', href: `${base}plugins/` },
+  { label: 'MCPs', href: `${base}mcps/` },
+  { label: 'Issues', href: `${base}issues/` },
+  { label: 'Aprendizaje', href: `${base}learning-hub/` },
+];
+
+function normalize(p: string) {
+  return p.length > 1 ? p.replace(/\/$/, '') : p;
+}
+
+function isActive(href: string) {
+  const current = normalize(path);
+  const target = normalize(href);
+  return current === target || current.startsWith(`${target}/`);
+}
+---
+
+<div class="bbva-site-header">
+  <div class="bbva-utility-bar">
+    <nav class="bbva-utility-bar__links" aria-label="Enlaces institucionales">
+      <a href={`${base}learning-hub/`}>Centro de aprendizaje</a>
+      <a
+        href="https://bbvatest.ghe.com/gsd-genai-lab-enablement/.github-private"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Repositorio
+      </a>
+    </nav>
+    <div class="bbva-utility-bar__actions">
+      <div class="bbva-utility-bar__search print:hidden">
+        <Search />
+      </div>
+    </div>
+  </div>
+
+  <div class="bbva-brand-row">
+    <a href={base} class="bbva-brand" aria-label="BBVA SDLC Engineering AI">
+      <img
+        class="bbva-brand__logo bbva-brand__logo--on-light"
+        src={`${base}images/bbva-logo.png`}
+        alt="BBVA"
+        width="164"
+        height="49"
+      />
+      <img
+        class="bbva-brand__logo bbva-brand__logo--on-dark"
+        src={`${base}images/bbva-logo-white.png`}
+        alt="BBVA"
+        width="164"
+        height="49"
+      />
+      <span class="bbva-brand__divider" aria-hidden="true"></span>
+      <span class="bbva-brand__subtitle">SDLC Engineering AI</span>
+    </a>
+  </div>
+
+  <div class="bbva-nav-row">
+    <nav class="bbva-nav" aria-label="Catálogo principal">
+      {
+        navItems.map((item) => (
+          <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="bbva-nav-actions">
+      <ThemeToggle />
+      <button
+        type="button"
+        class="bbva-menu-toggle"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="bbva-mobile-nav"
+        data-bbva-menu-toggle
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="bbva-mobile-nav" class="bbva-mobile-nav" aria-label="Catálogo principal (móvil)" hidden>
+    {
+      navItems.map((item) => (
+        <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+</div>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-bbva-menu-toggle]');
+  const menu = document.getElementById('bbva-mobile-nav');
+
+  toggle?.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    if (menu) menu.hidden = expanded;
+  });
+
+  const siteHeader = document.querySelector<HTMLElement>('.bbva-site-header');
+  if (siteHeader) {
+    const syncHeaderHeight = () => {
+      document.documentElement.style.setProperty(
+        '--sl-nav-height',
+        `${siteHeader.getBoundingClientRect().height}px`
+      );
+    };
+    const headerResizeObserver = new ResizeObserver(syncHeaderHeight);
+    headerResizeObserver.observe(siteHeader);
+    syncHeaderHeight();
+
+    const COLLAPSE_THRESHOLD = 80;
+    const EXPAND_THRESHOLD = 8;
+    let ticking = false;
+
+    const updateScrolledState = () => {
+      if (siteHeader.classList.contains('is-scrolled')) {
+        if (window.scrollY <= EXPAND_THRESHOLD) {
+          siteHeader.classList.remove('is-scrolled');
+        }
+      } else if (window.scrollY >= COLLAPSE_THRESHOLD) {
+        siteHeader.classList.add('is-scrolled');
+      }
+      ticking = false;
+    };
+
+    updateScrolledState();
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(updateScrolledState);
+      },
+      { passive: true }
+    );
+  }
+</script>

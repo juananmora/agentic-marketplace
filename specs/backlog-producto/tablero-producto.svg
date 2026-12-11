@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="canvas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1600" width="2400" height="1600" role="img" aria-labelledby="board-title board-desc">
+  <title id="board-title">BBVA Copilot Hub · Tablero integral de producto</title>
+  <desc id="board-desc">Lienzo general del producto con visión, actores, flujo, épicas, historias, releases, roadmap, equipo, trabajo técnico, calidad, métricas y riesgos.</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#2d3142" opacity="0.08"/></pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/></marker>
+    <marker id="arrow-accent" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#eb6c36"/></marker>
+    <style>
+      .board-title{font:400 40px Georgia,serif;fill:#2d3142} .board-subtitle{font:400 16px 'Segoe UI',sans-serif;fill:#4f5d75}
+      .frame{fill:#ffffff;stroke:#bfc0c0;stroke-width:1}.eyebrow,.tag{font:600 12px Consolas,monospace;letter-spacing:1.2px;fill:#4f5d75}
+      .frame-title{font:600 24px 'Segoe UI',sans-serif;fill:#2d3142}.body{font:400 16px 'Segoe UI',sans-serif;fill:#2d3142}
+      .small{font:400 12px 'Segoe UI',sans-serif;fill:#4f5d75}.card-title{font:600 16px 'Segoe UI',sans-serif;fill:#2d3142}
+      .card{fill:#ffffff;stroke:#2d3142;stroke-width:1}.card.focal,.metric.focal,.bar.focal{fill:#fceee8;stroke:#eb6c36;stroke-width:1.2}
+      .card.dashed{fill:#f5f5f5;stroke:#4f5d75;stroke-dasharray:4 4}.tag-box{fill:none;stroke:#bfc0c0;stroke-width:1}
+      .metric{fill:#ffffff;stroke:#bfc0c0;stroke-width:1}.metric-value{font:600 24px Georgia,serif;fill:#2d3142}
+      .connector{fill:none;stroke:#4f5d75;stroke-width:1.5;marker-end:url(#arrow)}.connector.accent{stroke:#eb6c36;marker-end:url(#arrow-accent)}.connector.dashed{stroke-dasharray:5 4}
+      .bar{fill:#ececec;stroke:#bfc0c0;stroke-width:1}.bar-label{font:600 12px 'Segoe UI',sans-serif;fill:#2d3142}
+      .story{fill:#ffffff;stroke:#4f5d75;stroke-width:1}.story-text{font:600 12px 'Segoe UI',sans-serif;fill:#2d3142}
+      .lane{fill:#f5f5f5;stroke:#bfc0c0;stroke-width:1}.cut{stroke:#eb6c36;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="2400" height="1600" fill="#f5f5f5"/>
+  <rect width="2400" height="1600" fill="url(#dots)"/>
+
+  <text class="eyebrow" x="64" y="52">PRODUCT DISCOVERY BOARD · 27 AGO 2026</text>
+  <text class="board-title" x="64" y="100">BBVA Copilot Hub · Tablero integral de producto</text>
+  <text class="board-subtitle" x="64" y="132">Del repositorio Git a un catálogo confiable, gobernado y publicable</text>
+  <g>
+    <rect class="metric" x="1272" y="64" width="176" height="64" rx="8"/>
+    <text class="metric-value" x="1288" y="92">7</text>
+    <text class="small" x="1288" y="112">épicas</text>
+  </g>
+  <g>
+    <rect class="metric" x="1464" y="64" width="176" height="64" rx="8"/>
+    <text class="metric-value" x="1480" y="92">21</text>
+    <text class="small" x="1480" y="112">historias</text>
+  </g>
+  <g>
+    <rect class="metric" x="1656" y="64" width="176" height="64" rx="8"/>
+    <text class="metric-value" x="1672" y="92">100</text>
+    <text class="small" x="1672" y="112">puntos HU</text>
+  </g>
+  <g>
+    <rect class="metric" x="1848" y="64" width="176" height="64" rx="8"/>
+    <text class="metric-value" x="1864" y="92">7</text>
+    <text class="small" x="1864" y="112">sprints</text>
+  </g>
+  <g>
+    <rect class="metric focal" x="2040" y="64" width="296" height="64" rx="8"/>
+    <text class="metric-value" x="2056" y="92">MVP · 06 NOV</text>
+    <text class="small" x="2056" y="112">forecast base</text>
+  </g>
+
+  <g>
+    <rect class="frame" x="64" y="176" width="664" height="300" rx="8"/>
+    <text class="eyebrow" x="88" y="204">01 · NORTH STAR</text>
+    <text class="frame-title" x="88" y="236">Visión y outcomes</text>
+    <text class="small" x="88" y="260">Una fuente Git que se convierte en catálogo verificable</text>
+  </g>
+  <g>
+    <rect class="card focal" x="88" y="284" width="288" height="152" rx="8"/>
+    <rect class="tag-box" x="100" y="296" width="80" height="20" rx="4"/>
+    <text class="tag" x="140" y="310" text-anchor="middle">PROPÓSITO</text>
+    <text class="card-title" x="100" y="336">Descubrir y decidir</text>
+    <text class="small" x="100" y="360" text-anchor="start" font-weight="400"><tspan x="100" dy="0">Encontrar recursos de IA</tspan><tspan x="100" dy="18">con contexto suficiente</tspan><tspan x="100" dy="18">para adoptarlos con confianza.</tspan></text>
+  </g>
+  <g>
+    <rect class="card" x="400" y="284" width="304" height="152" rx="8"/>
+    <rect class="tag-box" x="412" y="296" width="72" height="20" rx="4"/>
+    <text class="tag" x="448" y="310" text-anchor="middle">OUTCOMES</text>
+    <text class="card-title" x="412" y="336">Valor observable</text>
+    <text class="small" x="412" y="360" text-anchor="start" font-weight="400"><tspan x="412" dy="0">Cobertura sin inventario manual</tspan><tspan x="412" dy="18">Riesgo visible y trazable</tspan><tspan x="412" dy="18">Publicación reproducible</tspan></text>
+  </g>
+
+  <g>
+    <rect class="frame" x="64" y="508" width="664" height="480" rx="8"/>
+    <text class="eyebrow" x="88" y="536">02 · SISTEMA</text>
+    <text class="frame-title" x="88" y="568">Actores y flujo de valor</text>
+    <text class="small" x="88" y="592">El producto conecta contribución, evidencia y decisión</text>
+  </g>
+  <g>
+    <rect class="card" x="88" y="616" width="136" height="88" rx="8"/>
+    <rect class="tag-box" x="100" y="628" width="52" height="20" rx="4"/>
+    <text class="tag" x="126" y="642" text-anchor="middle">ACTOR</text>
+    <text class="card-title" x="100" y="668">Usuario</text>
+    <text class="small" x="100" y="692" text-anchor="start" font-weight="400"><tspan x="100" dy="0">descubre</tspan></text>
+  </g>
+  <g>
+    <rect class="card" x="240" y="616" width="136" height="88" rx="8"/>
+    <rect class="tag-box" x="252" y="628" width="52" height="20" rx="4"/>
+    <text class="tag" x="278" y="642" text-anchor="middle">ACTOR</text>
+    <text class="card-title" x="252" y="668">Dev / Arq</text>
+    <text class="small" x="252" y="692" text-anchor="start" font-weight="400"><tspan x="252" dy="0">evalúa</tspan></text>
+  </g>
+  <g>
+    <rect class="card" x="392" y="616" width="136" height="88" rx="8"/>
+    <rect class="tag-box" x="404" y="628" width="52" height="20" rx="4"/>
+    <text class="tag" x="430" y="642" text-anchor="middle">ACTOR</text>
+    <text class="card-title" x="404" y="668">PO</text>
+    <text class="small" x="404" y="692" text-anchor="start" font-weight="400"><tspan x="404" dy="0">prioriza</tspan></text>
+  </g>
+  <g>
+    <rect class="card" x="544" y="616" width="136" height="88" rx="8"/>
+    <rect class="tag-box" x="556" y="628" width="52" height="20" rx="4"/>
+    <text class="tag" x="582" y="642" text-anchor="middle">ACTOR</text>
+    <text class="card-title" x="556" y="668">Contributor</text>
+    <text class="small" x="556" y="692" text-anchor="start" font-weight="400"><tspan x="556" dy="0">propone</tspan></text>
+  </g>
+  <path class="connector" d="M 184 796 H 200"/>
+<path class="connector" d="M 304 796 H 320"/>
+<path class="connector" d="M 424 796 H 440"/>
+<path class="connector" d="M 544 796 H 560"/>
+  <g>
+    <rect class="card" x="88" y="744" width="96" height="104" rx="4"/>
+    <rect class="tag-box" x="100" y="756" width="48" height="20" rx="4"/>
+    <text class="tag" x="124" y="770" text-anchor="middle">01</text>
+    <text class="card-title" x="100" y="792">Git</text>
+    <text class="small" x="100" y="812" text-anchor="start" font-weight="400"><tspan x="100" dy="0">fuente</tspan></text>
+  </g>
+<g>
+    <rect class="card" x="208" y="744" width="96" height="104" rx="4"/>
+    <rect class="tag-box" x="220" y="756" width="48" height="20" rx="4"/>
+    <text class="tag" x="244" y="770" text-anchor="middle">02</text>
+    <text class="card-title" x="220" y="792">Normalizar</text>
+    <text class="small" x="220" y="812" text-anchor="start" font-weight="400"><tspan x="220" dy="0">datos</tspan></text>
+  </g>
+<g>
+    <rect class="card" x="328" y="744" width="96" height="104" rx="4"/>
+    <rect class="tag-box" x="340" y="756" width="48" height="20" rx="4"/>
+    <text class="tag" x="364" y="770" text-anchor="middle">03</text>
+    <text class="card-title" x="340" y="792">Validar</text>
+    <text class="small" x="340" y="812" text-anchor="start" font-weight="400"><tspan x="340" dy="0">control</tspan></text>
+  </g>
+<g>
+    <rect class="card focal" x="448" y="744" width="96" height="104" rx="4"/>
+    <rect class="tag-box" x="460" y="756" width="48" height="20" rx="4"/>
+    <text class="tag" x="484" y="770" text-anchor="middle">04</text>
+    <text class="card-title" x="460" y="792">Publicar</text>
+    <text class="small" x="460" y="812" text-anchor="start" font-weight="400"><tspan x="460" dy="0">Pages</tspan></text>
+  </g>
+<g>
+    <rect class="card" x="568" y="744" width="96" height="104" rx="4"/>
+    <rect class="tag-box" x="580" y="756" width="48" height="20" rx="4"/>
+    <text class="tag" x="604" y="770" text-anchor="middle">05</text>
+    <text class="card-title" x="580" y="792">Decidir</text>
+    <text class="small" x="580" y="812" text-anchor="start" font-weight="400"><tspan x="580" dy="0">valor</tspan></text>
+  </g>
+  <text class="tag" x="88" y="892" text-anchor="start" font-weight="400"><tspan x="88" dy="0">FUENTE</tspan><tspan x="88" dy="20">CONTRATO</tspan><tspan x="88" dy="20">EVIDENCIA</tspan><tspan x="88" dy="20">EXPERIENCIA</tspan><tspan x="88" dy="20">OUTCOME</tspan></text>
+
+  <g>
+    <rect class="frame" x="64" y="1020" width="664" height="500" rx="8"/>
+    <text class="eyebrow" x="88" y="1048">03 · ORGANIZACIÓN</text>
+    <text class="frame-title" x="88" y="1080">Equipo base · 8 personas / 7 FTE</text>
+    <text class="small" x="88" y="1104">Squad estable con AppSec y Arquitectura compartidos</text>
+  </g>
+  <g>
+    <rect class="card" x="88" y="1132" width="288" height="68" rx="4"/>
+    <rect class="tag-box" x="100" y="1144" width="48" height="20" rx="4"/>
+    <text class="tag" x="124" y="1158" text-anchor="middle">PO</text>
+    <text class="card-title" x="100" y="1180">Producto</text>
+    <text class="small" x="100" y="1200" text-anchor="start" font-weight="400"><tspan x="100" dy="0">1 FTE</tspan></text>
+  </g>
+<g>
+    <rect class="card" x="400" y="1132" width="288" height="68" rx="4"/>
+    <rect class="tag-box" x="412" y="1144" width="48" height="20" rx="4"/>
+    <text class="tag" x="436" y="1158" text-anchor="middle">SM</text>
+    <text class="card-title" x="412" y="1180">Delivery</text>
+    <text class="small" x="412" y="1200" text-anchor="start" font-weight="400"><tspan x="412" dy="0">0,5 FTE</tspan></text>
+  </g>
+<g>
+    <rect class="card" x="88" y="1216" width="288" height="68" rx="4"/>
+    <rect class="tag-box" x="100" y="1228" width="48" height="20" rx="4"/>
+    <text class="tag" x="124" y="1242" text-anchor="middle">TL</text>
+    <text class="card-title" x="100" y="1264">Tech Lead</text>
+    <text class="small" x="100" y="1284" text-anchor="start" font-weight="400"><tspan x="100" dy="0">1 FTE</tspan></text>
+  </g>
+<g>
+    <rect class="card" x="400" y="1216" width="288" height="68" rx="4"/>
+    <rect class="tag-box" x="412" y="1228" width="48" height="20" rx="4"/>
+    <text class="tag" x="436" y="1242" text-anchor="middle">FE</text>
+    <text class="card-title" x="412" y="1264">Frontend</text>
+    <text class="small" x="412" y="1284" text-anchor="start" font-weight="400"><tspan x="412" dy="0">1 FTE</tspan></text>
+  </g>
+<g>
+    <rect class="card" x="88" y="1300" width="288" height="68" rx="4"/>
+    <rect class="tag-box" x="100" y="1312" width="48" height="20" rx="4"/>
+    <text class="tag" x="124" y="1326" text-anchor="middle">DATA</text>
+    <text class="card-title" x="100" y="1348">Platform/Data</text>
+    <text class="small" x="100" y="1368" text-anchor="start" font-weight="400"><tspan x="100" dy="0">1 FTE</tspan></text>
+  </g>
+<g>
+    <rect class="card" x="400" y="1300" width="288" height="68" rx="4"/>
+    <rect class="tag-box" x="412" y="1312" width="48" height="20" rx="4"/>
+    <text class="tag" x="436" y="1326" text-anchor="middle">SEC</text>
+    <text class="card-title" x="412" y="1348">DevSecOps</text>
+    <text class="small" x="412" y="1368" text-anchor="start" font-weight="400"><tspan x="412" dy="0">1 FTE</tspan></text>
+  </g>
+<g>
+    <rect class="card" x="88" y="1384" width="288" height="68" rx="4"/>
+    <rect class="tag-box" x="100" y="1396" width="48" height="20" rx="4"/>
+    <text class="tag" x="124" y="1410" text-anchor="middle">QA</text>
+    <text class="card-title" x="100" y="1432">QA Automation</text>
+    <text class="small" x="100" y="1452" text-anchor="start" font-weight="400"><tspan x="100" dy="0">1 FTE</tspan></text>
+  </g>
+<g>
+    <rect class="card" x="400" y="1384" width="288" height="68" rx="4"/>
+    <rect class="tag-box" x="412" y="1396" width="48" height="20" rx="4"/>
+    <text class="tag" x="436" y="1410" text-anchor="middle">UX</text>
+    <text class="card-title" x="412" y="1432">Product Design</text>
+    <text class="small" x="412" y="1452" text-anchor="start" font-weight="400"><tspan x="412" dy="0">0,5 FTE</tspan></text>
+  </g>
+  <text class="small" x="88" y="1484" text-anchor="start" font-weight="400"><tspan x="88" dy="0">Compartidos: AppSec 20-30 % · Arquitectura 10-20 % · Contenido 20 %</tspan><tspan x="88" dy="18">Velocidad inicial: 24-30 SP/sprint · recalibrar después de Sprint 2</tspan></text>
+
+  <g>
+    <rect class="frame" x="760" y="176" width="880" height="812" rx="8"/>
+    <text class="eyebrow" x="784" y="204">04 · BACKLOG</text>
+    <text class="frame-title" x="784" y="236">Mapa de épicas</text>
+    <text class="small" x="784" y="260">21 historias · 100 SP · Must primero</text>
+  </g>
+  <g>
+    <rect class="card" x="784" y="280" width="392" height="136" rx="8"/>
+    <rect class="tag-box" x="796" y="292" width="52" height="20" rx="4"/>
+    <text class="tag" x="822" y="306" text-anchor="middle">EP-01</text>
+    <text class="card-title" x="796" y="332">Catálogo normalizado</text>
+    <text class="small" x="796" y="356" text-anchor="start" font-weight="400"><tspan x="796" dy="0">13 SP · HU-01 a HU-03</tspan><tspan x="796" dy="18">Descubrir recursos</tspan><tspan x="796" dy="18">Normalizar contratos</tspan><tspan x="796" dy="18">Metadata de gobierno</tspan></text>
+  </g>
+<g>
+    <rect class="card" x="1200" y="280" width="392" height="136" rx="8"/>
+    <rect class="tag-box" x="1212" y="292" width="52" height="20" rx="4"/>
+    <text class="tag" x="1238" y="306" text-anchor="middle">EP-02</text>
+    <text class="card-title" x="1212" y="332">Exploración</text>
+    <text class="small" x="1212" y="356" text-anchor="start" font-weight="400"><tspan x="1212" dy="0">13 SP · HU-04 a HU-06</tspan><tspan x="1212" dy="18">Home y categorías</tspan><tspan x="1212" dy="18">Catálogos separados</tspan><tspan x="1212" dy="18">Buscar y filtrar</tspan></text>
+  </g>
+<g>
+    <rect class="card" x="784" y="440" width="392" height="136" rx="8"/>
+    <rect class="tag-box" x="796" y="452" width="52" height="20" rx="4"/>
+    <text class="tag" x="822" y="466" text-anchor="middle">EP-03</text>
+    <text class="card-title" x="796" y="492">Detalle y documentación</text>
+    <text class="small" x="796" y="516" text-anchor="start" font-weight="400"><tspan x="796" dy="0">13 SP · HU-07 a HU-09</tspan><tspan x="796" dy="18">Ficha consistente</tspan><tspan x="796" dy="18">Documentación segura</tspan><tspan x="796" dy="18">Composición técnica</tspan></text>
+  </g>
+<g>
+    <rect class="card" x="1200" y="440" width="392" height="136" rx="8"/>
+    <rect class="tag-box" x="1212" y="452" width="52" height="20" rx="4"/>
+    <text class="tag" x="1238" y="466" text-anchor="middle">EP-04</text>
+    <text class="card-title" x="1212" y="492">Seguridad visible</text>
+    <text class="small" x="1212" y="516" text-anchor="start" font-weight="400"><tspan x="1212" dy="0">11 SP · HU-10 a HU-12</tspan><tspan x="1212" dy="18">Scores inequívocos</tspan><tspan x="1212" dy="18">Evidencia trazable</tspan><tspan x="1212" dy="18">Bloqueo de secretos</tspan></text>
+  </g>
+<g>
+    <rect class="card dashed" x="784" y="600" width="392" height="136" rx="8"/>
+    <rect class="tag-box" x="796" y="612" width="52" height="20" rx="4"/>
+    <text class="tag" x="822" y="626" text-anchor="middle">EP-05</text>
+    <text class="card-title" x="796" y="652">Gobierno SDLC</text>
+    <text class="small" x="796" y="676" text-anchor="start" font-weight="400"><tspan x="796" dy="0">13 SP · HU-13 a HU-14</tspan><tspan x="796" dy="18">Matriz de cobertura</tspan><tspan x="796" dy="18">Comparar y exportar</tspan></text>
+  </g>
+<g>
+    <rect class="card" x="1200" y="600" width="392" height="136" rx="8"/>
+    <rect class="tag-box" x="1212" y="612" width="52" height="20" rx="4"/>
+    <text class="tag" x="1238" y="626" text-anchor="middle">EP-06</text>
+    <text class="card-title" x="1212" y="652">Issues y contribución</text>
+    <text class="small" x="1212" y="676" text-anchor="start" font-weight="400"><tspan x="1212" dy="0">13 SP · HU-15 a HU-17</tspan><tspan x="1212" dy="18">Consultar issues</tspan><tspan x="1212" dy="18">Sincronizar cambios</tspan><tspan x="1212" dy="18">Propuesta guiada</tspan></text>
+  </g>
+<g>
+    <rect class="card" x="784" y="760" width="392" height="136" rx="8"/>
+    <rect class="tag-box" x="796" y="772" width="52" height="20" rx="4"/>
+    <text class="tag" x="822" y="786" text-anchor="middle">EP-07</text>
+    <text class="card-title" x="796" y="812">Automatización</text>
+    <text class="small" x="796" y="836" text-anchor="start" font-weight="400"><tspan x="796" dy="0">24 SP · HU-18 a HU-21</tspan><tspan x="796" dy="18">Validar recursos</tspan><tspan x="796" dy="18">Persistir cambios</tspan><tspan x="796" dy="18">Publicar y auditar</tspan></text>
+  </g>
+
+  <g>
+    <rect class="frame" x="760" y="1020" width="880" height="500" rx="8"/>
+    <text class="eyebrow" x="784" y="1048">05 · STORY MAP</text>
+    <text class="frame-title" x="784" y="1080">Recorrido y cortes de release</text>
+    <text class="small" x="784" y="1104">Narrativa de izquierda a derecha · prioridad de arriba abajo</text>
+  </g>
+  <rect class="lane" x="784" y="1092" width="832" height="48" rx="4"/>
+  <text class="tag" x="784" y="1140">DESCUBRIR</text><rect class="story" x="784" y="1164" width="144" height="48" rx="4"/><text class="story-text" x="796" y="1192">HU-04 Home</text>
+<rect class="story" x="784" y="1228" width="144" height="48" rx="4"/><text class="story-text" x="796" y="1256">HU-05 Catálogos</text>
+<rect class="story" x="784" y="1292" width="144" height="48" rx="4"/><text class="story-text" x="796" y="1320">HU-06 Filtros</text>
+<text class="tag" x="948" y="1140">EVALUAR</text><rect class="story" x="948" y="1164" width="144" height="48" rx="4"/><text class="story-text" x="960" y="1192">HU-07 Ficha</text>
+<rect class="story" x="948" y="1228" width="144" height="48" rx="4"/><text class="story-text" x="960" y="1256">HU-10 Scores</text>
+<rect class="story" x="948" y="1292" width="144" height="48" rx="4"/><text class="story-text" x="960" y="1320">HU-11 Evidencia</text>
+<text class="tag" x="1112" y="1140">GOBERNAR</text><rect class="story" x="1112" y="1164" width="144" height="48" rx="4"/><text class="story-text" x="1124" y="1192">HU-13 SDLC</text>
+<rect class="story" x="1112" y="1228" width="144" height="48" rx="4"/><text class="story-text" x="1124" y="1256">HU-15 Issues</text>
+<text class="tag" x="1276" y="1140">CONTRIBUIR</text><rect class="story" x="1276" y="1164" width="144" height="48" rx="4"/><text class="story-text" x="1288" y="1192">HU-17 Propuesta</text>
+<rect class="story" x="1276" y="1228" width="144" height="48" rx="4"/><text class="story-text" x="1288" y="1256">HU-16 Sync</text>
+<text class="tag" x="1440" y="1140">PUBLICAR</text><rect class="story" x="1440" y="1164" width="144" height="48" rx="4"/><text class="story-text" x="1452" y="1192">HU-18 Validar</text>
+<rect class="story" x="1440" y="1228" width="144" height="48" rx="4"/><text class="story-text" x="1452" y="1256">HU-19 Persistir</text>
+<rect class="story" x="1440" y="1292" width="144" height="48" rx="4"/><text class="story-text" x="1452" y="1320">HU-20 Deploy</text>
+  <line class="cut" x1="784" y1="1360" x2="1616" y2="1360"/>
+  <rect x="1472" y="1348" width="144" height="24" rx="4" fill="#f5f5f5"/>
+  <text class="tag" x="1544" y="1365" text-anchor="middle" fill="#eb6c36">CORTE MVP</text>
+  <text class="small" x="784" y="1400">MVP · 74 SP de historias · catálogo navegable, seguro y publicable</text>
+  <text class="small" x="784" y="1428">I2 · 21 SP · composición, SDLC, sincronización y auditoría</text>
+  <text class="small" x="784" y="1456">I3 · 5 SP · comparación y exportación de cobertura</text>
+
+  <g>
+    <rect class="frame" x="1672" y="176" width="664" height="460" rx="8"/>
+    <text class="eyebrow" x="1696" y="204">06 · FORECAST</text>
+    <text class="frame-title" x="1696" y="236">Roadmap · 7 sprints / 14 semanas</text>
+    <text class="small" x="1696" y="260">31 ago-4 dic 2026 · velocidad objetivo 28 SP</text>
+  </g>
+  <g>
+    <text class="tag" x="1696" y="302">S1</text>
+    <rect class="bar" x="1740" y="284" width="320" height="32" rx="4"/>
+    <text class="bar-label" x="1752" y="305">Fundaciones · 16 SP + spikes</text>
+  </g>
+<g>
+    <text class="tag" x="1696" y="346">S2</text>
+    <rect class="bar" x="1740" y="328" width="464" height="32" rx="4"/>
+    <text class="bar-label" x="1752" y="349">Catálogo · 28 SP</text>
+  </g>
+<g>
+    <text class="tag" x="1696" y="390">S3</text>
+    <rect class="bar" x="1740" y="372" width="476" height="32" rx="4"/>
+    <text class="bar-label" x="1752" y="393">Publicación · 29 SP</text>
+  </g>
+<g>
+    <text class="tag" x="1696" y="434">S4</text>
+    <rect class="bar" x="1740" y="416" width="416" height="32" rx="4"/>
+    <text class="bar-label" x="1752" y="437">Experiencia · 24 SP</text>
+  </g>
+<g>
+    <text class="tag" x="1696" y="478">S5</text>
+    <rect class="bar focal" x="1740" y="460" width="344" height="32" rx="4"/>
+    <text class="bar-label" x="1752" y="481">MVP · 18 SP</text>
+  </g>
+<g>
+    <text class="tag" x="1696" y="522">S6</text>
+    <rect class="bar" x="1740" y="504" width="356" height="32" rx="4"/>
+    <text class="bar-label" x="1752" y="525">Gobierno · 19 SP</text>
+  </g>
+<g>
+    <text class="tag" x="1696" y="566">S7</text>
+    <rect class="bar" x="1740" y="548" width="224" height="32" rx="4"/>
+    <text class="bar-label" x="1752" y="569">Cierre · 8 SP</text>
+  </g>
+  <text class="small" x="1696" y="604">MVP al cierre de S5 · escenario acelerado: 6 sprints</text>
+
+  <g>
+    <rect class="frame" x="1672" y="668" width="664" height="400" rx="8"/>
+    <text class="eyebrow" x="1696" y="696">07 · TRABAJO TÉCNICO</text>
+    <text class="frame-title" x="1696" y="728">Spikes, enablers y deuda</text>
+    <text class="small" x="1696" y="752">Decidir primero · habilitar después · reducir riesgo siempre</text>
+  </g>
+  <g>
+    <rect class="card" x="1696" y="776" width="192" height="236" rx="8"/>
+    <rect class="tag-box" x="1708" y="788" width="72" height="20" rx="4"/>
+    <text class="tag" x="1744" y="802" text-anchor="middle">4 SPIKES</text>
+    <text class="card-title" x="1708" y="828">9 días</text>
+    <text class="small" x="1708" y="852" text-anchor="start" font-weight="400"><tspan x="1708" dy="0">SP-01 Scoring</tspan><tspan x="1708" dy="18">SP-02 Issues</tspan><tspan x="1708" dy="18">SP-03 Fechas</tspan><tspan x="1708" dy="18">SP-04 Rollback</tspan></text>
+  </g>
+  <g>
+    <rect class="card" x="1908" y="776" width="192" height="236" rx="8"/>
+    <rect class="tag-box" x="1920" y="788" width="88" height="20" rx="4"/>
+    <text class="tag" x="1964" y="802" text-anchor="middle">6 ENABLERS</text>
+    <text class="card-title" x="1920" y="828">26 puntos</text>
+    <text class="small" x="1920" y="852" text-anchor="start" font-weight="400"><tspan x="1920" dy="0">Schemas y fixtures</tspan><tspan x="1920" dy="18">Workflows seguros</tspan><tspan x="1920" dy="18">Harness de calidad</tspan><tspan x="1920" dy="18">Forms y exportación</tspan></text>
+  </g>
+  <g>
+    <rect class="card dashed" x="2120" y="776" width="192" height="236" rx="8"/>
+    <rect class="tag-box" x="2132" y="788" width="72" height="20" rx="4"/>
+    <text class="tag" x="2168" y="802" text-anchor="middle">4 DEUDAS</text>
+    <text class="card-title" x="2132" y="828">16 puntos</text>
+    <text class="small" x="2132" y="852" text-anchor="start" font-weight="400"><tspan x="2132" dy="0">Score de gobierno</tspan><tspan x="2132" dy="18">Contrato agentes</tspan><tspan x="2132" dy="18">Datos no confiables</tspan><tspan x="2132" dy="18">SLO medibles</tspan></text>
+  </g>
+
+  <g>
+    <rect class="frame" x="1672" y="1100" width="320" height="420" rx="8"/>
+    <text class="eyebrow" x="1696" y="1128">08 · CALIDAD</text>
+    <text class="frame-title" x="1696" y="1160">DoD integrado</text>
+    <text class="small" x="1696" y="1184">Hecho significa evidencia</text>
+  </g>
+  <text class="body" x="1696" y="1216" text-anchor="start" font-weight="400"><tspan x="1696" dy="0">Criterios demostrados</tspan><tspan x="1696" dy="36">Pruebas verdes en CI</tspan><tspan x="1696" dy="36">Accesibilidad y responsive</tspan><tspan x="1696" dy="36">Seguridad sin secretos</tspan><tspan x="1696" dy="36">Documentación actualizada</tspan><tspan x="1696" dy="36">Desplegado y trazable</tspan><tspan x="1696" dy="36">Aceptado por Product Owner</tspan></text>
+
+  <g>
+    <rect class="frame" x="2016" y="1100" width="320" height="420" rx="8"/>
+    <text class="eyebrow" x="2040" y="1128">09 · GOBIERNO</text>
+    <text class="frame-title" x="2040" y="1160">Métricas y riesgos</text>
+    <text class="small" x="2040" y="1184">Revisar cada Sprint Review</text>
+  </g>
+  <text class="small" x="2040" y="1212" text-anchor="start" font-weight="400"><tspan x="2040" dy="0">MÉTRICAS</tspan><tspan x="2040" dy="28">Cobertura de metadata</tspan><tspan x="2040" dy="28">Evaluación vigente</tspan><tspan x="2040" dy="28">Tiempo hasta publicación</tspan><tspan x="2040" dy="28">Commits redundantes = 0</tspan><tspan x="2040" dy="28"></tspan><tspan x="2040" dy="28">RIESGOS</tspan><tspan x="2040" dy="28">Velocidad sin histórico</tspan><tspan x="2040" dy="28">Dependencias de seguridad</tspan><tspan x="2040" dy="28">Permisos y API de Issues</tspan></text>
+
+  <line x1="64" y1="1560" x2="2336" y2="1560" stroke="#bfc0c0"/>
+  <text class="tag" x="64" y="1584">LECTURA: PRODUCTO → BACKLOG → ENTREGA → EVIDENCIA</text>
+  <text class="small" x="2336" y="1584" text-anchor="end">Fuente: specs/backlog-producto · versión 1.0</text>
+</svg>

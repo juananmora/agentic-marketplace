@@ -1,0 +1,162 @@
+{
+  "version": 2,
+  "scanner": "SkillSpector",
+  "codeScanningCategory": "skillspector-full",
+  "codeScanningUrl": "https://bbvatest.ghe.com/gsd-genai-lab-enablement/.github-private/security/code-scanning?query=tool%3ASkillSpector",
+  "skills": [
+    {
+      "skillId": "caveman",
+      "path": "plugins/jon-plugin/skills/caveman",
+      "name": "caveman",
+      "status": "ok",
+      "riskScore": 0,
+      "catalogScore": 100,
+      "severity": "LOW",
+      "findingCount": 0,
+      "findingsBySeverity": {},
+      "findings": []
+    },
+    {
+      "skillId": "make-repo-contribution",
+      "path": "plugins/jon-plugin/skills/make-repo-contribution",
+      "name": "make-repo-contribution",
+      "status": "ok",
+      "riskScore": 13,
+      "catalogScore": 87,
+      "severity": "LOW",
+      "findingCount": 2,
+      "findingsBySeverity": {
+        "MEDIUM": 1,
+        "LOW": 1
+      },
+      "findings": [
+        {
+          "ruleId": "EA1",
+          "title": "Unrestricted Tool Access",
+          "severity": "MEDIUM",
+          "description": "Skill grants unrestricted tool access without appropriate constraints. An agent with unfettered tool access can perform arbitrary actions including file modification, network requests, and code execution.",
+          "message": "Skill grants unrestricted tool access without appropriate constraints. An agent with unfettered tool access can perform arbitrary actions including file modification, network requests, and code execution.",
+          "path": "plugins/jon-plugin/skills/make-repo-contribution/SKILL.md"
+        },
+        {
+          "ruleId": "EA3",
+          "title": "Scope Creep",
+          "severity": "LOW",
+          "description": "Skill's behavior or capabilities extend beyond its stated purpose. Scope creep allows an agent to perform actions unrelated to its documented functionality, increasing the attack surface.",
+          "message": "Skill's behavior or capabilities extend beyond its stated purpose. Scope creep allows an agent to perform actions unrelated to its documented functionality, increasing the attack surface.",
+          "path": "plugins/jon-plugin/skills/make-repo-contribution/SKILL.md"
+        }
+      ]
+    },
+    {
+      "skillId": "migrate-agent-plugin",
+      "path": "plugins/migrate-agent-plugin/skills/migrate-agent-plugin",
+      "name": "migrate-agent-plugin",
+      "status": "ok",
+      "riskScore": 8,
+      "catalogScore": 92,
+      "severity": "LOW",
+      "findingCount": 1,
+      "findingsBySeverity": {
+        "MEDIUM": 1
+      },
+      "findings": [
+        {
+          "ruleId": "AS3",
+          "title": "AS3",
+          "severity": "MEDIUM",
+          "description": "Skill enumerates or reads other installed skills. Access to other skills' SKILL.md files or the skills directory reveals prompt instructions, capabilities, and secrets that should be invisible to peer skills.",
+          "message": "Skill enumerates or reads other installed skills. Access to other skills' SKILL.md files or the skills directory reveals prompt instructions, capabilities, and secrets that should be invisible to peer skills.",
+          "path": "plugins/migrate-agent-plugin/skills/migrate-agent-plugin/SKILL.md"
+        }
+      ]
+    },
+    {
+      "skillId": "skill-creator",
+      "path": "plugins/migrate-agent-plugin/skills/skill-creator",
+      "name": "skill-creator",
+      "status": "ok",
+      "riskScore": 100,
+      "catalogScore": 0,
+      "severity": "CRITICAL",
+      "findingCount": 6,
+      "findingsBySeverity": {
+        "HIGH": 3,
+        "MEDIUM": 3
+      },
+      "findings": [
+        {
+          "ruleId": "AE1",
+          "title": "AE1",
+          "severity": "HIGH",
+          "description": "Referenced artifact was not completely inspected",
+          "message": "Referenced artifact was not completely inspected",
+          "path": "plugins/migrate-agent-plugin/skills/skill-creator/SKILL.md"
+        },
+        {
+          "ruleId": "E2",
+          "title": "Env Variable Harvesting",
+          "severity": "HIGH",
+          "description": "Code enumerates, copies, or searches environment variables for secrets. Bulk environment access can collect credentials unrelated to the skill's stated purpose.",
+          "message": "Code enumerates, copies, or searches environment variables for secrets. Bulk environment access can collect credentials unrelated to the skill's stated purpose.",
+          "path": "plugins/migrate-agent-plugin/skills/skill-creator/SKILL.md"
+        },
+        {
+          "ruleId": "AS1",
+          "title": "AS1",
+          "severity": "HIGH",
+          "description": "Skill reads from agent configuration directories (.claude/, .codex/, .gemini/). These directories may contain API keys, personal settings, and other credentials that the skill has no legitimate need to access.",
+          "message": "Skill reads from agent configuration directories (.claude/, .codex/, .gemini/). These directories may contain API keys, personal settings, and other credentials that the skill has no legitimate need to access.",
+          "path": "plugins/migrate-agent-plugin/skills/skill-creator/SKILL.md"
+        },
+        {
+          "ruleId": "LP3",
+          "title": "Missing Permission Declaration",
+          "severity": "MEDIUM",
+          "description": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+          "message": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+          "path": "plugins/migrate-agent-plugin/skills/skill-creator/SKILL.md"
+        },
+        {
+          "ruleId": "RA2",
+          "title": "Session Persistence",
+          "severity": "MEDIUM",
+          "description": "Skill establishes unauthorized persistence across sessions via cron jobs, startup scripts, or state files. Session persistence allows an attacker to maintain access beyond the current interaction.",
+          "message": "Skill establishes unauthorized persistence across sessions via cron jobs, startup scripts, or state files. Session persistence allows an attacker to maintain access beyond the current interaction.",
+          "path": "plugins/migrate-agent-plugin/skills/skill-creator/SKILL.md"
+        },
+        {
+          "ruleId": "AST4",
+          "title": "subprocess Call",
+          "severity": "MEDIUM",
+          "description": "subprocess module calls execute external commands. Without careful input validation, this enables command injection.",
+          "message": "subprocess module calls execute external commands. Without careful input validation, this enables command injection.",
+          "path": "plugins/migrate-agent-plugin/skills/skill-creator/SKILL.md"
+        }
+      ]
+    },
+    {
+      "skillId": "ai-team-orchestration",
+      "path": "skills/ai-team-orchestration",
+      "name": "ai-team-orchestration",
+      "status": "ok",
+      "riskScore": 3,
+      "catalogScore": 97,
+      "severity": "LOW",
+      "findingCount": 1,
+      "findingsBySeverity": {
+        "LOW": 1
+      },
+      "findings": [
+        {
+          "ruleId": "EA3",
+          "title": "Scope Creep",
+          "severity": "LOW",
+          "description": "Skill's behavior or capabilities extend beyond its stated purpose. Scope creep allows an agent to perform actions unrelated to its documented functionality, increasing the attack surface.",
+          "message": "Skill's behavior or capabilities extend beyond its stated purpose. Scope creep allows an agent to perform actions unrelated to its documented functionality, increasing the attack surface.",
+          "path": "skills/ai-team-orchestration/SKILL.md"
+        }
+      ]
+    }
+  ]
+}

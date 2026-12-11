@@ -1,0 +1,27 @@
+---
+import skillsData from "../../../../public/data/skills.json";
+import SkillDocumentationPage from "../../../components/SkillDocumentationPage.astro";
+
+interface SkillItem {
+  id: string;
+  title: string;
+  description?: string;
+  path: string;
+  documentationPath?: string | null;
+}
+
+export function getStaticPaths() {
+  return (skillsData.items as SkillItem[]).map((item) => ({
+    params: { id: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props as { item: SkillItem };
+---
+
+<SkillDocumentationPage
+  item={item}
+  active="documentation"
+  documentPath={item.documentationPath}
+/>

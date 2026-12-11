@@ -1,0 +1,94 @@
+---
+const { vscodeUrl, insidersUrl, rawMarkdown, filePath, installable = true, downloadBundleFiles = [] } = Astro.props as {
+  vscodeUrl: string;
+  insidersUrl: string;
+  rawMarkdown?: string;
+  filePath?: string;
+  installable?: boolean;
+  downloadBundleFiles?: Array<{ name: string; path: string }>;
+};
+const downloadFilesAttribute = downloadBundleFiles.length > 0
+  ? JSON.stringify(downloadBundleFiles)
+  : undefined;
+---
+
+{installable ? (
+<div class="install-dropdown" data-install-menu>
+  <a
+    class="btn btn-primary install-btn-main"
+    href={vscodeUrl}
+    target="_blank"
+    rel="noopener"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg
+    >
+    Instalar
+  </a>
+  <button
+    type="button"
+    class="btn btn-primary install-btn-toggle"
+    aria-label="Más opciones de instalación"
+    aria-haspopup="true"
+    aria-expanded="false"
+    data-install-toggle
+  >
+    <svg
+      viewBox="0 0 16 16"
+      width="12"
+      height="12"
+      fill="currentColor"
+      aria-hidden="true"
+      ><path
+        d="M4.427 7.427l3.396 3.396a.25.25 0 00.354 0l3.396-3.396A.25.25 0 0011.396 7H4.604a.25.25 0 00-.177.427z"
+      ></path></svg
+    >
+  </button>
+  <div class="install-dropdown-menu" role="menu">
+    <a href={vscodeUrl} target="_blank" rel="noopener" role="menuitem"
+      >Instalar en VS Code</a
+    >
+    <a href={insidersUrl} target="_blank" rel="noopener" role="menuitem"
+      >Instalar en VS Code Insiders</a
+    >
+    <div class="dropdown-divider" role="separator" aria-hidden="true"></div>
+    <a
+      href="#"
+      role="menuitem"
+      data-action={downloadFilesAttribute ? "download-zip" : "download"}
+      data-path={filePath}
+      data-download-files={downloadFilesAttribute}
+      data-download-root-level={downloadFilesAttribute ? "true" : undefined}
+    >Descargar archivo</a>
+    {
+      rawMarkdown && (
+        <a href="#" role="menuitem" data-action="copy-markdown">
+          Copiar Markdown
+        </a>
+      )
+    }
+  </div>
+</div>
+) : (
+  <button
+    type="button"
+    class="btn btn-primary"
+    data-action={downloadFilesAttribute ? "download-zip" : "download"}
+    data-path={filePath}
+    data-download-files={downloadFilesAttribute}
+    data-download-root-level={downloadFilesAttribute ? "true" : undefined}
+  >
+    <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+      <path d="M7.47 10.78a.75.75 0 0 0 1.06 0l3.75-3.75a.75.75 0 0 0-1.06-1.06L8.75 8.44V1.75a.75.75 0 0 0-1.5 0v6.69L4.78 5.97a.75.75 0 0 0-1.06 1.06l3.75 3.75ZM3.75 13a.75.75 0 0 0 0 1.5h8.5a.75.75 0 0 0 0-1.5h-8.5Z" />
+    </svg>
+    Descargar configuración
+  </button>
+)}

@@ -1,0 +1,100 @@
+name: Skill Security Scan (Full)
+
+# Scans EVERY skill component with SkillSpector (NVIDIA, Apache-2.0) static
+# analysis. Runs daily and on demand, updates catalog security scores, and
+# uploads an aggregated SARIF plus a Markdown summary to the run.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * *'  # Daily at 06:00 UTC
+
+permissions:
+  actions: read
+  contents: write
+  security-events: write
+
+concurrency:
+  group: skill-security-score-sync
+  cancel-in-progress: false
+
+jobs:
+  skill-scan-all:
+    name: SkillSpector (all skills)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install SkillSpector
+        run: pip install "git+https://github.com/NVIDIA/skillspector.git@main"
+
+      - name: Run SkillSpector on all skills
+        id: scan
+        continue-on-error: true
+        run: |
+          python .github/scripts/skillspector_scan.py \
+            --all \
+            --root . \
+            --threshold 50 \
+            --output-md skillspector-report.md \
+            --output-sarif skillspector.sarif \
+            --output-json website/data/skill-security.json
+
+      - name: Publish summary
+        if: always()
+        run: cat skillspector-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report artifacts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: skillspector-full-report
+          path: |
+            skillspector-report.md
+            skillspector.sarif
+            website/data/skill-security.json
+          retention-days: 90
+
+      - name: Upload SARIF to code scanning
+        if: always()
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: skillspector.sarif
+          category: skillspector-full
+
+      - name: Update catalog skill scores
+        id: update_scores
+        if: steps.scan.outputs.errors == '0' && steps.scan.outputs.scanned != '0'
+        run: |
+          python .github/scripts/update_skill_scores.py \
+            --results website/data/skill-security.json \
+            --metadata website/data/resource-metadata.json
+
+      - name: Commit and push updated scores
+        if: steps.update_scores.outcome == 'success'
+        env:
+          BRANCH_NAME: ${{ github.event.repository.default_branch }}
+        run: |
+          if [ -z "$(git status --porcelain -- website/data/resource-metadata.json website/data/skill-security.json)" ]; then
+            echo "Skill scores and security findings are already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- website/data/resource-metadata.json website/data/skill-security.json
+          git commit -m "chore: update SkillSpector security data"
+          git pull --rebase origin "$BRANCH_NAME"
+          git push origin "HEAD:$BRANCH_NAME"

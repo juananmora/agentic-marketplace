@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "standard": "Agent Plugins v1.0.0",
+  "generatedAt": "2026-09-18T07:01:25.496647Z",
+  "summary": {
+    "status": "compliant",
+    "plugins": 2,
+    "skills": 4,
+    "mcpServers": 1,
+    "errors": 0,
+    "warnings": 0
+  },
+  "plugins": [
+    {
+      "pluginId": "jon-plugin",
+      "directory": "plugins/jon-plugin",
+      "status": "compliant",
+      "skills": [
+        "caveman",
+        "make-repo-contribution"
+      ],
+      "hasMcp": false,
+      "extensions": [
+        "com.github.bbva"
+      ],
+      "controls": [
+        {
+          "name": "Descubrimiento del plugin",
+          "description": "Que `plugins/` exista, contenga al menos un plugin y solo tenga directorios hijos inmediatos regulares, sin enlaces simbólicos.",
+          "status": "compliant"
+        },
+        {
+          "name": "Manifest y esquema de `plugin.json`",
+          "description": "Que exista un `plugin.json` regular, sea JSON válido y cumpla completamente el esquema oficial Agent Plugins 1.0.0.",
+          "status": "compliant"
+        },
+        {
+          "name": "Nombre, versión y namespaces",
+          "description": "Que el nombre respete el formato permitido, la versión use Semantic Versioning y los namespaces de extensiones empleen dominio inverso válido.",
+          "status": "compliant"
+        },
+        {
+          "name": "Estructura de `skills/`",
+          "description": "Que `skills/`, si existe, sea un directorio regular y cada hijo inmediato sea un directorio no simbólico con un archivo regular `SKILL.md`.",
+          "status": "compliant"
+        },
+        {
+          "name": "Esquema de `mcp.json`",
+          "description": "Que `mcp.json`, si existe, sea un archivo regular, contenga JSON válido y cumpla el esquema oficial Agent Plugins 1.0.0.",
+          "status": "not_applicable"
+        },
+        {
+          "name": "Semántica y seguridad MCP",
+          "description": "Que los servidores MCP usen transportes válidos, comandos ejecutables seguros, marcadores `PLUGIN_*` solo donde se expanden, HTTPS remoto y URL sin credenciales.",
+          "status": "not_applicable"
+        },
+        {
+          "name": "Contención de rutas y enlaces simbólicos",
+          "description": "Que todos los enlaces simbólicos sean resolubles y sus destinos permanezcan dentro de la raíz física del plugin.",
+          "status": "compliant"
+        },
+        {
+          "name": "Ausencia de secretos fuera de `skills/`",
+          "description": "Que los archivos fuera de `skills/` no contengan patrones de claves privadas, tokens de GitHub o claves de acceso de AWS.",
+          "status": "compliant"
+        },
+        {
+          "name": "Coherencia con el marketplace",
+          "description": "Que cada plugin local esté publicado una sola vez en el marketplace y que su fuente, nombre y versión coincidan con `plugin.json`.",
+          "status": "compliant"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "pluginId": "migrate-agent",
+      "directory": "plugins/migrate-agent-plugin",
+      "status": "compliant",
+      "skills": [
+        "migrate-agent-plugin",
+        "skill-creator"
+      ],
+      "hasMcp": true,
+      "extensions": [
+        "com.github.copilot",
+        "com.openai"
+      ],
+      "controls": [
+        {
+          "name": "Descubrimiento del plugin",
+          "description": "Que `plugins/` exista, contenga al menos un plugin y solo tenga directorios hijos inmediatos regulares, sin enlaces simbólicos.",
+          "status": "compliant"
+        },
+        {
+          "name": "Manifest y esquema de `plugin.json`",
+          "description": "Que exista un `plugin.json` regular, sea JSON válido y cumpla completamente el esquema oficial Agent Plugins 1.0.0.",
+          "status": "compliant"
+        },
+        {
+          "name": "Nombre, versión y namespaces",
+          "description": "Que el nombre respete el formato permitido, la versión use Semantic Versioning y los namespaces de extensiones empleen dominio inverso válido.",
+          "status": "compliant"
+        },
+        {
+          "name": "Estructura de `skills/`",
+          "description": "Que `skills/`, si existe, sea un directorio regular y cada hijo inmediato sea un directorio no simbólico con un archivo regular `SKILL.md`.",
+          "status": "compliant"
+        },
+        {
+          "name": "Esquema de `mcp.json`",
+          "description": "Que `mcp.json`, si existe, sea un archivo regular, contenga JSON válido y cumpla el esquema oficial Agent Plugins 1.0.0.",
+          "status": "compliant"
+        },
+        {
+          "name": "Semántica y seguridad MCP",
+          "description": "Que los servidores MCP usen transportes válidos, comandos ejecutables seguros, marcadores `PLUGIN_*` solo donde se expanden, HTTPS remoto y URL sin credenciales.",
+          "status": "compliant"
+        },
+        {
+          "name": "Contención de rutas y enlaces simbólicos",
+          "description": "Que todos los enlaces simbólicos sean resolubles y sus destinos permanezcan dentro de la raíz física del plugin.",
+          "status": "compliant"
+        },
+        {
+          "name": "Ausencia de secretos fuera de `skills/`",
+          "description": "Que los archivos fuera de `skills/` no contengan patrones de claves privadas, tokens de GitHub o claves de acceso de AWS.",
+          "status": "compliant"
+        },
+        {
+          "name": "Coherencia con el marketplace",
+          "description": "Que cada plugin local esté publicado una sola vez en el marketplace y que su fuente, nombre y versión coincidan con `plugin.json`.",
+          "status": "compliant"
+        }
+      ],
+      "findings": []
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+---
+import { REPOSITORY_BLOB_BASE } from "../../config/catalog";
+import type { SkillSecurityReport } from "../../lib/skill-security";
+
+interface Props {
+  report: SkillSecurityReport | null;
+  riskScore?: number;
+  scoreSource?: string;
+}
+
+const { report, riskScore, scoreSource } = Astro.props as Props;
+const wasScanned = scoreSource === "SkillSpector" && typeof riskScore === "number";
+const isClean = report?.findingCount === 0 || (!report && wasScanned && riskScore === 0);
+
+function severityClass(severity: string): string {
+  const normalized = severity.toLowerCase();
+  return ["critical", "high", "medium", "low"].includes(normalized)
+    ? normalized
+    : "unknown";
+}
+
+function findingUrl(path: string, line?: number): string {
+  const suffix = line ? `#L${line}` : "";
+  return `${REPOSITORY_BLOB_BASE}/${path}${suffix}`;
+}
+---
+
+<section class="skill-security" aria-labelledby="skill-security-title">
+  <header class="skill-security-header">
+    <div>
+      <p class="skill-security-eyebrow">SkillSpector</p>
+      <h2 id="skill-security-title">Seguridad</h2>
+    </div>
+    {
+      report?.codeScanningUrl && (
+        <a
+          class="btn btn-secondary btn-small"
+          href={report.codeScanningUrl}
+          target="_blank"
+          rel="noopener"
+        >
+          Ver en Code Scanning
+        </a>
+      )
+    }
+  </header>
+
+  {
+    report && report.findingCount > 0 ? (
+      <>
+        <div class="skill-security-summary" aria-label="Resumen de seguridad">
+          <div>
+            <span>Hallazgos</span>
+            <strong>{report.findingCount}</strong>
+          </div>
+          <div>
+            <span>Riesgo</span>
+            <strong>{report.riskScore}/100</strong>
+          </div>
+          <div>
+            <span>Score</span>
+            <strong>{report.catalogScore}/100</strong>
+          </div>
+        </div>
+
+        <div class="skill-security-findings" role="list" aria-label="Hallazgos de seguridad">
+          {report.findings.map((finding) => (
+            <article class="skill-security-finding" role="listitem">
+              <div class="skill-security-finding-heading">
+                <span class={`skill-security-severity ${severityClass(finding.severity)}`}>
+                  {finding.severity}
+                </span>
+                <code>{finding.ruleId}</code>
+              </div>
+              <div class="skill-security-finding-body">
+                <h3>{finding.title}</h3>
+                <p>{finding.message || finding.description}</p>
+                <a
+                  href={findingUrl(finding.path, finding.startLine)}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {finding.path}{finding.startLine ? `:${finding.startLine}` : ""}
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </>
+    ) : isClean ? (
+      <div class="skill-security-state clean">
+        <strong>Sin hallazgos detectados</strong>
+        <p>
+          El último análisis de SkillSpector registró un riesgo de {report?.riskScore ?? 0}/100.
+        </p>
+      </div>
+    ) : wasScanned ? (
+      <div class="skill-security-state pending">
+        <strong>Detalle pendiente de publicación</strong>
+        <p>
+          La skill tiene un riesgo registrado de {riskScore}/100. Ejecuta Skill Security Scan
+          (Full) para publicar los hallazgos detallados.
+        </p>
+      </div>
+    ) : (
+      <div class="skill-security-state unavailable">
+        <strong>Análisis no disponible</strong>
+        <p>Esta skill todavía no dispone de resultados publicados por SkillSpector.</p>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .skill-security {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .skill-security-header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-security-header h2,
+  .skill-security-finding h3,
+  .skill-security-state p {
+    margin: 0;
+  }
+
+  .skill-security-header h2 {
+    color: var(--color-text-emphasis);
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
+  }
+
+  .skill-security-eyebrow {
+    margin: 0 0 0.2rem;
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .skill-security-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-block: 1px solid var(--color-border);
+  }
+
+  .skill-security-summary div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 !important;
+    padding: 0.8rem 1rem;
+    min-height: 3.6rem;
+  }
+
+  .skill-security-summary div + div {
+    border-left: 1px solid var(--color-border);
+  }
+
+  .skill-security-summary span {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .skill-security-summary strong {
+    color: var(--color-text-emphasis);
+    font-size: 1.15rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .skill-security-findings {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .skill-security-finding {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-bg-secondary);
+  }
+
+  .skill-security-finding-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .skill-security-severity {
+    padding: 0.2rem 0.4rem;
+    border-radius: 3px;
+    color: #071d2d;
+    font-size: 0.68rem;
+    font-weight: 800;
+  }
+
+  .skill-security-severity.critical,
+  .skill-security-severity.high {
+    background: #ffd8dc;
+    color: #8f1727;
+  }
+
+  .skill-security-severity.medium {
+    background: #fff0bd;
+    color: #694d00;
+  }
+
+  .skill-security-severity.low,
+  .skill-security-severity.unknown {
+    background: #dff6ff;
+    color: #001391;
+  }
+
+  .skill-security-finding-body h3 {
+    color: var(--color-text-emphasis);
+    font-size: 1rem;
+  }
+
+  .skill-security-finding-body p {
+    margin: 0.35rem 0 0.5rem;
+    color: var(--color-text);
+    line-height: 1.55;
+  }
+
+  .skill-security-finding-body a {
+    overflow-wrap: anywhere;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .skill-security-state {
+    padding: 1rem 1.1rem;
+    border-left: 4px solid var(--color-border);
+    background: var(--color-bg-secondary);
+  }
+
+  .skill-security-state strong {
+    color: var(--color-text-emphasis);
+  }
+
+  .skill-security-state p {
+    margin-top: 0.25rem;
+    color: var(--color-text-muted);
+  }
+
+  .skill-security-state.clean {
+    border-left-color: var(--color-success);
+  }
+
+  .skill-security-state.pending {
+    border-left-color: var(--color-warning);
+  }
+
+  @media (max-width: 640px) {
+    .skill-security-header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .skill-security-summary {
+      grid-template-columns: 1fr;
+    }
+
+    .skill-security-summary div + div {
+      border-top: 1px solid var(--color-border);
+      border-left: 0;
+    }
+
+    .skill-security-finding {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

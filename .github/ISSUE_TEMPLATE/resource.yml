@@ -1,0 +1,57 @@
+name: Nuevo recurso del catálogo
+description: Solicita el alta o la actualización de un agente, skill, plugin o MCP
+title: "[Catálogo]: "
+labels:
+  - catalog
+body:
+  - type: dropdown
+    id: resource-type
+    attributes:
+      label: Tipo de recurso
+      options:
+        - Agente
+        - Skill
+        - Plugin
+        - MCP
+        - Instrucciones
+    validations:
+      required: true
+  - type: input
+    id: resource-name
+    attributes:
+      label: Nombre
+      placeholder: Nombre único y descriptivo
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Propósito
+      description: Explica el caso de uso, los usuarios objetivo y el resultado esperado.
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: Equipo responsable
+    validations:
+      required: true
+  - type: textarea
+    id: architecture
+    attributes:
+      label: Arquitectura y fase SDLC
+      description: Indica la arquitectura, fase principal y capacidades transversales aplicables.
+  - type: textarea
+    id: references
+    attributes:
+      label: Referencias
+      description: Añade documentación, repositorios o implementaciones relacionadas.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Comprobaciones
+      options:
+        - label: He revisado que no existe un recurso equivalente en el catálogo.
+          required: true
+        - label: La propuesta no contiene secretos ni datos sensibles.
+          required: true

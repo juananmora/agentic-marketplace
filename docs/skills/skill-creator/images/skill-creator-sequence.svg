@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" role="img" aria-labelledby="title desc">
+  <title id="title">Secuencia de creación y evaluación de una skill</title>
+  <desc id="desc">El usuario define la intención, Skill Creator redacta la skill, el ejecutor compara resultados y el evaluador devuelve evidencia para iterar.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0 0 8 3 0 6Z" fill="#285d78"/></marker>
+    <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0 0 8 3 0 6Z" fill="#001391"/></marker>
+  </defs>
+  <rect width="920" height="540" fill="#f7f9fb"/>
+  <g font-family="Lato,Segoe UI,sans-serif" fill="#071d2d">
+    <g font-size="15" font-weight="700" text-anchor="middle">
+      <rect x="36" y="28" width="152" height="48" rx="6" fill="#fff" stroke="#285d78"/><text x="112" y="58">Usuario</text>
+      <rect x="268" y="28" width="176" height="48" rx="6" fill="#dff6ff" stroke="#001391" stroke-width="2"/><text x="356" y="58">Skill Creator</text>
+      <rect x="520" y="28" width="152" height="48" rx="6" fill="#fff" stroke="#285d78"/><text x="596" y="58">Ejecutor</text>
+      <rect x="732" y="28" width="152" height="48" rx="6" fill="#fff" stroke="#285d78"/><text x="808" y="58">Evaluador</text>
+    </g>
+    <g stroke="#bdd9e6" stroke-dasharray="4 4"><path d="M112 76V508"/><path d="M356 76V508"/><path d="M596 76V508"/><path d="M808 76V508"/></g>
+    <g fill="#285d78" font-size="12">
+      <text x="172" y="116">Objetivo, contexto y criterios</text><path d="M112 128H348" stroke="#285d78" marker-end="url(#arrow)"/>
+      <text x="408" y="172">Borrador + casos de prueba</text><path d="M356 184H588" stroke="#285d78" marker-end="url(#arrow)"/>
+      <text x="616" y="228">Resultados y métricas</text><path d="M596 240H800" stroke="#285d78" marker-end="url(#arrow)"/>
+      <text x="520" y="284">Evaluación formal</text><path d="M808 296H364" stroke="#285d78" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+    </g>
+    <rect x="244" y="324" width="588" height="116" rx="6" fill="#fff" fill-opacity=".7" stroke="#85c8ff"/>
+    <rect x="244" y="324" width="48" height="20" rx="3" fill="#001391"/><text x="268" y="338" fill="#fff" font-family="Consolas,monospace" font-size="9" text-anchor="middle">LOOP</text>
+    <text x="260" y="362" fill="#4f7488" font-family="Consolas,monospace" font-size="10">[hasta cumplir los criterios]</text>
+    <text x="470" y="390" fill="#285d78" font-size="12">Versión revisada</text><path d="M356 402H588" stroke="#285d78" marker-end="url(#arrow)"/>
+    <text x="466" y="466" fill="#001391" font-size="12" font-weight="700">Skill validada y empaquetada</text><path d="M356 478H120" stroke="#001391" stroke-width="2" marker-end="url(#arrow-accent)"/>
+  </g>
+</svg>

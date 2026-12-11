@@ -1,0 +1,184 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import issuesData from '../../public/data/issues.json';
+import PageHeader from '../components/PageHeader.astro';
+import { REPOSITORY_URL } from '../config/catalog';
+
+interface IssueLabel { name: string; color: string; description: string | null }
+interface IssuePerson { login: string; url: string; avatarUrl: string }
+interface Issue {
+  number: number;
+  title: string;
+  state: 'open' | 'closed';
+  url: string;
+  createdAt: string;
+  updatedAt: string;
+  comments: number;
+  author: IssuePerson | null;
+  assignees: IssuePerson[];
+  labels: IssueLabel[];
+  milestone: { title: string; url: string } | null;
+}
+
+const issues = issuesData.items as Issue[];
+const openCount = issues.filter((issue) => issue.state === 'open').length;
+const closedCount = issues.length - openCount;
+const labels = [...new Set(issues.flatMap((issue) => issue.labels.map((label) => label.name)))].sort();
+const assignees = [...new Set(issues.flatMap((issue) => issue.assignees.map((person) => person.login)))].sort();
+const milestones = [...new Set(issues.flatMap((issue) => issue.milestone ? [issue.milestone.title] : []))].sort();
+const newIssueUrl = `${REPOSITORY_URL}/issues/new/choose`;
+const allIssuesUrl = `${REPOSITORY_URL}/issues`;
+const dateFormatter = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+const safeColor = (value: string) => /^[0-9a-f]{6}$/i.test(value) ? `#${value}` : '#6e7781';
+---
+
+<StarlightPage frontmatter={{ title: 'Issues', description: 'Seguimiento de solicitudes e incidencias del catálogo', template: 'splash', prev: false, next: false, editUrl: false }}>
+  <div id="main-content" class="issues-page">
+    <PageHeader title="Issues" description="Seguimiento de solicitudes e incidencias del catálogo" />
+
+    <div class="issues-content">
+      <div class="container">
+        <section class="issues-summary" aria-label="Resumen de issues">
+          <div class="issue-stat"><strong>{openCount}</strong><span>Abiertas</span></div>
+          <div class="issue-stat"><strong>{closedCount}</strong><span>Cerradas</span></div>
+          <div class="issue-stat"><strong>{issues.length}</strong><span>Total</span></div>
+          <div class="issues-actions">
+            <a class="btn btn-secondary" href={allIssuesUrl} target="_blank" rel="noopener noreferrer">Ver en GitHub</a>
+            <a class="btn btn-primary" href={newIssueUrl} target="_blank" rel="noopener noreferrer">Nueva issue</a>
+          </div>
+        </section>
+
+        <section class="issue-filters" aria-label="Filtros de issues">
+          <label class="search-field">
+            <span>Buscar</span>
+            <input id="issue-search" type="search" placeholder="Título, número o autor" autocomplete="off" />
+          </label>
+          <label><span>Estado</span><select id="issue-state"><option value="">Todos</option><option value="open">Abiertas</option><option value="closed">Cerradas</option></select></label>
+          <label><span>Etiqueta</span><select id="issue-label"><option value="">Todas</option>{labels.map((label) => <option value={label}>{label}</option>)}</select></label>
+          <label><span>Responsable</span><select id="issue-assignee"><option value="">Todos</option>{assignees.map((login) => <option value={login}>{login}</option>)}</select></label>
+          <label><span>Milestone</span><select id="issue-milestone"><option value="">Todos</option>{milestones.map((milestone) => <option value={milestone}>{milestone}</option>)}</select></label>
+        </section>
+
+        <div class="issues-list-header">
+          <p id="issue-results" aria-live="polite">{issues.length} issues</p>
+          {issuesData.syncedAt && <p>Actualizado {dateFormatter.format(new Date(issuesData.syncedAt))}</p>}
+        </div>
+
+        <div id="issues-list" class="issues-list">
+          {issues.map((issue) => (
+            <article
+              class="issue-row"
+              data-search={`${issue.number} ${issue.title} ${issue.author?.login ?? ''}`.toLowerCase()}
+              data-state={issue.state}
+              data-labels={JSON.stringify(issue.labels.map((label) => label.name))}
+              data-assignees={JSON.stringify(issue.assignees.map((person) => person.login))}
+              data-milestone={issue.milestone?.title ?? ''}
+            >
+              <span class:list={['issue-state-icon', issue.state]} aria-label={issue.state === 'open' ? 'Abierta' : 'Cerrada'}></span>
+              <div class="issue-main">
+                <a class="issue-title" href={issue.url} target="_blank" rel="noopener noreferrer">{issue.title}</a>
+                {issue.labels.length > 0 && <div class="issue-labels">{issue.labels.map((label) => <span title={label.description ?? label.name}><i style={`--label-color:${safeColor(label.color)}`}></i>{label.name}</span>)}</div>}
+                <p>
+                  #{issue.number} creada por {issue.author?.login ?? 'usuario desconocido'} · actualizada {dateFormatter.format(new Date(issue.updatedAt))}
+                  {issue.milestone && <> · {issue.milestone.title}</>}
+                </p>
+              </div>
+              <div class="issue-side">
+                {issue.assignees.length > 0 && <div class="issue-assignees" aria-label={`Responsables: ${issue.assignees.map((person) => person.login).join(', ')}`}>{issue.assignees.slice(0, 3).map((person) => <img src={person.avatarUrl} alt="" width="24" height="24" loading="lazy" />)}</div>}
+                {issue.comments > 0 && <span aria-label={`${issue.comments} comentarios`}>◯ {issue.comments}</span>}
+              </div>
+            </article>
+          ))}
+          <div id="issues-empty" class="issues-empty" hidden>
+            <strong>No hay issues que coincidan</strong>
+            <span>Prueba a quitar algún filtro.</span>
+          </div>
+          {issues.length === 0 && <div class="issues-empty"><strong>No hay issues sincronizadas</strong><span>Puedes abrir la primera desde el botón “Nueva issue”.</span></div>}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const controls = ['issue-search', 'issue-state', 'issue-label', 'issue-assignee', 'issue-milestone']
+      .map((id) => document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null);
+    const rows = [...document.querySelectorAll<HTMLElement>('.issue-row')];
+    const result = document.getElementById('issue-results');
+    const empty = document.getElementById('issues-empty');
+
+    function values(raw: string | undefined): string[] {
+      try { return JSON.parse(raw ?? '[]'); } catch { return []; }
+    }
+
+    function applyFilters() {
+      const [search, state, label, assignee, milestone] = controls.map((control) => control?.value.trim().toLowerCase() ?? '');
+      let visible = 0;
+      rows.forEach((row) => {
+        const show = (!search || row.dataset.search?.includes(search))
+          && (!state || row.dataset.state === state)
+          && (!label || values(row.dataset.labels).some((value) => value.toLowerCase() === label))
+          && (!assignee || values(row.dataset.assignees).some((value) => value.toLowerCase() === assignee))
+          && (!milestone || row.dataset.milestone?.toLowerCase() === milestone);
+        row.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (result) result.textContent = `${visible} issue${visible === 1 ? '' : 's'}`;
+      if (empty) empty.hidden = visible !== 0 || rows.length === 0;
+    }
+
+    controls.forEach((control) => {
+      control?.addEventListener(control instanceof HTMLInputElement ? 'input' : 'change', applyFilters);
+    });
+  </script>
+</StarlightPage>
+
+<style>
+  .issues-content { padding: 2rem 1.25rem 4rem; }
+  .issues-summary { display: grid; grid-template-columns: repeat(3, minmax(100px, 150px)) 1fr; gap: 1px; border: 1px solid var(--color-border); border-top: 4px solid #001391; border-radius: 8px; overflow: hidden; background: var(--color-border); }
+  .issues-summary > * { margin: 0; }
+  .issue-stat { min-height: 88px; display: flex; flex-direction: column; justify-content: center; padding: 1rem 1.25rem; background: var(--color-bg-secondary); }
+  .issue-stat strong { font: 700 1.75rem/1 var(--font-serif); color: var(--color-text-emphasis); }
+  .issue-stat span { margin-top: .45rem; color: var(--color-text-muted); font-size: .85rem; }
+  .issues-actions { display: flex; justify-content: flex-end; align-items: center; gap: .75rem; padding: 1rem; background: var(--color-bg-secondary); }
+  .issue-filters { display: grid; grid-template-columns: minmax(220px, 2fr) repeat(4, minmax(130px, 1fr)); gap: .75rem; margin-top: 1.5rem; }
+  .issue-filters label { min-width: 0; margin: 0; }
+  .issue-filters label > span { display: block; margin-bottom: .35rem; color: var(--color-text-muted); font-size: .75rem; font-weight: 700; text-transform: uppercase; }
+  .issue-filters input, .issue-filters select { width: 100%; height: 42px; padding: .55rem .7rem; color: var(--color-text); background: var(--color-bg-secondary); border: 1px solid var(--color-border); border-radius: 4px; }
+  .issues-list-header { display: flex; justify-content: space-between; gap: 1rem; margin: 1.5rem 0 .5rem; color: var(--color-text-muted); font-size: .85rem; }
+  .issues-list-header p { margin: 0; }
+  .issues-list { border-block: 1px solid var(--color-border); }
+  .issue-row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: .9rem; padding: 1rem .75rem; border-bottom: 1px solid var(--color-border); background: var(--color-bg-secondary); }
+  .issue-row:last-of-type { border-bottom: 0; }
+  .issue-row:hover { background: var(--color-card-hover); }
+  .issue-state-icon { width: 13px; height: 13px; margin-top: .35rem; border: 2px solid var(--color-success); border-radius: 50%; }
+  .issue-state-icon.closed { border-color: #8c63d9; }
+  .issue-title { color: var(--color-text-emphasis); font-weight: 700; text-decoration: none; }
+  .issue-title:hover { color: var(--color-link); text-decoration: underline; }
+  .issue-labels { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .55rem; }
+  .issue-labels span { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .45rem; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-text); font-size: .72rem; line-height: 1; }
+  .issue-labels i { width: 7px; height: 7px; border-radius: 50%; background: var(--label-color); }
+  .issue-main p { margin: .55rem 0 0; color: var(--color-text-muted); font-size: .78rem; }
+  .issue-side { display: flex; align-items: center; gap: 1rem; color: var(--color-text-muted); font-size: .8rem; }
+  .issue-assignees { display: flex; }
+  .issue-assignees img { border: 2px solid var(--color-bg-secondary); border-radius: 50%; }
+  .issue-assignees img + img { margin-left: -7px; }
+  .issues-empty { display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: 3rem 1rem; color: var(--color-text-muted); text-align: center; background: var(--color-bg-secondary); }
+  .issues-empty strong { color: var(--color-text-emphasis); }
+  [hidden] { display: none !important; }
+  @media (max-width: 900px) {
+    .issues-summary { grid-template-columns: repeat(3, 1fr); }
+    .issues-actions { grid-column: 1 / -1; justify-content: stretch; }
+    .issues-actions .btn { flex: 1; text-align: center; }
+    .issue-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .search-field { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .issues-content { padding-inline: .75rem; }
+    .issue-stat { min-height: 74px; padding: .75rem; }
+    .issue-stat strong { font-size: 1.4rem; }
+    .issue-filters { grid-template-columns: 1fr; }
+    .search-field { grid-column: auto; }
+    .issue-row { grid-template-columns: 18px minmax(0, 1fr); }
+    .issue-side { grid-column: 2; justify-content: space-between; }
+  }
+</style>

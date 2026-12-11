@@ -1,0 +1,30 @@
+---
+const githubUrl = Astro.props.githubUrl as string;
+const markdownHtml = Astro.props.markdownHtml as string;
+const variants = Astro.props.variants as Array<{
+  environment: string;
+  markdownHtml: string;
+  githubUrl: string;
+}> | undefined;
+const contentVariants = variants?.length
+  ? variants
+  : [{ environment: "Copilot", markdownHtml, githubUrl }];
+---
+
+<div class="detail-main">
+  {contentVariants.map(({ environment, markdownHtml: environmentHtml, githubUrl: environmentGithubUrl }, index) => (
+    <section
+      id={`definition-${environment.toLowerCase()}`}
+      class="detail-section"
+      data-environment-panel={environment}
+      hidden={index !== 0}
+    >
+      <h2>Instrucciones {environment}</h2>
+      {environmentHtml ? (
+        <div class="article-content" set:html={environmentHtml} />
+      ) : (
+        <p class="detail-empty">La vista previa no está disponible. Consulta el archivo <a href={environmentGithubUrl} target="_blank" rel="noopener">en GitHub</a>.</p>
+      )}
+    </section>
+  ))}
+</div>

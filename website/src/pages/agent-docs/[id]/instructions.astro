@@ -1,0 +1,128 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import agentsData from '../../../../public/data/agents.json';
+import AgentDocumentationTabs from '../../../components/AgentDocumentationTabs.astro';
+import BackToTop from '../../../components/BackToTop.astro';
+import Breadcrumb from '../../../components/pages/Breadcrumb.astro';
+import DetailHeader from '../../../components/pages/Header.astro';
+import { repositoryFileUrl } from '../../../config/catalog';
+import { loadDetailPage } from '../../../lib/detail-page';
+
+interface AgentInstructionItem {
+  id: string;
+  title: string;
+  description?: string;
+  path: string;
+  associatedInstructions?: string[];
+}
+
+export function getStaticPaths() {
+  return (agentsData.items as AgentInstructionItem[])
+    .filter((item) => item.associatedInstructions?.length)
+    .map((item) => ({
+      params: { id: item.id },
+      props: { item },
+    }));
+}
+
+const { item } = Astro.props as { item: AgentInstructionItem };
+const instructionPages = (item.associatedInstructions ?? []).map((instructionPath) => ({
+  path: instructionPath,
+  ...loadDetailPage({ path: instructionPath }, 'instruction'),
+}));
+const firstInstruction = instructionPages[0];
+const instructionLabel = (filePath: string) => filePath.split('/').pop() ?? filePath;
+---
+
+<StarlightPage frontmatter={{ title: `${item.title}: instrucciones`, description: `Instrucciones asociadas a ${item.title}`, template: 'splash', prev: false, next: false, editUrl: false }}>
+  <div id="main-content" class="resource-detail-page agent-instructions-page" data-resource-detail>
+    <div class="container">
+      <Breadcrumb paths={[{ name: 'Home', href: '/' }, { name: 'Agentes', href: '/agents/' }]} title={item.title} />
+      <DetailHeader item={item} />
+      <AgentDocumentationTabs agentId={item.id} active="instructions" hasInstructions />
+
+      <div class="detail-main">
+        <section class="detail-section" aria-labelledby="instructions-heading">
+          <div class="instructions-heading-row">
+            <h2 id="instructions-heading">Instrucciones asociadas</h2>
+            {instructionPages.length > 1 && (
+              <label>
+                <span>Archivo</span>
+                <select data-instruction-selector aria-controls="instruction-content">
+                  {instructionPages.map((instruction, index) => (
+                    <option value={instruction.path} selected={index === 0}>{instructionLabel(instruction.path)}</option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </div>
+
+          {instructionPages.map((instruction, index) => (
+            <article id={index === 0 ? 'instruction-content' : undefined} class="instruction-content" data-instruction-panel={instruction.path} hidden={index !== 0}>
+              <p class="instruction-file">{instructionLabel(instruction.path)}</p>
+              {instruction.markdownHtml ? (
+                <div class="article-content" set:html={instruction.markdownHtml} />
+              ) : (
+                <p>La vista previa no está disponible. Consulta el archivo <a href={repositoryFileUrl(instruction.path)} target="_blank" rel="noopener">en GitHub</a>.</p>
+              )}
+            </article>
+          ))}
+        </section>
+      </div>
+    </div>
+  </div>
+  <BackToTop />
+
+  <script>
+    document.querySelectorAll<HTMLSelectElement>('[data-instruction-selector]').forEach((selector) => {
+      selector.addEventListener('change', () => {
+        document.querySelectorAll<HTMLElement>('[data-instruction-panel]').forEach((panel) => {
+          panel.hidden = panel.dataset.instructionPanel !== selector.value;
+        });
+      });
+    });
+  </script>
+</StarlightPage>
+
+<style>
+  .instructions-heading-row {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .instructions-heading-row h2 {
+    margin-bottom: 0;
+  }
+
+  .instructions-heading-row label {
+    display: grid;
+    gap: 0.35rem;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .instructions-heading-row select {
+    min-width: min(24rem, 80vw);
+    padding: 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--sl-color-bg);
+    color: var(--color-text);
+  }
+
+  .instruction-file {
+    margin-top: 1.25rem;
+    color: var(--color-text-muted);
+    font-family: var(--sl-font-mono);
+    font-size: 0.85rem;
+  }
+
+  .agent-instructions-page .article-content {
+    width: 100%;
+    max-width: none;
+  }
+</style>

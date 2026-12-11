@@ -1,0 +1,251 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import Icon from "../components/Icon.astro";
+import BackToTop from "../components/BackToTop.astro";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "SDLC Engineering AI",
+    description:
+      "Agentes, skills, servidores MCP y plugins para acelerar la ingeniería de software con IA en BBVA",
+    template: "splash",
+    pagefind: false,
+    prev: false,
+    next: false,
+    editUrl: false,
+    head: [
+      {
+        tag: "meta",
+        attrs: {
+          property: "og:type",
+          content: "website",
+        },
+      },
+      {
+        tag: "meta",
+        attrs: {
+          property: "og:image",
+          content: `${base}images/bbva-la-vela-hero.jpg`,
+        },
+      },
+    ],
+  }}
+  hasSidebar={false}
+>
+  <div id="main-content">
+    <section class="hero home-reveal" aria-labelledby="hero-heading" style="--reveal-delay: 40ms;">
+      <img
+        class="hero-media"
+        src={`${base}images/bbva-la-vela-hero.jpg`}
+        alt=""
+        width="2048"
+        height="1229"
+        fetchpriority="high"
+      />
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="hero-eyebrow">Ingeniería de software con IA · BBVA</p>
+        <h1 id="hero-heading">SDLC Engineering AI</h1>
+        <p class="hero-subtitle">
+          El catálogo corporativo de agentes, skills, plugins y MCPs para
+          diseñar, construir y escalar software con inteligencia artificial.
+        </p>
+        <dl class="hero-stats" aria-label="Recursos disponibles">
+          <div>
+            <dt data-count="agents" class="hero-stat-count">-</dt>
+            <dd>Agentes</dd>
+          </div>
+          <div>
+            <dt data-count="plugins" class="hero-stat-count">-</dt>
+            <dd>Plugins</dd>
+          </div>
+          <div>
+            <dt data-count="skills" class="hero-stat-count">-</dt>
+            <dd>Skills</dd>
+          </div>
+          <div>
+            <dt data-count="mcps" class="hero-stat-count">-</dt>
+            <dd>MCPs</dd>
+          </div>
+        </dl>
+      </div>
+      <span class="hero-location">Ciudad BBVA · Madrid</span>
+    </section>
+
+    <section class="spaces-promo home-reveal" aria-labelledby="spaces-promo-heading" style="--reveal-delay: 190ms;">
+      <div class="container">
+        <a
+          class="spaces-promo__link"
+          href="https://bbvatest.ghe.com/copilot/spaces/gsd-genai-lab-enablement/1"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="spaces-promo__content">
+            <span class="spaces-promo__eyebrow">Conocimiento compartido</span>
+            <h2 id="spaces-promo-heading">Copilot Spaces</h2>
+            <p>Encuentra contexto, recursos y conocimiento del equipo en un único espacio.</p>
+            <span class="spaces-promo__cta">
+              Explorar el espacio
+              <Icon name="arrow-right" size={18} />
+            </span>
+          </div>
+          <div class="spaces-promo__media" aria-hidden="true">
+            <img
+              src={`${base}images/copilot-transparent.png`}
+              alt=""
+              width="512"
+              height="512"
+              loading="lazy"
+            />
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links home-reveal" aria-labelledby="quick-links-heading" style="--reveal-delay: 260ms;">
+      <h2 id="quick-links-heading">Explora el catálogo</h2>
+      <div class="container">
+        <div class="cards-grid">
+          <a
+            href={`${base}agents/`}
+            class="card card-with-count card-category-ai card-featured"
+            id="card-agents"
+            style="--animation-delay: 310ms;"
+          >
+            <div class="card-featured-media" aria-hidden="true">
+              <img
+                src={`${base}images/agentes.png`}
+                alt=""
+                width="1672"
+                height="941"
+                loading="eager"
+              />
+            </div>
+            <span class="card-chip">Agentes de IA</span>
+            <div class="card-content">
+              <h3>Especialistas para cada reto de desarrollo</h3>
+              <p>Descubre agentes especializados para cada flujo de trabajo</p>
+            </div>
+            <div class="card-count card-featured-count" aria-label="Número de agentes únicos">
+              <span class="agent-total-count">
+                <span data-count="agents">-</span>
+                <small>agentes únicos</small>
+              </span>
+              <span class="agent-environment-counts" aria-label="Agentes por entorno">
+                <span class="agent-environment-count">
+                  <img
+                    src={`${base}images/copilot-transparent.png`}
+                    alt="Copilot"
+                    width="22"
+                    height="22"
+                  />
+                  <strong data-environment-count="Copilot">-</strong>
+                </span>
+                <span class="agent-environment-count">
+                  <svg viewBox="0 0 24 24" role="img" aria-label="Codex">
+                    <path fill="#3346ff" d="M9.9 2.2a6.2 6.2 0 0 1 5.6 1.2 4.7 4.7 0 0 1 5.3 5.7 4.7 4.7 0 0 1-2 8.8 5.7 5.7 0 0 1-8.3 3.3 5.8 5.8 0 0 1-7.8-6.5A5.6 5.6 0 0 1 5 5.8a6.2 6.2 0 0 1 4.9-3.6Z" />
+                    <path d="m7.7 8.2 2.3 3.8-2.3 3.8M12.4 15.8h4" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <strong data-environment-count="Codex">-</strong>
+                </span>
+              </span>
+            </div>
+          </a>
+          <a
+            href={`${base}instructions/`}
+            class="card card-with-count card-editorial-compact card-category-docs"
+            id="card-instructions"
+            style="--animation-delay: 360ms;"
+          >
+            <div class="card-icon" aria-hidden="true">
+              <Icon name="document" size={40} />
+            </div>
+            <span class="card-chip">Buenas prácticas</span>
+            <div class="card-content">
+              <h3>Instrucciones que guían cada entrega</h3>
+              <p>Estándares de código y buenas prácticas</p>
+            </div>
+            <div
+              class="card-count"
+              data-count="instructions"
+              aria-label="Instruction count"
+            >
+              -
+            </div>
+          </a>
+          <a
+            href={`${base}skills/`}
+            class="card card-with-count card-editorial-compact card-editorial-compact--dark card-category-power"
+            id="card-skills"
+            style="--animation-delay: 410ms;"
+          >
+            <div class="card-icon" aria-hidden="true">
+              <Icon name="lightning" size={40} />
+            </div>
+            <span class="card-chip">Skills</span>
+            <div class="card-content">
+              <h3>Conocimiento listo para reutilizar</h3>
+              <p>Paquetes autocontenidos con conocimiento</p>
+            </div>
+            <div
+              class="card-count"
+              data-count="skills"
+              aria-label="Skill count"
+            >
+              -
+            </div>
+          </a>
+          <a
+            href={`${base}plugins/`}
+            class="card card-with-count card-editorial-compact card-editorial-compact--dark card-category-extension"
+            id="card-plugins"
+            style="--animation-delay: 460ms;"
+          >
+            <div class="card-icon" aria-hidden="true">
+              <Icon name="workflow" size={40} />
+            </div>
+            <span class="card-chip">Plugins</span>
+            <div class="card-content">
+              <h3>Capacidades que amplían tu entorno de IA</h3>
+              <p>Plugins organizados por capacidades</p>
+            </div>
+            <div
+              class="card-count"
+              data-count="plugins"
+              aria-label="Plugin count"
+            >
+              -
+            </div>
+          </a>
+          <a
+            href={`${base}mcps/`}
+            class="card card-with-count card-editorial-compact card-category-mcp"
+            id="card-mcps"
+            style="--animation-delay: 510ms;"
+          >
+            <div class="card-icon" aria-hidden="true">
+              <Icon name="plug" size={40} />
+            </div>
+            <span class="card-chip">Servidores MCP</span>
+            <div class="card-content">
+              <h3>Tu ecosistema de IA conectado</h3>
+              <p>Servidores MCP y herramientas integradas</p>
+            </div>
+            <div class="card-count" data-count="mcps" aria-label="MCP server count">-</div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Back to Top Button -->
+  <BackToTop />
+
+  <script>
+    import "../scripts/pages/index";
+  </script>
+</StarlightPage>

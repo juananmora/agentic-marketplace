@@ -1,0 +1,38 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const repositoryUrl = 'https://bbvatest.ghe.com/gsd-genai-lab-enablement/.github-private';
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Contribuidores',
+    description: 'Personas y equipos que mantienen el catálogo SDLC Engineering AI',
+    template: 'splash',
+    prev: false,
+    next: false,
+  }}
+>
+  <div id="main-content" class="contributors-page">
+    <PageHeader
+      title="Contribuidores"
+      description="Personas y equipos que mantienen el catálogo SDLC Engineering AI"
+      icon="book"
+    />
+
+    <section class="contributors-intro" aria-label="Colaboración en el catálogo">
+      <div>
+        <p class="contributors-intro__eyebrow">SDLC Engineering AI</p>
+        <h2>Construido para los equipos que desarrollan en BBVA</h2>
+        <p>
+          El catálogo evoluciona a través de contribuciones revisadas en el
+          repositorio corporativo.
+        </p>
+      </div>
+      <a class="btn btn-primary" href={repositoryUrl} target="_blank" rel="noopener">
+        Abrir repositorio
+      </a>
+    </section>
+  </div>
+</StarlightPage>

@@ -1,0 +1,79 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import agentsData from '../../../../public/data/agents.json';
+import AgentDocumentationTabs from '../../../components/AgentDocumentationTabs.astro';
+import BackToTop from '../../../components/BackToTop.astro';
+import Breadcrumb from '../../../components/pages/Breadcrumb.astro';
+import DetailHeader from '../../../components/pages/Header.astro';
+import { repositoryFileUrl } from '../../../config/catalog';
+import { readResourceMarkdown } from '../../../lib/detail-page';
+
+interface AgentDocumentationItem {
+  id: string;
+  title: string;
+  description?: string;
+  path: string;
+  documentationPath?: string | null;
+}
+
+export function getStaticPaths() {
+  return (agentsData.items as AgentDocumentationItem[]).map((item) => ({
+    params: { id: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props as { item: AgentDocumentationItem };
+const documentation = item.documentationPath ? readResourceMarkdown(item.documentationPath) : null;
+const githubUrl = item.documentationPath ? repositoryFileUrl(item.documentationPath) : repositoryFileUrl(item.path);
+---
+
+<StarlightPage frontmatter={{ title: `${item.title}: documentación`, description: item.description, template: 'splash', prev: false, next: false, editUrl: false }}>
+  <div id="main-content" class="resource-detail-page agent-documentation-page">
+    <div class="container">
+      <Breadcrumb paths={[{ name: 'Home', href: '/' }, { name: 'Agentes', href: '/agents/' }]} title={item.title} />
+      <DetailHeader item={item} />
+      <AgentDocumentationTabs agentId={item.id} active="documentation" />
+
+      <div class="detail-main">
+        {documentation?.markdownHtml ? (
+          <section class="detail-section" aria-labelledby="documentation-heading">
+            <h2 id="documentation-heading">Documentación</h2>
+            <div class="article-content" set:html={documentation.markdownHtml} />
+          </section>
+        ) : (
+          <section class="detail-section documentation-empty" aria-labelledby="documentation-heading">
+            <h2 id="documentation-heading">Documentación</h2>
+            <h3>Documentación pendiente</h3>
+            <p>Este agente todavía no dispone de una guía de uso publicada.</p>
+            <p>La documentación debe añadirse en <code>docs/agents/{item.id}/README.md</code>.</p>
+            <div class="documentation-actions">
+              <a class="btn btn-primary" href={`/agent/${item.id}/`}>Ver descripción</a>
+              <a class="btn btn-secondary" href={githubUrl} target="_blank" rel="noopener">Ver definición en GitHub</a>
+            </div>
+          </section>
+        )}
+      </div>
+    </div>
+  </div>
+  <BackToTop />
+</StarlightPage>
+
+<style>
+  .agent-documentation-page .article-content {
+    width: 100%;
+    max-width: none;
+  }
+
+  .documentation-empty h3 {
+    margin-top: 0;
+    color: var(--color-text-emphasis);
+  }
+
+  .documentation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+</style>
