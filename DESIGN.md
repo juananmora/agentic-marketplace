@@ -25,7 +25,7 @@ Always use these tokens. Legacy colors in `global.css` (`#6900a8`, `#285d78`, `#
 
 - **Home**: full-bleed photographic hero (`public/images/home-hero.*`), then section bands with photos (`section-*.webp`, with 768px variants).
 - **Catalog pages** (agents, skills, plugins, SDLC): photo split header with headline on the left and image on the right.
-- **Detail pages** and **docs/learning hub**: inverse black title band, 2px ink rule above every h2, footer bleeding to the viewport edge.
+- **Detail pages** and **docs/learning hub**: inverse black title band (clipped to the content column so it never sits under the right TOC), 2px ink rule above every h2, footer bleeding to the viewport edge.
 - **Cards**: square corners, 1px `--acn-line` border, no shadows or glows. Hover changes the border to accent.
 - **Buttons**: primary is black (white in dark) and turns accent on hover; secondary is outlined in ink.
 - **Environment badges**: text-only mono tags ("Copilot", "Codex"), outlined; no icons.

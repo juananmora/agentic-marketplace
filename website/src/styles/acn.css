@@ -1786,7 +1786,7 @@ main:not(:has(#main-content)):not(:has(.acn-home)) .acn-footer {
 main:not(:has(#main-content)):not(:has(.acn-home)) .content-panel:first-of-type {
   background: var(--acn-invert-bg);
   box-shadow: 0 0 0 100vmax var(--acn-invert-bg);
-  clip-path: inset(0 -100vmax 0 0);
+  clip-path: inset(0);
   border-bottom: 0;
   padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3.5rem);
 }
@@ -1831,3 +1831,12 @@ html #main-content.resource-detail-page {
 :root[data-theme="dark"] .sidebar-content a[aria-current="page"] { background: #1a1a1a !important; color: var(--acn-accent-text) !important; }
 :root[data-theme="dark"] .sidebar-content a[aria-current="page"] span { color: inherit !important; }
 :root[data-theme="dark"] .how-to-access a { color: var(--acn-accent-text) !important; }
+#main-content.resource-detail-page .detail-header :is(p, span, dt, dd, small, .detail-description, [class*="meta"], [class*="label"]) {
+  color: rgba(255,255,255,.92) !important;
+}
+#main-content.resource-detail-page .detail-header :is(h1, strong, a) { color: #fff !important; }
+.acn-learning :is(p, span) { color: rgba(255,255,255,.92) !important; }
+/* Detail pages: breathing room before the footer */
+#main-content.resource-detail-page { padding-bottom: clamp(4rem, 8vw, 7rem) !important; }
+#main-content.resource-detail-page .btn-primary { background: var(--acn-ink) !important; border-color: var(--acn-ink) !important; color: var(--acn-bg) !important; }
+#main-content.resource-detail-page .btn-primary:hover { background: var(--acn-accent) !important; border-color: var(--acn-accent) !important; color: #fff !important; }
