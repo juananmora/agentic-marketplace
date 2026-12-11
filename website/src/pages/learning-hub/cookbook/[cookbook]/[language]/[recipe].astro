@@ -56,7 +56,7 @@ function buildCookbookUrl(
   recipeId: string,
   filePath?: string | null
 ): string {
-  const basePath = `/learning-hub/cookbook/${encodeURIComponent(
+  const basePath = `${import.meta.env.BASE_URL}learning-hub/cookbook/${encodeURIComponent(
     cookbookId
   )}/${encodeURIComponent(languageId)}/${encodeURIComponent(recipeId)}/`;
   if (!filePath) return basePath;
@@ -92,7 +92,7 @@ const languageEntry = cookbookEntry?.languages.find((item) => item.id === langua
 const variant = recipeEntry?.variants?.[language];
 
 if (!cookbookEntry || !recipeEntry || !languageEntry || !variant || recipeEntry.external) {
-  return Astro.redirect("/learning-hub/cookbook/");
+  return Astro.redirect(`${import.meta.env.BASE_URL}learning-hub/cookbook/`);
 }
 
 const { markdownHtml } = readResourceMarkdown(variant.doc);
@@ -131,7 +131,7 @@ const exampleUrl = variant.example
     <div class="container">
       <Breadcrumb
         paths={[
-          { name: "Home", href: "/" },
+          { name: "Inicio", href: "/" },
           { name: "Learning Hub", href: "/learning-hub/" },
           { name: "Cookbook", href: "/learning-hub/cookbook/" },
           { name: cookbookEntry.name, href: "/learning-hub/cookbook/" },

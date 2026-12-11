@@ -1,24 +1,23 @@
 {
-  "name": "bbva-plugins",
+  "name": "engineering-ai-plugins",
   "metadata": {
-    "description": "Community-driven collection of BBVA Copilot plugins, agents, prompts, and skills",
+    "description": "Community-driven collection of Copilot plugins, agents, prompts, and skills",
     "version": "1.0.0"
   },
   "owner": {
-    "name": "bbva",
-    "email": "copilot@bbva.com"
+    "name": "Engineering AI"
   },
   "plugins": [
     {
       "name": "jon-plugin",
       "source": "plugins/jon-plugin",
-      "description": "Interactive BBVA Copilot Jon Plugin",
+      "description": "Interactive Copilot Jon Plugin",
       "version": "1.0.0"
     },
     {
       "name": "migrate-agent",
       "source": "plugins/migrate-agent-plugin",
-      "description": "Interactive BBVA Copilot Migrate Agent",
+      "description": "Interactive Copilot Migrate Agent",
       "version": "1.0.0"
     },
     {

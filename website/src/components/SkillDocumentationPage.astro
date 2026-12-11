@@ -54,7 +54,7 @@ const githubUrl = repositoryFileUrl(documentPath ?? item.path);
   <div id="main-content" class="resource-detail-page skill-documentation-page">
     <div class="container">
       <Breadcrumb
-        paths={[{ name: "Home", href: "/" }, { name: "Skills", href: "/skills/" }]}
+        paths={[{ name: "Inicio", href: "/" }, { name: "Skills", href: "/skills/" }]}
         title={item.title}
       />
       <DetailHeader item={{ ...item, environments: ["Copilot", "Codex"] }} />
@@ -73,7 +73,7 @@ const githubUrl = repositoryFileUrl(documentPath ?? item.path);
             <p>{emptyMessages[active]}</p>
             <p>El contenido debe añadirse en <code>docs/skills/{item.id}/{filenames[active]}</code>.</p>
             <div class="documentation-actions">
-              <a class="btn btn-primary" href={`/skill/${item.id}/`}>Ver descripción</a>
+              <a class="btn btn-primary" href={`${import.meta.env.BASE_URL}skill/${item.id}/`}>Ver descripción</a>
               <a class="btn btn-secondary" href={githubUrl} target="_blank" rel="noopener">Ver skill en GitHub</a>
             </div>
           </section>

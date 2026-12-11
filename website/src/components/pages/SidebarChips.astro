@@ -20,7 +20,7 @@ const slug = title
 
 const linkable = Boolean(filterBase && filterParam);
 const chipHref = (value: string) =>
-  `${filterBase}?${filterParam}=${encodeURIComponent(value)}`;
+  `${import.meta.env.BASE_URL}${filterBase?.replace(/^\//, "")}?${filterParam}=${encodeURIComponent(value)}`;
 ---
 
 <div>

@@ -14,6 +14,7 @@ import { readResourceMarkdown, formatLastUpdated } from "../../lib/detail-page";
 import { externalRepoUrl } from "../../lib/external-source";
 import {
   MARKETPLACE_NAME,
+  REPOSITORY_URL,
   REPOSITORY_TREE_BASE,
   repositoryDirectoryUrl,
 } from "../../config/catalog";
@@ -100,7 +101,7 @@ const githubUrl = isExternal
 const externalSourceRef = item.source?.repo || item.repository || "";
 const installCommand = isExternal
   ? null
-  : `copilot plugin install ${item.id}@${MARKETPLACE_NAME}`;
+  : `copilot plugin marketplace add ${REPOSITORY_URL}\ncopilot plugin install ${item.id}@${MARKETPLACE_NAME}`;
 
 // The sidebar "Source" shows item.path; for external plugins that repo-relative
 // path doesn't exist here, so surface the upstream source reference instead.
@@ -172,7 +173,7 @@ if (isExternal) {
     <div class="container">
       <Breadcrumb
         paths={[
-          { name: "Home", href: "/" },
+          { name: "Inicio", href: "/" },
           { name: "Plugins", href: "/plugins/" },
         ]}
         title={item.title ?? item.name}

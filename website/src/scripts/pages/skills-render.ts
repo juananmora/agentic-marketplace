@@ -32,7 +32,7 @@ export type SkillSortOption = "title" | "lastUpdated";
  * Build the URL of a skill's dedicated detail page.
  */
 export function getSkillDetailUrl(id: string): string {
-  return `/skill/${id}/`;
+  return `${import.meta.env.BASE_URL}skill/${id}/`;
 }
 
 export function sortSkills<T extends RenderableSkill>(
@@ -92,7 +92,7 @@ export function renderSkillsHtml(items: RenderableSkill[]): string {
         </button>
         <a href="${getGitHubDirectoryUrl(
           item.path
-        )}" class="btn btn-secondary" target="_blank" onclick="event.stopPropagation()" title="View on GitHub">GitHub</a>
+        )}" class="btn btn-secondary" target="_blank" onclick="event.stopPropagation()" title="Ver en GitHub">GitHub</a>
       `;
 
       return renderSharedCardHtml({

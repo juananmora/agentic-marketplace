@@ -300,7 +300,7 @@ function handleLegacyCookbookHashLink(): void {
   const parsed = parseCookbookPath(filePath);
   if (!parsed) return;
 
-  const nextUrl = `/learning-hub/cookbook/${encodeURIComponent(
+  const nextUrl = `${import.meta.env.BASE_URL}learning-hub/cookbook/${encodeURIComponent(
     parsed.cookbook
   )}/${encodeURIComponent(parsed.language)}/${encodeURIComponent(
     parsed.recipe

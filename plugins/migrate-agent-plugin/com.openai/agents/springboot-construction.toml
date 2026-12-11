@@ -1,0 +1,5 @@
+name = "springboot_construction"
+description = "Construye servicios Spring Boot a partir de requisitos aprobados, integrando configuración, API, persistencia, validación y pruebas según la arquitectura existente."
+model = "gpt-5.3-codex"
+model_reasoning_effort = "medium"
+sandbox_mode = "workspace-write"

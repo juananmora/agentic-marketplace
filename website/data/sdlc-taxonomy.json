@@ -1,14 +1,40 @@
 {
   "architectures": [
-    { "key": "APX", "name": "APX", "includeInMatrix": true },
-    { "key": "ASO", "name": "ASO", "includeInMatrix": true },
-    { "key": "LRA", "name": "LRA", "includeInMatrix": true },
-    { "key": "LRBA", "name": "LRBA", "includeInMatrix": true },
-    { "key": "CELLS", "name": "Cells", "includeInMatrix": true },
-    { "key": "ADA", "name": "ADA", "includeInMatrix": true },
-    { "key": "Transversal", "name": "Transversal", "includeInMatrix": false },
-    { "key": "Python", "name": "Python", "includeInMatrix": false },
-    { "key": "Seguridad", "name": "Seguridad", "includeInMatrix": false }
+    {
+      "key": "Spring Boot",
+      "name": "Spring Boot",
+      "includeInMatrix": true
+    },
+    {
+      "key": ".NET",
+      "name": ".NET",
+      "includeInMatrix": true
+    },
+    {
+      "key": "Frontend",
+      "name": "Frontend",
+      "includeInMatrix": true
+    },
+    {
+      "key": "Batch",
+      "name": "Batch y Python",
+      "includeInMatrix": true
+    },
+    {
+      "key": "Transversal",
+      "name": "Transversal",
+      "includeInMatrix": false
+    },
+    {
+      "key": "Python",
+      "name": "Python",
+      "includeInMatrix": true
+    },
+    {
+      "key": "Seguridad",
+      "name": "Seguridad",
+      "includeInMatrix": false
+    }
   ],
   "phases": [
     "Especificación",

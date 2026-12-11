@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../.schemas/tools.schema.json
-# Tools data for the BBVA Copilot Hub website
+# Tools data for the SDLC Engineering AI website
 # Each tool entry provides information for the tools page
 
 tools:

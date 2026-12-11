@@ -15,3 +15,5 @@ __pycache__/
 
 # Diagramas generados desde las especificaciones
 /specs/diagrams/
+
+.playwright-mcp/

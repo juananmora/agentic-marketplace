@@ -48,7 +48,7 @@ const githubUrl = item.specificationPath ? repositoryFileUrl(item.specificationP
             <p>Este agente todavía no dispone de una especificación funcional publicada.</p>
             <p>La especificación debe añadirse en <code>docs/agents/{item.id}/specification.md</code>.</p>
             <div class="documentation-actions">
-              <a class="btn btn-primary" href={`/agent-docs/${item.id}/`}>Ver documentación</a>
+              <a class="btn btn-primary" href={`${import.meta.env.BASE_URL}agent-docs/${item.id}/`}>Ver documentación</a>
               <a class="btn btn-secondary" href={githubUrl} target="_blank" rel="noopener">Ver definición en GitHub</a>
             </div>
           </section>

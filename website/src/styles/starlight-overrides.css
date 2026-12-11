@@ -1,11 +1,11 @@
-/* BBVA brand color overrides for Starlight */
+/* Engineering AI brand color overrides for Starlight */
 
 /* ── Dark theme (default) ─────────────────────────────────── */
 :root {
   --sl-color-accent-low: #061a32;
-  --sl-color-accent: #001391;
-  --sl-color-accent-high: #85c8ff;
-  --sl-color-text-accent: #85c8ff;
+  --sl-color-accent: #6900a8;
+  --sl-color-accent-high: #deb5ff;
+  --sl-color-text-accent: #deb5ff;
 
   --sl-color-white: #f5fbff;
   --sl-color-gray-1: #d9edf7;
@@ -25,7 +25,7 @@
    theme swap, so we must provide the inverted palette ourselves. */
 :root[data-theme="light"] {
   --sl-color-accent-low: #dff6ff;
-  --sl-color-accent: #001391;
+  --sl-color-accent: #6900a8;
   --sl-color-accent-high: #000f73;
   --sl-color-text-accent: #000f73;
 
@@ -50,18 +50,21 @@ nav[aria-label="Main"] a[aria-current="page"] {
   border-inline-start-color: var(--sl-color-accent) !important;
 }
 
-nav[aria-label="Main"] {
+nav[aria-label="Main"],
+nav[aria-label="Main"] .sidebar-pane {
   background: #ffffff;
 }
 
-nav[aria-label="Main"] a {
+nav[aria-label="Main"] a,
+nav[aria-label="Main"] summary,
+nav[aria-label="Main"] summary .large {
   color: #285d78 !important;
 }
 
 nav[aria-label="Main"] a:hover,
 nav[aria-label="Main"] a[aria-current="page"] {
-  background: #eaf6fb;
-  color: #001391 !important;
+  background: #f6efff;
+  color: #6900a8 !important;
 }
 
 /* ── Header brand styling ──────────────────────────────────── */
@@ -75,7 +78,7 @@ header .site-title:hover {
 
 /* ── Unified background ─────────────────────────────────────── */
 /* Dark theme keeps the solid navy bar. Light theme (default) switches
-   to the white BBVA corporate header shown in the design reference. */
+   to the white Engineering AI corporate header shown in the design reference. */
 /* Scoped to the Starlight site header only. A bare `header` selector here also
    matched content headers (e.g. the skill file-view bar), painting them navy. */
 header.header,
@@ -83,7 +86,7 @@ header.header,
 .page > header {
   width: 100%;
   margin: 0;
-  background: #070e46 !important;
+  background: #190b2b !important;
   border: 0 !important;
   border-radius: 0;
   box-shadow: none;
@@ -108,322 +111,10 @@ header.header [role="button"],
   background: #ffffff !important;
 }
 
-header.header:has(.bbva-site-header),
-.header:has(.bbva-site-header) {
+header.header:has(.engineering-site-header),
+.header:has(.engineering-site-header) {
   height: auto;
   padding: 0 !important;
-}
-
-/* ── Three-row BBVA header (utility bar / logo / nav) ──────── */
-.bbva-site-header {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.bbva-site-header {
-  box-shadow: 0 0 0 rgba(7, 33, 70, 0);
-  transition: box-shadow 0.3s ease;
-}
-
-.bbva-site-header.is-scrolled {
-  box-shadow: 0 6px 20px rgba(7, 33, 70, 0.18);
-}
-
-.bbva-utility-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.4rem 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  max-height: 44px;
-  overflow: hidden;
-  opacity: 1;
-  transition: max-height 0.3s ease, opacity 0.25s ease, padding 0.3s ease, border-color 0.3s ease;
-}
-
-.bbva-site-header.is-scrolled .bbva-utility-bar {
-  max-height: 0;
-  padding-top: 0;
-  padding-bottom: 0;
-  opacity: 0;
-  border-bottom-color: transparent;
-  pointer-events: none;
-}
-
-.bbva-utility-bar__links {
-  display: flex;
-  gap: 1.5rem;
-}
-
-.bbva-utility-bar__links a {
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.bbva-utility-bar__actions {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.bbva-utility-bar__search site-search button[data-open-modal] {
-  width: auto !important;
-  max-width: none !important;
-  min-width: 0 !important;
-  height: auto !important;
-  padding: 0.32rem 0.7rem !important;
-  border: 1px solid rgba(255, 255, 255, 0.35) !important;
-  border-radius: 999px !important;
-  background: transparent !important;
-  font-size: 0.72rem !important;
-}
-
-.bbva-utility-bar__search span.sl-hidden,
-.bbva-utility-bar__search kbd {
-  display: none !important;
-}
-
-.bbva-brand-row {
-  display: flex;
-  justify-content: center;
-  padding: 0.75rem 1.5rem;
-  transition: padding 0.3s ease;
-}
-
-.bbva-site-header.is-scrolled .bbva-brand-row {
-  padding-top: 0.45rem;
-  padding-bottom: 0.45rem;
-}
-
-.bbva-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  text-decoration: none;
-}
-
-.bbva-brand__logo {
-  display: block;
-  height: 32px;
-  width: auto;
-  transition: height 0.3s ease;
-}
-
-.bbva-site-header.is-scrolled .bbva-brand__logo {
-  height: 24px;
-}
-
-.bbva-brand__logo--on-light {
-  display: none;
-}
-
-.bbva-brand__logo--on-dark {
-  display: block;
-}
-
-.bbva-brand__divider {
-  width: 1px;
-  height: 26px;
-  background: currentColor;
-  opacity: 0.3;
-}
-
-.bbva-brand__subtitle {
-  font-family: var(--font-serif, 'Source Serif 4', Georgia, serif);
-  font-size: 1.4rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
-}
-
-:root[data-theme="light"] .bbva-brand__logo--on-light {
-  display: block;
-}
-
-:root[data-theme="light"] .bbva-brand__logo--on-dark {
-  display: none;
-}
-
-.bbva-nav-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 1rem;
-  padding: 0 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.bbva-nav {
-  grid-column: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.75rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.bbva-nav::-webkit-scrollbar {
-  display: none;
-}
-
-.bbva-nav a {
-  position: relative;
-  padding: 0.95rem 0;
-  font-family: 'Lato', 'Segoe UI', Helvetica, Arial, sans-serif;
-  font-size: 0.875rem;
-  font-weight: 700;
-  line-height: 1.25;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.2s ease, padding 0.3s ease;
-}
-
-.bbva-site-header.is-scrolled .bbva-nav a {
-  padding: 0.65rem 0;
-}
-
-.bbva-nav a::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 4px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.4s ease;
-}
-
-.bbva-nav a:hover::after,
-.bbva-nav a:focus-visible::after,
-.bbva-nav a[aria-current="page"]::after {
-  transform: scaleX(1);
-}
-
-.bbva-menu-toggle {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.bbva-nav-actions {
-  grid-column: 3;
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
-}
-
-.bbva-mobile-nav[hidden] {
-  display: none;
-}
-
-.bbva-mobile-nav {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.bbva-mobile-nav a {
-  padding: 0.85rem 1.5rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-@media (min-width: 761px) {
-  .bbva-mobile-nav {
-    display: none !important;
-  }
-}
-
-@media (max-width: 760px) {
-  .bbva-utility-bar__links,
-  .bbva-nav {
-    display: none;
-  }
-
-  .bbva-brand {
-    font-size: 1.5rem;
-  }
-
-  .bbva-menu-toggle {
-    display: flex;
-  }
-}
-
-/* Dark theme (default): navy bar, white text, teal accent on hover/active */
-.bbva-site-header .bbva-utility-bar__links a,
-.bbva-site-header .bbva-brand,
-.bbva-site-header .bbva-nav a,
-.bbva-site-header .bbva-menu-toggle,
-.bbva-site-header .bbva-mobile-nav a,
-.bbva-site-header site-search button {
-  color: #ffffff !important;
-}
-
-.bbva-site-header .bbva-utility-bar__links a:hover,
-.bbva-site-header .bbva-utility-bar__links a:focus-visible,
-.bbva-site-header .bbva-nav a:hover,
-.bbva-site-header .bbva-nav a:focus-visible,
-.bbva-site-header .bbva-nav a[aria-current="page"],
-.bbva-site-header .bbva-menu-toggle:hover,
-.bbva-site-header .bbva-menu-toggle:focus-visible,
-.bbva-site-header .bbva-mobile-nav a:hover,
-.bbva-site-header .bbva-mobile-nav a[aria-current="page"] {
-  color: #85c8ff !important;
-}
-
-/* Light theme: white bar, navy text, BBVA blue accent on hover/active */
-:root[data-theme="light"] .bbva-site-header,
-:root[data-theme="light"] .bbva-utility-bar,
-:root[data-theme="light"] .bbva-nav-row,
-:root[data-theme="light"] .bbva-mobile-nav {
-  border-color: rgba(7, 33, 70, 0.1);
-}
-
-:root[data-theme="light"] .bbva-site-header .bbva-utility-bar__links a,
-:root[data-theme="light"] .bbva-site-header .bbva-brand,
-:root[data-theme="light"] .bbva-site-header .bbva-menu-toggle,
-:root[data-theme="light"] .bbva-site-header .bbva-mobile-nav a,
-:root[data-theme="light"] .bbva-site-header site-search button {
-  color: #12364d !important;
-}
-
-:root[data-theme="light"] .bbva-site-header .bbva-nav a {
-  color: #001391 !important;
-}
-
-:root[data-theme="light"] .bbva-utility-bar__search site-search button[data-open-modal] {
-  border-color: rgba(7, 33, 70, 0.3) !important;
-}
-
-:root[data-theme="light"] .bbva-site-header .bbva-utility-bar__links a:hover,
-:root[data-theme="light"] .bbva-site-header .bbva-utility-bar__links a:focus-visible,
-:root[data-theme="light"] .bbva-site-header .bbva-nav a:hover,
-:root[data-theme="light"] .bbva-site-header .bbva-nav a:focus-visible,
-:root[data-theme="light"] .bbva-site-header .bbva-nav a[aria-current="page"],
-:root[data-theme="light"] .bbva-site-header .bbva-menu-toggle:hover,
-:root[data-theme="light"] .bbva-site-header .bbva-menu-toggle:focus-visible,
-:root[data-theme="light"] .bbva-site-header .bbva-mobile-nav a:hover,
-:root[data-theme="light"] .bbva-site-header .bbva-mobile-nav a[aria-current="page"] {
-  color: #001391 !important;
 }
 
 /* Header inner content for alignment */
@@ -479,6 +170,17 @@ html.learning-hub-doc {
 html.learning-hub-doc body,
 html.learning-hub-doc .main-frame {
   background: #f4f7f8;
+  --sl-color-white: #071d2d;
+  --sl-color-gray-1: #12364d;
+  --sl-color-gray-2: #285d78;
+  --sl-color-gray-3: #405f71;
+  --sl-color-gray-4: #85aabd;
+  --sl-color-gray-5: #c8dfeb;
+  --sl-color-gray-6: #f4fbfe;
+  --sl-color-black: #ffffff;
+  --sl-color-text: #285d78;
+  --sl-color-text-accent: #6900a8;
+  --sl-color-accent-high: #4f0088;
 }
 
 html.learning-hub-doc .sidebar-pane {
@@ -492,7 +194,7 @@ html.learning-hub-doc .sidebar-content {
 
 html.learning-hub-doc .sidebar-content summary,
 html.learning-hub-doc .sidebar-content > ul > li > a {
-  color: #070e46;
+  color: #190b2b;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0;
@@ -507,29 +209,29 @@ html.learning-hub-doc .sidebar-content a {
 
 html.learning-hub-doc .sidebar-content a:hover {
   background: #f4f7f8;
-  color: #001391;
+  color: #6900a8;
 }
 
 html.learning-hub-doc .sidebar-content a[aria-current='page'] {
-  border-inline-start: 3px solid #001391;
-  background: #eaf6fb;
-  color: #001391;
+  border-inline-start: 3px solid #6900a8;
+  background: #f6efff;
+  color: #6900a8;
   font-weight: 700;
 }
 
-html.learning-hub-doc .main-pane > .content-panel {
+html.learning-hub-doc .main-pane .content-panel {
   border: 0;
   background: #ffffff;
 }
 
-html.learning-hub-doc .main-pane > .content-panel:first-child {
+html.learning-hub-doc .main-pane .content-panel:first-child {
   border-bottom: 1px solid #d7e5ea;
 }
 
 html.learning-hub-doc h1#_top {
   width: 100%;
   max-width: none;
-  color: #070e46;
+  color: #190b2b;
   font-family: var(--font-serif);
   font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: 800;
@@ -547,7 +249,7 @@ html.learning-hub-doc .sl-markdown-content {
 
 html.learning-hub-doc .sl-markdown-content h2,
 html.learning-hub-doc .sl-markdown-content h3 {
-  color: #070e46;
+  color: #190b2b;
   font-family: var(--font-serif);
   font-weight: 800;
   letter-spacing: 0;
@@ -566,9 +268,14 @@ html.learning-hub-doc .sl-markdown-content h3 {
 }
 
 html.learning-hub-doc .sl-markdown-content a {
-  color: #001391;
+  color: #6900a8;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.16em;
+}
+
+html.learning-hub-doc .sl-markdown-content :not(pre) > code {
+  color: #12364d;
+  background: #e8eff3;
 }
 
 html.learning-hub-doc .sl-markdown-content blockquote,
@@ -587,7 +294,7 @@ html.learning-hub-doc .pagination-links a {
 }
 
 html.learning-hub-doc .pagination-links a:hover {
-  border-color: #001391;
+  border-color: #6900a8;
   box-shadow: 0 6px 14px rgba(7, 33, 70, 0.1);
 }
 
@@ -596,7 +303,7 @@ html.learning-hub-doc starlight-toc {
 }
 
 html.learning-hub-doc starlight-toc a[aria-current='true'] {
-  color: #001391;
+  color: #6900a8;
 }
 
 @media (max-width: 50rem) {
@@ -604,7 +311,7 @@ html.learning-hub-doc starlight-toc a[aria-current='true'] {
     font-size: 2rem;
   }
 
-  html.learning-hub-doc .main-pane > .content-panel {
+  html.learning-hub-doc .main-pane .content-panel {
     padding-block: 1rem;
   }
 
@@ -728,4 +435,18 @@ header.header #starlight__search .pagefind-ui__result-link,
 
 #starlight__search .pagefind-ui__filter-checkbox:checked + .pagefind-ui__filter-label:hover {
   opacity: 0.9;
+}
+
+:root {
+  --sl-color-accent-low: #2b1049;
+  --sl-color-accent: #7500c0;
+  --sl-color-accent-high: #e0b3ff;
+  --sl-color-text-accent: #e0b3ff;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #f4e5ff;
+  --sl-color-accent: #7500c0;
+  --sl-color-accent-high: #4f0088;
+  --sl-color-text-accent: #4f0088;
 }

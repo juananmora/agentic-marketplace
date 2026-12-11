@@ -1,0 +1,5 @@
+name = "springboot_functional_test"
+description = "Diseña y ejecuta pruebas funcionales de servicios Spring Boot con escenarios positivos, negativos, límites, aislamiento y limpieza reproducible."
+model = "gpt-5.3-codex"
+model_reasoning_effort = "medium"
+sandbox_mode = "workspace-write"

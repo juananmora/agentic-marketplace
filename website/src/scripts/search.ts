@@ -1,5 +1,5 @@
 /**
- * Fuzzy search implementation for the BBVA Copilot Hub website
+ * Fuzzy search implementation for the Engineering AI Copilot Hub website
  * Simple substring matching on title and description with scoring
  */
 

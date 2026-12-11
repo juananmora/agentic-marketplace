@@ -48,7 +48,7 @@ const githubUrl = item.documentationPath ? repositoryFileUrl(item.documentationP
             <p>Este agente todavía no dispone de una guía de uso publicada.</p>
             <p>La documentación debe añadirse en <code>docs/agents/{item.id}/README.md</code>.</p>
             <div class="documentation-actions">
-              <a class="btn btn-primary" href={`/agent/${item.id}/`}>Ver descripción</a>
+              <a class="btn btn-primary" href={`${import.meta.env.BASE_URL}agent/${item.id}/`}>Ver descripción</a>
               <a class="btn btn-secondary" href={githubUrl} target="_blank" rel="noopener">Ver definición en GitHub</a>
             </div>
           </section>

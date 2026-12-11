@@ -22,7 +22,7 @@ preparar contribuciones a repositorios con controles de mínimo privilegio.
 Desde el marketplace de este repositorio:
 
 ```text
-copilot plugin install jon-plugin@bbva-plugins
+copilot plugin install jon-plugin@engineering-ai-plugins
 ```
 
 También puede copiarse el directorio completo a la ubicación de plugins del
@@ -57,10 +57,8 @@ issues o pull requests.
 
 ## Estado de la extensión
 
-El manifiesto declara la extensión `com.github.bbva` y referencia
-`agents/adr-generator.agent.md`, pero ese agente no está incluido actualmente en
-el directorio del plugin. Por tanto, las capacidades disponibles en este paquete
-son las dos skills descritas anteriormente.
+Las capacidades disponibles en este paquete son las dos skills descritas
+anteriormente; el manifiesto no declara agentes que no estén incluidos.
 
 ## Validación
 

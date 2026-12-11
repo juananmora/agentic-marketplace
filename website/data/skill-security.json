@@ -2,7 +2,7 @@
   "version": 2,
   "scanner": "SkillSpector",
   "codeScanningCategory": "skillspector-full",
-  "codeScanningUrl": "https://bbvatest.ghe.com/gsd-genai-lab-enablement/.github-private/security/code-scanning?query=tool%3ASkillSpector",
+  "codeScanningUrl": null,
   "skills": [
     {
       "skillId": "caveman",

@@ -16,7 +16,7 @@ import {
   repositoryFileUrl,
 } from "../../config/catalog";
 
-const REPOSITORY_TREE = "/repository";
+const REPOSITORY_TREE = `${import.meta.env.BASE_URL}repository`;
 
 interface ExtensionScreenshot {
   path?: string | null;
@@ -183,7 +183,7 @@ if (!isExternal && item.ref) {
     <div class="container">
       <Breadcrumb
         paths={[
-          { name: "Home", href: "/" },
+          { name: "Inicio", href: "/" },
           { name: "Canvas Extensions", href: "/extensions/" },
         ]}
         title={item.title ?? item.name}

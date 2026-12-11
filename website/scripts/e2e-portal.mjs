@@ -15,10 +15,10 @@ const astroPackageJson = require.resolve("astro/package.json");
 const astroBin = require(astroPackageJson).bin;
 const astroBinPath = path.join(path.dirname(astroPackageJson), typeof astroBin === "string" ? astroBin : astroBin.astro);
 const port = Number.parseInt(process.env.E2E_PORT || "4324", 10);
-const baseUrl = process.env.E2E_BASE_URL?.trim() || `http://127.0.0.1:${port}/`;
+const baseUrl = process.env.E2E_BASE_URL?.trim() || `http://127.0.0.1:${port}/agentic-marketplace/`;
 const ownsServer = !process.env.E2E_BASE_URL;
 
-const catalogRoutes = ["/agents/", "/external-agents/", "/skills/", "/plugins/", "/mcps/", "/learning-hub/"];
+const catalogRoutes = ["/agents/", "/skills/", "/plugins/", "/mcps/", "/learning-hub/"];
 let server;
 let browser;
 
@@ -47,13 +47,12 @@ try {
   await runCase("CP03", "Búsqueda y filtros de catálogos", () => testCatalogueInteractions(page));
   await runCase("CP04", "Fichas de detalle de tercer nivel", () => testDetailPages(page, { agents, skills, plugins, mcps }));
   await runCase("CP05", "Navegación profunda y enlaces internos", () => testDeepNavigation(page, { agents, skills, plugins }));
-  await runCase("CP06", "Agentes de repositorios externos", () => testExternalAgents(page));
 
   const unexpectedConsoleErrors = consoleErrors.filter(
     (message) => !message.includes("AnalyticsClient ha-url meta tag not found"),
   );
   assert.deepEqual(unexpectedConsoleErrors, [], `Errores de navegador:\n${unexpectedConsoleErrors.join("\n")}`);
-  console.log("Playwright portal regression suite passed (6 cases, 4 navigation levels).");
+  console.log("Playwright portal regression suite passed (5 cases, 4 navigation levels).");
 } catch (error) {
   console.error(`Playwright portal regression suite failed: ${error instanceof Error ? error.message : String(error)}`);
   process.exitCode = 1;
@@ -73,18 +72,34 @@ async function runCase(id, title, test) {
 }
 
 async function goto(page, route) {
-  const response = await page.goto(new URL(route, baseUrl).toString(), { waitUntil: "networkidle", timeout: 30_000 });
+  const response = await page.goto(new URL(route.replace(/^\//, ""), baseUrl).toString(), { waitUntil: "networkidle", timeout: 30_000 });
   assert.equal(response?.status(), 200, `${route} debe responder HTTP 200`);
   assert.ok(await page.locator("h1:visible").first().isVisible(), `${route} debe tener un H1 visible`);
 }
 
 async function testHomeAndNavigation(page) {
   await goto(page, "/");
-  for (const label of ["Agentes", "Agentes externos", "Skills", "Plugins", "MCPs", "Aprendizaje"]) {
+  for (const label of ["Agentes", "Skills", "Plugins", "MCPs", "Aprendizaje"]) {
     const link = page.getByRole("link", { name: label, exact: true }).first();
     assert.equal(await link.count(), 1, `La navegación debe incluir ${label}`);
     assert.ok((await link.getAttribute("href"))?.startsWith("/"), `${label} debe ser interno`);
   }
+  await page.locator("#home-search-input").fill("Spring Boot");
+  await page.locator("#home-search-input").press("Enter");
+  await page.waitForFunction(
+    () => document.querySelector("#starlight__search input")?.value === "Spring Boot",
+    { timeout: 10_000 },
+  );
+  assert.ok(await page.locator("site-search dialog[open]").count(), "La búsqueda de portada debe abrir el buscador del catálogo");
+  for (const phase of ["Especificación", "Análisis", "Diseño", "Construcción", "Testing", "Documentación"]) {
+    assert.ok(await page.getByText(phase, { exact: true }).count(), `La portada debe incluir la fase ${phase}`);
+  }
+  assert.equal(await page.getByRole("link", { name: "Agentes externos", exact: true }).count(), 0);
+  const removed = await page.request.get(new URL("external-agents/", baseUrl).toString());
+  assert.equal(removed.status(), 404, "La página de agentes externos no debe publicarse");
+  assert.equal(await page.getByRole("link", { name: "Issues", exact: true }).count(), 0, "La navegación no debe incluir Issues");
+  const issuesPage = await page.request.get(new URL("issues/", baseUrl).toString());
+  assert.equal(issuesPage.status(), 404, "La página de Issues no debe publicarse");
 }
 
 async function testCatalogues(page) {
@@ -92,23 +107,6 @@ async function testCatalogues(page) {
     await goto(page, route);
     assert.ok(await page.locator("#main-content, .sl-markdown-content").first().count(), `${route} debe renderizar contenido`);
   }
-}
-
-async function testExternalAgents(page) {
-  const { repositories } = JSON.parse(await readFile(path.join(dataDir, "external-agents.json"), "utf8"));
-  await goto(page, "/external-agents/");
-  assert.equal(await page.locator(".external-repository").count(), repositories.length);
-  assert.equal(
-    await page.locator(".external-repository .resource-item").count(),
-    repositories.reduce((total, repository) => total + repository.agents.length, 0),
-  );
-  const linkCounts = await Promise.all(repositories.flatMap((repository) =>
-    repository.agents.map((agent) => page.locator(`a.resource-preview[href="${agent.url}"]`).count())
-  ));
-  assert.ok(linkCounts.every((count) => count === 1), 'Cada agente debe enlazar a su archivo original');
-  const descriptions = await page.locator('.external-repository .resource-description').allTextContents();
-  assert.deepEqual(descriptions, repositories.flatMap((repository) => repository.agents.map((agent) => agent.description)));
-  assert.ok(descriptions.every((description) => description.endsWith('...')));
 }
 
 async function testCatalogueInteractions(page) {
@@ -120,12 +118,66 @@ async function testCatalogueInteractions(page) {
   assert.equal(await page.locator("#resource-list .resource-item").count(), 1, "El filtro de etiqueta debe aplicarse");
 
   await goto(page, "/agents/");
+  const badges = page.locator(".environment-badge");
+  assert.ok(await badges.count() > 0, "Los agentes deben mostrar sus entornos compatibles");
+  assert.ok(/^(Copilot|Codex)$/.test((await badges.first().textContent()).trim()), "Las insignias deben nombrar el entorno en texto");
   await page.locator(".listing-controls summary").click();
   await page.locator("#environment-select").selectOption("Codex");
   assert.ok(Number.parseInt(await page.locator("#results-count").textContent(), 10) > 0, "El filtro de entorno debe conservar resultados");
 }
 
 async function testDetailPages(page, { agents, skills, plugins, mcps }) {
+  for (const [id, architecture] of [
+    ["springboot_engineer", "Spring Boot"],
+    ["springboot_dto_generator", "Spring Boot"],
+    ["dotnet_engineer", ".NET"],
+    ["frontend_engineer", "Frontend"],
+    ["frontend_navigation_developer", "Frontend"],
+    ["frontend_multistep_navigation", "Frontend"],
+    ["frontend_service_integration", "Frontend"],
+    ["frontend_component_services", "Frontend"],
+    ["dotnet_backend_adapter", ".NET"],
+    ["dotnet_business_logic_generator", ".NET"],
+    ["dotnet_dependency_configurator", ".NET"],
+    ["dotnet_functional_test_generator", ".NET"],
+    ["dotnet_mapper_generator", ".NET"],
+    ["dotnet_unit_test", ".NET"],
+    ["batch_python_engineer", "Batch"],
+    ["batch_python_specifier", "Python"],
+    ["batch_python_logic", "Python"],
+    ["batch_python_connectors", "Python"],
+    ["batch_python_events", "Python"],
+    ["batch_python_tests", "Python"],
+    ["batch_python_mapper", "Python"],
+    ["batch_python_job_builder", "Python"],
+    ["batch_python_configurator", "Python"],
+    ["batch_python_query_manager", "Python"],
+    ["batch_process_specifier", "Batch"],
+    ["batch_process_builder", "Batch"],
+    ["batch_process_modifier", "Batch"],
+    ["python_data_quality_configurator", "Python"],
+    ["python_ingestion_configurator", "Python"],
+  ]) {
+    const agent = agents.find((item) => item.id === id);
+    assert.ok(agent, `El catálogo debe incluir ${id}`);
+    assert.equal(agent.governance?.architecture, architecture, `${id} debe tener la arquitectura correcta`);
+    await goto(page, `/agent/${encodeURIComponent(id)}/`);
+    const publicPath = agent.path.split("/").map((part) => part === ".github" ? "_github" : part).join("/");
+    const source = await page.request.get(new URL(`repository/${publicPath}`, baseUrl).toString());
+    assert.equal(source.status(), 200, `La fuente de ${id} debe publicarse en Pages`);
+    assert.ok((await source.text()).includes(`name: ${id}`), `La fuente de ${id} debe corresponder al agente`);
+  }
+  const dtoAgent = agents.find((item) => item.id === "springboot_dto_generator");
+  assert.ok(dtoAgent.sources?.Codex, "El generador de DTO debe incluir la variante Codex");
+  for (const architecture of ["Spring Boot", ".NET", "Frontend", "Batch", "Python"]) {
+    assert.ok(
+      agents.some((item) => item.governance?.architecture === architecture),
+      `El catálogo debe incluir agentes de ${architecture}`,
+    );
+  }
+  await goto(page, "/agent-docs/springboot_dto_generator/specification/");
+  const codexSource = await page.request.get(new URL(`repository/${dtoAgent.sources.Codex.path}`, baseUrl).toString());
+  assert.equal(codexSource.status(), 200, "La variante Codex del generador DTO debe publicarse en Pages");
   const routes = [
     `/agent/${encodeURIComponent(agents[0].id)}/`,
     `/skill/${encodeURIComponent(skills[0].id)}/`,
@@ -136,9 +188,26 @@ async function testDetailPages(page, { agents, skills, plugins, mcps }) {
 }
 
 async function testDeepNavigation(page, { agents, skills, plugins }) {
-  const agent = agents.find((item) => item.id === "apx_code_generator") || agents[0];
+  const agent = agents.find((item) => item.id === "springboot_engineer") || agents[0];
+  if (agent.path.split("/").includes(".github")) {
+    const publicPath = agent.path.split("/").map((part) => part === ".github" ? "_github" : part).join("/");
+    const response = await page.request.get(new URL(`repository/${publicPath}`, baseUrl).toString());
+    assert.equal(response.status(), 200, "El agente debe estar disponible en el artefacto de Pages");
+  }
   await goto(page, `/agent/${encodeURIComponent(agent.id)}/`);
   await assertInternalLinks(page, ".agent-documentation-tabs a");
+  const agentInstallUrl = await page.locator(".install-btn-main").getAttribute("href");
+  assert.ok(agentInstallUrl?.startsWith("vscode:chat-agent/install?url="), "La instalación del agente debe usar el esquema de VS Code");
+  const agentSourceUrl = new URL(agentInstallUrl).searchParams.get("url");
+  assert.ok(agentSourceUrl, "La instalación del agente debe incluir una fuente descargable");
+  const parsedAgentSourceUrl = new URL(agentSourceUrl);
+  const basePath = new URL(baseUrl).pathname;
+  assert.ok(parsedAgentSourceUrl.pathname.startsWith(basePath), "La fuente del agente debe usar la ruta pública base del portal");
+  assert.equal(
+    (await page.request.get(new URL(parsedAgentSourceUrl.pathname.slice(basePath.length), baseUrl).toString())).status(),
+    200,
+    "La fuente de instalación del agente debe estar disponible en Pages",
+  );
   if (agent.associatedInstructions?.length) {
     await page.locator("[data-install-toggle]").click();
     const downloadPromise = page.waitForEvent("download");
@@ -157,8 +226,31 @@ async function testDeepNavigation(page, { agents, skills, plugins }) {
   const skill = skills.find((item) => item.documentationPath || item.specificationPath) || skills[0];
   await goto(page, `/skill/${encodeURIComponent(skill.id)}/`);
   await assertInternalLinks(page, ".skill-tabs a");
+  assert.equal(
+    await page.locator(".skill-install-command").getAttribute("data-install-command"),
+    `gh skill install juananmora/agentic-marketplace ${skill.id}`,
+    "La instalación de skills debe usar el formato owner/repository de GitHub CLI",
+  );
 
-  await goto(page, `/plugin/${encodeURIComponent(plugins[0].id)}/`);
+  const plugin = plugins[0];
+  await goto(page, `/plugin/${encodeURIComponent(plugin.id)}/`);
+  const marketplaceAddUrl = await page.getByRole("link", { name: "Add marketplace in GitHub Copilot app" }).getAttribute("href");
+  assert.equal(
+    new URL(marketplaceAddUrl).searchParams.get("source"),
+    "https://github.com/juananmora/agentic-marketplace",
+    "El enlace para añadir el marketplace debe apuntar al repositorio público",
+  );
+  const pluginInstallUrl = await page.locator(".install-btn-main").getAttribute("href");
+  assert.equal(
+    new URL(pluginInstallUrl).searchParams.get("source"),
+    `${plugin.id}@engineering-ai-plugins`,
+    "El enlace de instalación debe usar el formato plugin@marketplace",
+  );
+  assert.equal(
+    await page.locator(".skill-install-command").getAttribute("data-install-command"),
+    `copilot plugin marketplace add https://github.com/juananmora/agentic-marketplace\ncopilot plugin install ${plugin.id}@engineering-ai-plugins`,
+    "El comando de Copilot CLI debe añadir el marketplace antes de instalar el plugin",
+  );
   await assertInternalLinks(page, ".included-items a.included-link");
   await goto(page, `/plugin/${encodeURIComponent(plugins[0].id)}/analysis/`);
 }

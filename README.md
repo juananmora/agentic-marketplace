@@ -1,12 +1,12 @@
 # SDLC Engineering AI
 
-[![Deploy Website to GitHub Pages](https://bbvatest.ghe.com/gsd-genai-lab-enablement/.github-private/actions/workflows/deploy-website.yml/badge.svg?branch=main)](https://bbvatest.ghe.com/gsd-genai-lab-enablement/.github-private/actions/workflows/deploy-website.yml)
-[![Validate Agent Plugins](https://bbvatest.ghe.com/gsd-genai-lab-enablement/.github-private/actions/workflows/validate-agent-plugins.yml/badge.svg)](https://bbvatest.ghe.com/gsd-genai-lab-enablement/.github-private/actions/workflows/validate-agent-plugins.yml)
-[![Skill Security Scan](https://bbvatest.ghe.com/gsd-genai-lab-enablement/.github-private/actions/workflows/skill-security-scan.yml/badge.svg)](https://bbvatest.ghe.com/gsd-genai-lab-enablement/.github-private/actions/workflows/skill-security-scan.yml)
+[![Deploy Website to GitHub Pages](https://github.com/juananmora/agentic-marketplace/actions/workflows/deploy-website.yml/badge.svg?branch=main)](https://github.com/juananmora/agentic-marketplace/actions/workflows/deploy-website.yml)
+[![Validate Agent Plugins](https://github.com/juananmora/agentic-marketplace/actions/workflows/validate-agent-plugins.yml/badge.svg)](https://github.com/juananmora/agentic-marketplace/actions/workflows/validate-agent-plugins.yml)
+[![Skill Security Scan](https://github.com/juananmora/agentic-marketplace/actions/workflows/skill-security-scan.yml/badge.svg)](https://github.com/juananmora/agentic-marketplace/actions/workflows/skill-security-scan.yml)
 
-Repositorio corporativo para crear, validar, distribuir y consultar recursos de ingeniería asistida por IA. Reúne agentes para distintos clientes, plugins conformes con [Agent Plugins Specification v1.0.0](https://agent-plugins.org/specification), skills portables, servidores y configuraciones MCP, automatizaciones de seguridad, conocimiento de ingeniería y un catálogo web estático.
+Repositorio para crear, validar, distribuir y consultar recursos de ingeniería asistida por IA. Reúne agentes de Spring Boot, .NET, frontend, batch y Python; plugins conformes con [Agent Plugins Specification v1.0.0](https://agent-plugins.org/specification); skills portables; servidores MCP; conocimiento de ingeniería y un catálogo web estático.
 
-El catálogo **SDLC Engineering AI** se genera desde este repositorio. En su estado actual consolida 43 agentes a partir de 38 definiciones para Copilot y 9 para Codex, 1 instrucción, 5 skills, 2 plugins y 1 servidor MCP; las cifras se recalculan en cada ejecución de `npm run data`.
+El catálogo **SDLC Engineering AI** se genera desde este repositorio; las cifras se recalculan en cada ejecución de `npm run data`.
 
 > **Importante:** Agent Plugins estandariza el **contenido portable del paquete**, pero no estandariza marketplaces, registros, instalación, actualización ni interfaz de usuario. Esas operaciones dependen de cada cliente. Los agentes personalizados también son específicos de cada cliente.
 
@@ -20,10 +20,11 @@ Se ha preparado un paquete de especificación para reconstruir o evolucionar el 
 
 El catálogo ya descubre dos formatos de agente y consolida bajo una misma ficha las implementaciones que comparten identificador:
 
-- `.github/agents/*.agent.md` contiene las 38 definiciones para GitHub Copilot.
-- `.codex/agents/*.toml` incorpora 9 definiciones para Codex: cuatro flujos APX (`bitacora`, `construction`, `dtos-generate` y `functional-test`) y cinco subagentes especializados en exploración web, mapeo de código, investigación documental, análisis de pull requests y revisión.
+- `.github/agents/*.agent.md` contiene las definiciones para GitHub Copilot, incluidos agentes de Spring Boot, .NET, frontend y procesos batch con Python.
+- `.codex/agents/*.toml` incluye agentes para Spring Boot, .NET, Python y tareas transversales de exploración web, mapeo de código, investigación documental, análisis de pull requests y revisión.
 - El generador identifica entorno, formato de origen, modelo, esfuerzo de razonamiento, sandbox y servidores MCP declarados. El portal muestra las plataformas disponibles y ofrece la instalación adecuada para cada cliente.
-- Seis agentes APX cuentan con documentación de uso, especificación, ejemplos y diagramas en `docs/agents/`: Bitácora, Code Generator, Construction, DTO Generator, Exception Handler y Functional Test.
+- `docs/agents/` contiene documentación de uso y especificaciones para los agentes que requieren material de referencia adicional.
+
 
 ### Evaluación y mejora de skills
 
@@ -43,7 +44,7 @@ La comparación automatizada disponible mide **conformidad estructural y de segu
 
 | Plugin | Skills | MCP | Extensión de cliente | Resultado |
 | --- | ---: | :---: | --- | :---: |
-| `jon-plugin` | 2 | No | `com.github.bbva` | Conforme |
+| `jon-plugin` | 2 | No | Ninguna | Conforme |
 | `migrate-agent` | 2 | Sí | `com.github.copilot` | Conforme |
 
 Los controles cubren esquema y manifiesto, Semantic Versioning, namespaces, estructura de skills, seguridad MCP, contención de rutas y enlaces, patrones de secretos y coherencia con el marketplace. El contenido interno de las instrucciones de cada skill se evalúa por separado con SkillSpector. El detalle está en [agent-plugins-validation.md](agent-plugins-validation.md) y en [website/data/plugin-validation.json](website/data/plugin-validation.json); cada ficha de plugin también dispone de una pestaña **Análisis** en el portal.
@@ -107,7 +108,7 @@ El escaneo completo `skill-security-scan-all.yml` se ejecuta diariamente a las 0
 
 ### Sitio y despliegue
 
-El sitio de `website/` analiza `agents/`, `plugins/` y, si existe, `skills/`. El generador produce los JSON en `website/public/data/` y copias navegables de fuentes en `website/public/repository/`; ambos directorios son generados y no se versionan.
+El sitio de `website/` analiza `.github/agents/`, `.codex/agents/`, `plugins/` y `skills/`. El generador produce los JSON en `website/public/data/` y copias navegables de fuentes en `website/public/repository/`; ambos directorios son generados y no se versionan.
 
 Se requiere Node.js 22 o superior:
 
@@ -126,15 +127,9 @@ npm run a11y    # Ejecuta la auditoría axe-core + Playwright
 
 En Windows, el script de build gestiona automáticamente las directivas que bloquean los binarios de `esbuild` y Pagefind dentro de `node_modules`. Al hacer push a `main`, `deploy-website.yml` vuelve a generar los datos, construye el sitio con Node 22 y publica `website/dist` en GitHub Pages.
 
-### Issues del proyecto
-
-La página `/issues/` muestra las incidencias del repositorio y permite filtrarlas por texto, estado, etiqueta, responsable y milestone. Los enlaces abren la issue original en GitHub Enterprise y **Nueva issue** usa los formularios definidos en `.github/ISSUE_TEMPLATE/`.
-
-El navegador nunca accede a la API privada. `deploy-website.yml` solicita permiso de solo lectura sobre issues y ejecuta `npm run issues` con `GITHUB_TOKEN` antes de construir el sitio. El script pagina la API de GitHub Enterprise, excluye pull requests y genera `website/public/data/issues.json`. El despliegue se vuelve a ejecutar cuando cambia una issue; en local, si no están disponibles `GITHUB_TOKEN`, `GITHUB_API_URL` y `GITHUB_REPOSITORY`, conserva el último JSON sin fallar.
-
 ### Añadir un agente
 
-1. Cree `agents/<identificador>.agent.md`; el sufijo es obligatorio para su descubrimiento en el catálogo.
+1. Cree `.github/agents/<identificador>.agent.md`; el sufijo es obligatorio para su descubrimiento en el catálogo.
 2. Declare `name` y `description` en el frontmatter. `tools`, `model` y `handoffs` son opcionales.
 3. Añada `agents.<identificador>` en `website/data/resource-metadata.json` y asigne una versión Semantic Versioning.
 4. Añada las instrucciones operativas después del frontmatter.
@@ -150,11 +145,11 @@ tools: ['read', 'search']
 Instrucciones operativas del agente.
 ```
 
-El directorio raíz `agents/` publica el agente en el catálogo. Si debe distribuirse dentro de un plugin, use además la extensión y ruta que documente el cliente de destino; no agregue un campo superior `agents` a `plugin.json` porque el esquema Agent Plugins 1.0.0 es cerrado.
+El directorio `.github/agents/` publica el agente de Copilot en el catálogo. Las variantes para otros clientes se mantienen en la ruta y el formato que documente cada cliente; no agregue un campo superior `agents` a `plugin.json` porque el esquema Agent Plugins 1.0.0 es cerrado.
 
 ### Documentar un agente
 
-La definición ejecutable permanece en `agents/<identificador>.agent.md`. La documentación para consumidores se mantiene separada bajo el mismo identificador:
+La definición ejecutable permanece en `.github/agents/<identificador>.agent.md`. La documentación para consumidores se mantiene separada bajo el mismo identificador:
 
 ```text
 docs/agents/<identificador>/
@@ -204,7 +199,7 @@ El generador también incorpora `SKILL.md` bajo un directorio raíz `skills/` si
   "name": "mi-plugin",
   "version": "1.0.0",
   "description": "Descripción breve del plugin.",
-  "author": { "name": "BBVA" },
+  "author": { "name": "Engineering AI" },
   "license": "MIT"
 }
 ```
@@ -265,11 +260,15 @@ Incremente `PATCH` para correcciones compatibles, `MINOR` para funcionalidad com
 ```json
 {
   "architectures": [
-    { "key": "APX", "name": "APX", "includeInMatrix": true },
+    { "key": "Spring Boot", "name": "Spring Boot", "includeInMatrix": true },
+    { "key": ".NET", "name": ".NET", "includeInMatrix": true },
+    { "key": "Frontend", "name": "Frontend", "includeInMatrix": true },
+    { "key": "Batch", "name": "Batch y Python", "includeInMatrix": true },
+    { "key": "Python", "name": "Python", "includeInMatrix": true },
     { "key": "Seguridad", "name": "Seguridad", "includeInMatrix": false }
   ],
-  "phases": ["Análisis", "Diseño", "Construcción", "Testing", "Documentación"],
-  "transversalCapabilities": ["Revisión", "Recomendaciones", "Remediación", "Calidad Sonar"]
+  "phases": ["Especificación", "Análisis", "Diseño", "Construcción", "Testing", "Documentación"],
+  "transversalCapabilities": ["Especificación", "Revisión", "Recomendaciones", "Remediación", "Calidad Sonar"]
 }
 ```
 
@@ -296,14 +295,14 @@ Una vez registrada, la nueva fase o arquitectura se incorpora automáticamente a
 
 ### Alta de un agente
 
-1. Cree `agents/<identificador>.agent.md` con la definición ejecutable del agente.
+1. Cree `.github/agents/<identificador>.agent.md` con la definición ejecutable del agente.
 2. Añada `agents.<identificador>` en `website/data/resource-metadata.json`.
 3. Use una arquitectura y una fase registradas en `website/data/sdlc-taxonomy.json`.
 4. Ejecute `npm run data` y `npm run build` desde `website/`.
 
 El identificador de metadatos debe coincidir con el nombre del archivo sin `.agent.md`. Los agentes se descubren automáticamente, pero cada agente debe declarar exactamente una fase primaria. `architecture` es la fuente autoritativa; no se infiere del nombre del archivo.
 
-- Para un agente, use como clave el nombre del archivo sin `.agent.md`: `apx_code_generator`.
+- Para un agente, use como clave el nombre del archivo sin `.agent.md`: `springboot_engineer`.
 - Para una skill, use su ruta completa sin `SKILL.md`: `plugins/jon-plugin/skills/caveman`.
 - `usageScope` hereda `Global` y `sensitiveDataLevel` hereda `Uso Interno` cuando no se sobrescriben.
 - `supportedArchitectures` declara las arquitecturas cubiertas por un agente transversal.
@@ -318,21 +317,12 @@ El identificador de metadatos debe coincidir con el nombre del archivo sin `.age
 ```json
 {
   "agents": {
-    "apx_code_generator": {
+    "springboot_engineer": {
       "version": "1.0.0",
-      "actionLevel": "Enterprise",
-      "level": "Plata",
       "sdlcPhases": ["Construcción"],
       "environments": ["Copilot"],
-      "usageScope": "Global",
-      "audience": ["Equipos APX de desarrollo y arquitectura"],
-      "impact": { "minUsers": 51, "maxUsers": 5000 },
-      "sensitiveDataLevel": "Uso Interno",
-      "architecture": "APX",
-      "owner": "Equipo APX",
-      "validationStatus": "Estimado",
-      "reviewedAt": null,
-      "score": 80
+      "architecture": "Spring Boot",
+      "validationStatus": "Revisión requerida"
     }
   }
 }
@@ -347,7 +337,7 @@ Para un agente transversal, `architecture` identifica su categoría de gobierno 
       "architecture": "Seguridad",
       "sdlcPhases": ["Análisis"],
       "transversalCapability": "Revisión",
-      "supportedArchitectures": ["APX", "ASO", "CELLS"]
+      "supportedArchitectures": ["Spring Boot", ".NET", "Frontend"]
     }
   }
 }
@@ -416,16 +406,16 @@ Para probar el marketplace localmente desde la raíz del repositorio:
 
 ```powershell
 copilot plugin marketplace add .
-copilot plugin marketplace browse bbva-plugins
-copilot plugin install migrate-agent@bbva-plugins
+copilot plugin marketplace browse engineering-ai-plugins
+copilot plugin install migrate-agent@engineering-ai-plugins
 ```
 
 Cuando el repositorio esté publicado en GitHub o GitHub Enterprise:
 
 ```powershell
 copilot plugin marketplace add OWNER/REPO
-copilot plugin marketplace browse bbva-plugins
-copilot plugin install migrate-agent@bbva-plugins
+copilot plugin marketplace browse engineering-ai-plugins
+copilot plugin install migrate-agent@engineering-ai-plugins
 ```
 
 ### Instalarlo en Visual Studio Code
@@ -592,14 +582,14 @@ Ejemplo completo:
   "version": "1.0.0",
   "description": "Plugin de ejemplo con una habilidad portable.",
   "author": {
-    "name": "BBVA",
+    "name": "Engineering AI",
     "email": "equipo@example.com",
     "url": "https://example.com"
   },
   "homepage": "https://example.com/mi-plugin",
   "repository": "https://github.com/owner/repo",
   "license": "MIT",
-  "keywords": ["agent-plugins", "bbva", "skills"]
+  "keywords": ["agent-plugins", "engineering", "skills"]
 }
 ```
 
@@ -627,7 +617,7 @@ El esquema es cerrado. No añada al nivel superior `skills`, `agents`, `commands
 - Debe comenzar y terminar con un carácter alfanumérico.
 - No puede contener `--` ni `..`.
 
-Ejemplos válidos: `mi-plugin`, `bbva.tools`, `plugin2`.
+Ejemplos válidos: `mi-plugin`, `engineering.tools`, `plugin2`.
 
 ### Paso 3: crear una habilidad
 
@@ -724,7 +714,7 @@ plugins/migrate-agent-plugin/
 ├── plugin.json
 ├── com.github.copilot/
 │   └── agents/
-│       └── apx_code_generator.agent.md
+│       └── springboot_code_generator.agent.md
 └── skills/
 ```
 
@@ -851,7 +841,7 @@ Reglas:
 - Los clientes que no lo implementan lo ignoran sin validar su contenido.
 - Una extensión no convierte agentes, hooks o LSP en componentes portables.
 
-En el plugin de este repositorio, `com.github.copilot` identifica la extensión específica de GitHub Copilot. La compatibilidad portable garantizada procede de `skills/` y `mcp.json`; la carga de [apx_code_generator-jon](plugins/migrate-agent-plugin/com.github.copilot/agents/apx_code_generator.agent.md) depende del soporte del cliente. Otros clientes pueden ignorar esta extensión.
+En el plugin de este repositorio, `com.github.copilot` identifica la extensión específica de GitHub Copilot. La compatibilidad portable garantizada procede de `skills/` y `mcp.json`; la carga de [springboot_code_generator](plugins/migrate-agent-plugin/com.github.copilot/agents/springboot_code_generator.agent.md) depende del soporte del cliente. Otros clientes pueden ignorar esta extensión.
 
 ## 7. Validar y probar el plugin
 
@@ -923,20 +913,19 @@ Este repositorio usa [.github/plugin/marketplace.json](.github/plugin/marketplac
 
 ```json
 {
-  "name": "bbva-plugins",
+  "name": "engineering-ai-plugins",
   "metadata": {
-    "description": "Community-driven collection of BBVA Copilot plugins, agents, prompts, and skills",
+    "description": "Community-driven collection of Copilot plugins, agents, prompts, and skills",
     "version": "1.0.0"
   },
   "owner": {
-    "name": "bbva",
-    "email": "copilot@bbva.com"
+    "name": "Engineering AI"
   },
   "plugins": [
     {
       "name": "migrate-agent",
       "source": "plugins/migrate-agent-plugin",
-      "description": "Interactive BBVA Copilot Migrate Agent",
+      "description": "Interactive Copilot Migrate Agent",
       "version": "1.0.0"
     }
   ]
@@ -1064,7 +1053,7 @@ Agent Plugins no exige ZIP, npm, PyPI, OCI ni un registro central. Si un cliente
 ```powershell
 copilot plugin marketplace add OWNER/REPO
 copilot plugin marketplace list
-copilot plugin marketplace browse bbva-plugins
+copilot plugin marketplace browse engineering-ai-plugins
 ```
 
 Para un servidor Git distinto de GitHub.com:
@@ -1082,7 +1071,7 @@ copilot plugin marketplace add C:/ruta/agent-plugins-example
 #### Instalar y gestionar plugins
 
 ```powershell
-copilot plugin install migrate-agent@bbva-plugins
+copilot plugin install migrate-agent@engineering-ai-plugins
 copilot plugin list
 copilot plugin disable migrate-agent
 copilot plugin enable migrate-agent
@@ -1093,8 +1082,8 @@ copilot plugin uninstall migrate-agent
 #### Actualizar o quitar el marketplace
 
 ```powershell
-copilot plugin marketplace update bbva-plugins
-copilot plugin marketplace remove bbva-plugins
+copilot plugin marketplace update engineering-ai-plugins
+copilot plugin marketplace remove engineering-ai-plugins
 ```
 
 Si todavía hay plugins instalados, la eliminación del marketplace puede rechazarse. Use `--force` únicamente si también desea desinstalar sus plugins.
@@ -1140,7 +1129,7 @@ Un proyecto puede recomendar un marketplace y sus plugins mediante `.github/copi
 ```json
 {
   "extraKnownMarketplaces": {
-    "bbva-plugins": {
+    "engineering-ai-plugins": {
       "source": {
         "source": "github",
         "repo": "OWNER/REPO"
@@ -1148,7 +1137,7 @@ Un proyecto puede recomendar un marketplace y sus plugins mediante `.github/copi
     }
   },
   "enabledPlugins": {
-    "migrate-agent@bbva-plugins": true
+    "migrate-agent@engineering-ai-plugins": true
   }
 }
 ```
@@ -1157,7 +1146,7 @@ Esto es configuración de GitHub Copilot, no parte del estándar Agent Plugins.
 
 ## 11. Recursos incluidos en este repositorio
 
-El repositorio contiene agentes en `agents/` y dos paquetes de plugin en `plugins/`. El generador del catálogo publica los agentes terminados en `.agent.md`, las skills `SKILL.md` encontradas bajo `plugins/` y los servidores declarados en `mcp.json`.
+El repositorio contiene agentes en `.github/agents/` y `.codex/agents/`, además de dos paquetes en `plugins/`. El generador del catálogo publica las fuentes de agente, las skills `SKILL.md` encontradas en `plugins/` y `skills/`, y los servidores declarados en `mcp.json`.
 
 ### `migrate-agent`
 
@@ -1181,12 +1170,12 @@ La estrategia de migración es aditiva:
 
 ### `jon-plugin`
 
-`jon-plugin` es un segundo paquete de referencia con skills y una extensión específica de cliente. Sirve para mostrar cómo mantener los componentes portables bajo `skills/` y aislar las capacidades no portables en un espacio de nombres de extensión.
+`jon-plugin` es un segundo paquete de referencia con skills portables bajo `skills/`.
 
 ## 12. Estructura del repositorio
 
 ```text
-bbva-copilot-hub/
+agentic-marketplace/
 ├── .agents/
 │   └── plugins/marketplace.json
 ├── .github/
@@ -1198,8 +1187,12 @@ bbva-copilot-hub/
 │       ├── deploy-website.yml
 │       ├── skill-security-scan.yml
 │       └── validate-agent-plugins.yml
-├── agents/
-│   └── *.agent.md
+├── .codex/
+│   └── agents/
+│       └── *.toml
+├── .github/
+│   └── agents/
+│       └── *.agent.md
 ├── assets/
 ├── copilot/
 │   └── managed-settings.json
@@ -1213,6 +1206,7 @@ bbva-copilot-hub/
 │       ├── mcp.json
 │       ├── com.github.copilot/
 │       └── skills/
+├── skills/
 ├── website/
 │   ├── scripts/generate-data.mjs
 │   ├── src/

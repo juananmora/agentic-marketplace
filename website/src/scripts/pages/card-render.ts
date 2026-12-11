@@ -29,8 +29,8 @@ function renderAttributes(attributes?: Record<string, string>): string {
 
 export function renderEmptyStateHtml(title: string, description: string): string {
   return `
-    <div class="empty-state">
-      <h3>${escapeHtml(title)}</h3>
+    <div class="empty-state" role="listitem">
+      <h2>${escapeHtml(title)}</h2>
       <p>${escapeHtml(description)}</p>
     </div>
   `;

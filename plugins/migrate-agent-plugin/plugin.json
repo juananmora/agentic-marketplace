@@ -3,12 +3,12 @@
   "name": "migrate-agent",
   "version": "1.0.0",
   "author": {
-    "name": "BBVA"
+    "name": "Engineering AI"
   },
   "description": "A copyable reference package and migration guide for Agent Plugins v1.0.0.",
   "license": "MIT",
   "keywords": ["agent-plugins", "example", "migration", "skills"],
-  "repository": "https://bbvatest.ghe.com/gsd-genai-lab-enablement/agent-plugins-example",
+  "repository": "https://github.com/juananmora/agentic-marketplace",
   "extensions": {
     "com.github.copilot": {
       "settingDefinedByThatClient": true
@@ -17,7 +17,7 @@
       "agents": "./com.openai/agents/",
       "interface": {
         "shortDescription": "A copyable reference package and migration guide for Agent Plugins v1.0.0.",
-        "logo": "./assets/bbva.png"
+        "logo": "./assets/accenture.png"
       }
     }
   }

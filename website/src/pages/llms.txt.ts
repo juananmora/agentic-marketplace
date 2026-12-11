@@ -3,10 +3,11 @@ import { getCollection } from "astro:content";
 import agentsData from "../../public/data/agents.json";
 import instructionsData from "../../public/data/instructions.json";
 import skillsData from "../../public/data/skills.json";
+import { publicRepositoryPath } from "../config/catalog";
 
 // Base URL for absolute links (to raw GitHub content)
-const GITHUB_RAW_BASE = "/repository";
-const WEBSITE_BASE = "https://bbvatest.ghe.com/gsd-genai-lab-enablement/.github-private";
+const GITHUB_RAW_BASE = `${import.meta.env.BASE_URL}repository`;
+const WEBSITE_BASE = "https://juananmora.github.io/agentic-marketplace/";
 
 const normalizeDescription = (value?: string) =>
   (value || "No description available").replace(/\s+/g, " ").trim();
@@ -24,7 +25,7 @@ export const GET: APIRoute = async () => {
       learningHubRoute(left.id).localeCompare(learningHubRoute(right.id)),
     );
 
-  const url = (path: string) => `${GITHUB_RAW_BASE}/${path}`;
+  const url = (path: string) => `${GITHUB_RAW_BASE}/${publicRepositoryPath(path)}`;
   const siteUrl = (route: string) => new URL(`${route}/`, WEBSITE_BASE).toString();
 
   let content = "";
@@ -34,12 +35,12 @@ export const GET: APIRoute = async () => {
 
   // Summary blockquote (optional but recommended)
   content +=
-    "> A BBVA catalog of AI agents, skills, MCP servers, plugins, and engineering knowledge.\n\n";
+    "> A catalog of AI agents, skills, MCP servers, plugins, and engineering knowledge.\n\n";
 
   // Add overview section
   content += "## Overview\n\n";
   content +=
-    "This repository provides reusable AI engineering resources for BBVA teams:\n\n";
+    "This repository provides reusable AI engineering resources for development teams:\n\n";
   content +=
     "- **Agents**: Specialized AI agents for multiple development environments\n";
   content +=
@@ -95,7 +96,7 @@ export const GET: APIRoute = async () => {
 
   // Add repository information
   content += "## Repository\n\n";
-  content += "- **Repository**: https://bbvatest.ghe.com/gsd-genai-lab-enablement/.github-private\n";
+  content += "- **Repository**: https://github.com/juananmora/agentic-marketplace\n";
   content += "- **Website**: SDLC Engineering AI\n";
 
   return new Response(content, {

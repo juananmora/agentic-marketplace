@@ -2,7 +2,7 @@
 
 ## 1. Objetivo
 
-Definir el equipo de producto y desarrollo necesario para entregar y operar BBVA Copilot Hub con calidad, seguridad y una velocidad sostenible.
+Definir el equipo de producto y desarrollo necesario para entregar y operar SDLC Engineering AI con calidad, seguridad y una velocidad sostenible.
 
 La composición propuesta soporta el forecast de **24-30 puntos por sprint de dos semanas**. Esa velocidad es una hipótesis inicial y debe sustituirse por la media real del equipo después de los dos primeros sprints.
 

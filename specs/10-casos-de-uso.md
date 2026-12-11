@@ -9,7 +9,7 @@ flowchart LR
   OWNER["Responsable de producto"]
   CONTRIBUTOR["Contribuidor"]
 
-  subgraph HUB["BBVA Copilot Hub"]
+  subgraph HUB["SDLC Engineering AI"]
     direction TB
     CU01(["CU-01 Explorar catálogo"])
     CU02(["CU-02 Buscar agente"])

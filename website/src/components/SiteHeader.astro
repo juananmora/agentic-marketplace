@@ -1,0 +1,105 @@
+---
+import Search from 'virtual:starlight/components/Search';
+import ThemeToggle from './ThemeToggle.astro';
+import { REPOSITORY_URL } from '../config/catalog';
+
+const base = import.meta.env.BASE_URL;
+const path = Astro.url.pathname;
+
+const navItems = [
+  { label: 'Agentes', href: `${base}agents/` },
+  { label: 'SDLC', href: `${base}sdlc/` },
+  { label: 'Instrucciones', href: `${base}instructions/` },
+  { label: 'Skills', href: `${base}skills/` },
+  { label: 'Plugins', href: `${base}plugins/` },
+  { label: 'MCPs', href: `${base}mcps/` },
+  { label: 'Aprendizaje', href: `${base}learning-hub/` },
+];
+
+function normalize(p: string) {
+  return p.length > 1 ? p.replace(/\/$/, '') : p;
+}
+
+function isActive(href: string) {
+  const current = normalize(path);
+  const target = normalize(href);
+  return current === target || current.startsWith(`${target}/`);
+}
+---
+
+<div class="engineering-site-header">
+  <a href={base} class="engineering-brand" aria-label="Accenture · SDLC Engineering AI, inicio">
+    <img class="engineering-brand__logo engineering-brand__logo--dark" src={`${base}images/accenture-logo.png`} alt="" width="200" height="53" />
+    <img class="engineering-brand__logo engineering-brand__logo--light" src={`${base}images/accenture-logo-white.png`} alt="" width="200" height="53" />
+    <span class="engineering-brand__divider" aria-hidden="true"></span>
+    <span class="engineering-brand__subtitle">SDLC Engineering AI</span>
+  </a>
+
+  <nav class="engineering-nav" aria-label="Catálogo principal">
+    {
+      navItems.map((item) => (
+        <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  <div class="engineering-nav-actions">
+    <div class="engineering-search print:hidden">
+      <Search />
+    </div>
+    <ThemeToggle />
+    <a class="engineering-repo-link" href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+      <span>Repositorio</span>
+    </a>
+    <button
+      type="button"
+      class="engineering-menu-toggle"
+      aria-label="Abrir menú de navegación"
+      aria-expanded="false"
+      aria-controls="engineering-mobile-nav"
+      data-engineering-menu-toggle
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path d="M3 7h18M3 12h18M3 17h18" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+
+  <nav id="engineering-mobile-nav" class="engineering-mobile-nav" aria-label="Catálogo principal (móvil)" hidden>
+    {
+      navItems.map((item) => (
+        <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))
+    }
+    <a href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer">Repositorio</a>
+  </nav>
+</div>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-engineering-menu-toggle]');
+  const menu = document.getElementById('engineering-mobile-nav');
+
+  toggle?.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    toggle.setAttribute('aria-label', expanded ? 'Abrir menú de navegación' : 'Cerrar menú de navegación');
+    if (menu) menu.hidden = expanded;
+  });
+
+  const siteHeader = document.querySelector<HTMLElement>('.engineering-site-header');
+  if (siteHeader) {
+    const syncHeaderHeight = () => {
+      document.documentElement.style.setProperty(
+        '--sl-nav-height',
+        `${siteHeader.getBoundingClientRect().height}px`
+      );
+    };
+    new ResizeObserver(syncHeaderHeight).observe(siteHeader);
+    syncHeaderHeight();
+  }
+</script>

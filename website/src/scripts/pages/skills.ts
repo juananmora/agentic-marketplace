@@ -52,7 +52,7 @@ function renderItems(items: Skill[]): void {
 }
 
 async function copyInstallCommand(skillId: string, btn: HTMLButtonElement): Promise<void> {
-  const command = `gh skills install ${REPO_IDENTIFIER} ${skillId}`;
+  const command = `gh skill install ${REPO_IDENTIFIER} ${skillId}`;
   const originalContent = btn.innerHTML;
   const success = await copyToClipboard(command);
   showToast(success ? 'Comando de instalación copiado' : 'No se pudo copiar', success ? 'success' : 'error');

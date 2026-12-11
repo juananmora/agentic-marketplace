@@ -10,7 +10,7 @@ Plugin de referencia para migrar extensiones de agentes al formato portable
 - Guía la creación de `plugin.json`, skills portables y configuraciones MCP.
 - Conserva las capacidades específicas de cada cliente durante una migración incremental.
 - Crea, valida, evalúa y mejora skills mediante un flujo iterativo.
-- Incluye un agente especializado en generación de componentes BBVA APX para GitHub Copilot.
+- Incluye un agente de desarrollo Java y Spring Boot para GitHub Copilot.
 
 ## Componentes incluidos
 
@@ -18,7 +18,7 @@ Plugin de referencia para migrar extensiones de agentes al formato portable
 | --- | --- | --- |
 | Skill `migrate-agent-plugin` | `skills/migrate-agent-plugin/` | Migración guiada a Agent Plugins v1.0.0, con referencias y checklist de validación. |
 | Skill `skill-creator` | `skills/skill-creator/` | Creación, evaluación, empaquetado y mejora de skills. |
-| Agente `apx_code_generator-jon` | `com.github.copilot/agents/apx_code_generator.agent.md` | Generación de código Java y Spring Boot siguiendo patrones BBVA APX. |
+| Agente `springboot_code_generator` | `com.github.copilot/agents/springboot_code_generator.agent.md` | Cambios Java y Spring Boot basados en las convenciones del repositorio. |
 | Servidor MCP `deployment-api` | `mcp.json` | Ejemplo de configuración MCP remota mediante `streamable-http`. |
 
 ## Instalación
@@ -26,7 +26,7 @@ Plugin de referencia para migrar extensiones de agentes al formato portable
 Desde el marketplace de este repositorio:
 
 ```text
-copilot plugin install migrate-agent@bbva-plugins
+copilot plugin install migrate-agent@engineering-ai-plugins
 ```
 
 También puede copiarse el directorio completo a la ubicación de plugins del
@@ -47,15 +47,15 @@ Solicita crear, evaluar u optimizar una skill. `skill-creator` puede preparar
 casos de prueba, ejecutar evaluaciones, comparar resultados y empaquetar la
 versión final.
 
-### Generar componentes APX
+### Desarrollar con Spring Boot
 
-En GitHub Copilot, selecciona el agente `apx_code_generator-jon` para trabajar
-con componentes Java y Spring Boot del framework BBVA APX.
+En GitHub Copilot, selecciona el agente `springboot_code_generator` para
+implementar cambios Java y Spring Boot coherentes con el proyecto.
 
 ## Compatibilidad
 
 - Las skills siguen la convención Agent Skills y forman parte del núcleo portable.
-- El agente APX se distribuye mediante la extensión específica `com.github.copilot`.
+- El agente Spring Boot se distribuye mediante la extensión específica `com.github.copilot`.
 - La configuración MCP sigue el esquema Agent Plugins v1.0.0.
 
 ## Consideraciones

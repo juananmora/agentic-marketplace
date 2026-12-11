@@ -123,8 +123,8 @@ const downloadBundleFiles = item.associatedInstructions?.length
     <div class="container">
       <Breadcrumb
         paths={[
-          { name: "Home", href: "/" },
-          { name: "Agents", href: "/agents/" },
+          { name: "Inicio", href: "/" },
+          { name: "Agentes", href: "/agents/" },
         ]}
         title={item.title}
       />
@@ -151,10 +151,10 @@ const downloadBundleFiles = item.associatedInstructions?.length
           githubUrl={githubUrl}
           governance={item.governance}
           chips={[
-            { title: "Models", items: models },
+            { title: "Modelos", items: models },
             { title: "Handoffs", items: handoffs },
-            { title: "MCP Servers", items: mcpServers },
-            { title: "Tools", items: tools },
+            { title: "Servidores MCP", items: mcpServers },
+            { title: "Herramientas", items: tools },
           ]}
           pluginSources={item.plugins ?? []}
         >

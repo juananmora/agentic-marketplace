@@ -1,4 +1,4 @@
-# Backlog de producto — BBVA Copilot Hub
+# Backlog de producto — SDLC Engineering AI
 
 **Versión:** 1.0.0  
 **Fecha:** 2026-08-27  
@@ -13,7 +13,7 @@ Esta carpeta convierte las especificaciones del producto en un backlog trazable 
 
 ```mermaid
 flowchart TD
-  PRODUCT["BBVA Copilot Hub"] --> DATA["Datos · EP-01"]
+  PRODUCT["SDLC Engineering AI"] --> DATA["Datos · EP-01"]
   PRODUCT --> EXPERIENCE["Experiencia · EP-02 y EP-03"]
   PRODUCT --> TRUST["Confianza · EP-04 y EP-05"]
   PRODUCT --> COLLAB["Colaboración · EP-06"]

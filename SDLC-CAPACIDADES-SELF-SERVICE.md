@@ -65,18 +65,18 @@ capabilities/<capability-id>/
 
 ```yaml
 schemaVersion: 1
-capabilityId: apx-code-generation
-name: APX Code Generation
+capabilityId: springboot-code-generation
+name: Spring Boot Code Generation
 version: 1.0.0
 maturity: pilot
 owners:
   functional: equipo-producto
-  technical: equipo-apx
+  technical: equipo-springboot
 criticality: medium
 dataClassification: internal
 autonomyLevel: propose
 resources:
-  - agents/apx_code_generator.agent.md
+  - .github/agents/springboot_engineer.agent.md
 specification: specs/requirements.md
 evaluationManifest: evals/manifest.yml
 ```

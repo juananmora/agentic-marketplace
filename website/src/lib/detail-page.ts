@@ -4,7 +4,7 @@ import { marked } from "marked";
 import matter from "gray-matter";
 import { enhanceMarkdownA11y } from "./markdown-a11y";
 import { sanitizeHtml } from "./sanitize-html";
-import { repositoryFileUrl } from "../config/catalog";
+import { publicRepositoryPath, repositoryFileUrl } from "../config/catalog";
 
 /**
  * Build-time helpers shared by the resource detail pages
@@ -15,7 +15,7 @@ import { repositoryFileUrl } from "../config/catalog";
  * client-side).
  */
 
-const RAW_BASE = "/repository";
+const RAW_BASE = `${import.meta.env.BASE_URL}repository`;
 
 // Per resource-type VS Code install configuration.
 const INSTALL_CONFIG = {
@@ -56,7 +56,7 @@ function buildInstallUrl(
   insiders: boolean
 ): string {
   const { command } = INSTALL_CONFIG[type];
-  const rawUrl = `${RAW_BASE}/${filePath}`;
+  const rawUrl = new URL(`${RAW_BASE}/${publicRepositoryPath(filePath)}`, import.meta.env.SITE).toString();
   const editor = insiders ? "vscode-insiders" : "vscode";
   return `${editor}:${command}/install?url=${encodeURIComponent(rawUrl)}`;
 }
@@ -97,7 +97,7 @@ export function readResourceMarkdown(filePath: string): {
         const assetPath = path.posix.normalize(
           `${path.posix.dirname(filePath.replaceAll("\\", "/"))}/${token.href}`
         );
-        token = { ...token, href: `${RAW_BASE}/${assetPath}` };
+        token = { ...token, href: `${RAW_BASE}/${publicRepositoryPath(assetPath)}` };
       }
       return renderImage(token);
     };

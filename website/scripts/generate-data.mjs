@@ -186,7 +186,8 @@ function writeData(filename, value) {
 }
 
 function copyRepositoryFile(filePath) {
-  const target = path.join(repositoryRoot, relativeToRepo(filePath));
+  const publicPath = relativeToRepo(filePath).split("/").map((part) => part === ".github" ? "_github" : part).join("/");
+  const target = path.join(repositoryRoot, publicPath);
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.copyFileSync(filePath, target);
 }
@@ -222,6 +223,8 @@ function gitLastUpdated(filePath, fallback = null) {
 }
 
 fs.mkdirSync(dataRoot, { recursive: true });
+fs.rmSync(path.join(dataRoot, "external-agents.json"), { force: true });
+fs.rmSync(path.join(dataRoot, "issues.json"), { force: true });
 fs.rmSync(repositoryRoot, { recursive: true, force: true });
 fs.mkdirSync(repositoryRoot, { recursive: true });
 
@@ -554,6 +557,8 @@ const mcpItems = pluginRoots.flatMap((pluginRoot) => walk(pluginRoot))
 
 for (const filePath of [
   ...walk(path.join(repoRoot, "agents")),
+  ...walk(path.join(repoRoot, ".github", "agents")),
+  ...walk(path.join(repoRoot, ".github", "instructions")),
   ...walk(path.join(repoRoot, ".codex", "agents")),
   ...walk(path.join(repoRoot, "instructions")),
   ...walk(path.join(repoRoot, "skills")),
@@ -587,6 +592,20 @@ writeData("instructions.json", {
 });
 writeData("extensions.json", { items: [] });
 writeData("samples.json", { cookbooks: [], totalRecipes: 0, filters: { tags: [] } });
+writeData("search-index.json", [
+  ...agentItems.map((item) => ({ type: "agent", ...item })),
+  ...instructionItems.map((item) => ({ type: "instruction", ...item })),
+  ...deduplicatedSkillItems.map((item) => ({ type: "skill", ...item })),
+  ...pluginItems.map((item) => ({ type: "plugin", ...item })),
+].map((item) => ({
+  type: item.type,
+  id: item.id,
+  title: item.title,
+  description: item.description,
+  path: item.path,
+  tags: item.tags || [],
+  searchText: [item.title, item.description, ...(item.tags || [])].filter(Boolean).join(" "),
+})));
 writeData("manifest.json", {
   counts: {
     agents: agentItems.length,

@@ -34,7 +34,7 @@ export interface RenderablePlugin {
 }
 
 export function getPluginDetailUrl(id: string): string {
-  return `/plugin/${id}/`;
+  return `${import.meta.env.BASE_URL}plugin/${id}/`;
 }
 
 export type PluginSortOption = 'title' | 'lastUpdated';

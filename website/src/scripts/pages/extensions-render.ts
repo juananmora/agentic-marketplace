@@ -58,7 +58,7 @@ export interface RenderableExtension {
 export type ExtensionSortOption = "title" | "lastUpdated";
 
 export function getExtensionDetailUrl(id: string): string {
-  return `/extension/${id}/`;
+  return `${import.meta.env.BASE_URL}extension/${id}/`;
 }
 
 export function sortExtensions<T extends RenderableExtension>(
@@ -89,7 +89,7 @@ export function renderExtensionsHtml(items: RenderableExtension[]): string {
       const installUrl = safeUrl(
         item.installUrl ||
           (item.path && item.ref
-            ? `/repository/${item.path.replace(/\\/g, "/")}`
+            ? `${import.meta.env.BASE_URL}repository/${item.path.replace(/\\/g, "/")}`
             : "")
       );
       const sourceUrl = safeUrl(

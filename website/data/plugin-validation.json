@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "standard": "Agent Plugins v1.0.0",
-  "generatedAt": "2026-09-18T07:01:25.496647Z",
+  "generatedAt": "2026-12-11T12:45:41.797767Z",
   "summary": {
     "status": "compliant",
     "plugins": 2,
@@ -20,9 +20,7 @@
         "make-repo-contribution"
       ],
       "hasMcp": false,
-      "extensions": [
-        "com.github.bbva"
-      ],
+      "extensions": [],
       "controls": [
         {
           "name": "Descubrimiento del plugin",

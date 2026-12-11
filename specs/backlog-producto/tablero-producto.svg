@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg id="canvas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1600" width="2400" height="1600" role="img" aria-labelledby="board-title board-desc">
-  <title id="board-title">BBVA Copilot Hub · Tablero integral de producto</title>
+  <title id="board-title">SDLC Engineering AI · Tablero integral de producto</title>
   <desc id="board-desc">Lienzo general del producto con visión, actores, flujo, épicas, historias, releases, roadmap, equipo, trabajo técnico, calidad, métricas y riesgos.</desc>
   <defs>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#2d3142" opacity="0.08"/></pattern>
@@ -24,7 +24,7 @@
   <rect width="2400" height="1600" fill="url(#dots)"/>
 
   <text class="eyebrow" x="64" y="52">PRODUCT DISCOVERY BOARD · 27 AGO 2026</text>
-  <text class="board-title" x="64" y="100">BBVA Copilot Hub · Tablero integral de producto</text>
+  <text class="board-title" x="64" y="100">SDLC Engineering AI · Tablero integral de producto</text>
   <text class="board-subtitle" x="64" y="132">Del repositorio Git a un catálogo confiable, gobernado y publicable</text>
   <g>
     <rect class="metric" x="1272" y="64" width="176" height="64" rx="8"/>

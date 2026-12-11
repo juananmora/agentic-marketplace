@@ -17,27 +17,9 @@ The data generator reads the repository root but writes only to `website/`.
 Source files are copied to `public/repository` so deployed pages can browse and
 download private repository content without requesting the public Awesome
 Copilot repository.
-
-## External agents
-
-The **Agentes externos** page discovers `.agent.md` files in each repository
-listed in `data/external-agent-sources.json`. Add another entry with `host`,
-`owner`, `repository`, `branch` and `directory` to include another source.
-Discovery reads GitHub Enterprise directory listings recursively via HTTPS;
-it publishes only agent names, paths and links, not the file contents. A failed
-source lookup fails the build instead of publishing an incomplete catalog.
-
-For local builds, set `GH_ENTERPRISE_TOKEN` to a read-only token with access to
-each configured source (for example, from an existing `gh auth token` session).
-In this repository's Actions settings, set the `EXTERNAL_AGENTS_TOKEN` secret to a
-read-only token that can access **all** configured source repositories on their
-GitHub Enterprise hosts. Every Pages build runs discovery; the deployment
-workflow also runs every six hours to pick up changes automatically. To publish
-immediately when a source repository changes, have its workflow send a
-`repository_dispatch` event of type `external-agents-updated` to this repository
-after changes to its configured agent directory. That sender needs a token with
-permission to dispatch events to this repository. Manual `workflow_dispatch`
-also remains available.
+Path segments named `.github` are published as `_github` because the GitHub
+Pages artifact action excludes `.github` directories. Source paths and GitHub
+links continue to use their original names.
 
 ## Accessibility
 
@@ -71,8 +53,8 @@ so keep them clear and benefit-focused.
 
 ### The image-dimension invariant
 
-`og:image:width` / `og:image:height` in `astro.config.mjs` describe `public/images/social-image.png`
-(currently **2400×1260**, ~1.91:1). Crawlers use these dimensions to understand the image and
+`og:image:width` / `og:image:height` in `astro.config.mjs` describe `public/images/github-copilot-3d.jpg`
+(currently **1200×1200**). Crawlers use these dimensions to understand the image and
 may use them when selecting/rendering the preview. If you swap the image or add a per-page image
 override, update the **full** image set so every tag stays consistent: `og:image`,
 `og:image:width`, `og:image:height`, `og:image:alt`, and `twitter:image` (the last one matters
@@ -83,4 +65,4 @@ because `Head.astro` derives `og:image:secure_url` from `twitter:image` first).
 LinkedIn caches scrapes aggressively. To force a refresh and confirm the card renders, run the
 changed URL through the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/).
 HTML output alone doesn't prove the live card — verify the deployed image returns HTTP 200 over
-HTTPS with `Content-Type: image/png` and no auth.
+HTTPS with `Content-Type: image/jpeg` and no auth.

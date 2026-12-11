@@ -2,18 +2,20 @@ import { getEmbeddedData as getEmbeddedPageData } from "./embedded-data";
 import {
   repositoryDirectoryUrl,
   repositoryFileUrl,
+  REPOSITORY_SLUG,
+  publicRepositoryPath,
 } from "../config/catalog";
 
 /**
- * Utility functions for the BBVA Copilot Hub website
+ * Utility functions for the Engineering AI website
  */
 
-const REPO_BASE_URL = "/repository";
+const REPO_BASE_URL = `${import.meta.env.BASE_URL}repository`;
 
 /**
- * The GitHub repo identifier used for `gh skills install` commands
+ * The owner/repository identifier required by `gh skill install`
  */
-export const REPO_IDENTIFIER = "https://bbvatest.ghe.com/gsd-genai-lab-enablement/.github-private";
+export const REPO_IDENTIFIER = REPOSITORY_SLUG;
 
 /**
  * Validate that a value is a safe, repo-relative file path before it is used to
@@ -223,7 +225,7 @@ export function getVSCodeInstallUrl(
   if (!config) return null;
   if (!isSafeRepoFilePath(filePath)) return null;
 
-  const rawUrl = `${REPO_BASE_URL}/${filePath}`;
+  const rawUrl = new URL(`${REPO_BASE_URL}/${publicRepositoryPath(filePath)}`, import.meta.env.SITE).toString();
   const vscodeScheme = insiders ? "vscode-insiders" : "vscode";
   return `${vscodeScheme}:${
     config.scheme
@@ -248,7 +250,7 @@ export function getRawGitHubUrl(filePath: string): string {
   if (!isSafeRepoFilePath(filePath)) {
     throw new Error(`Unsafe repository file path: ${filePath}`);
   }
-  return `${REPO_BASE_URL}/${filePath}`;
+  return `${REPO_BASE_URL}/${publicRepositoryPath(filePath)}`;
 }
 
 /**
@@ -719,7 +721,7 @@ export function setupActionHandlers(): void {
 
       const success = await shareFile(path);
       showToast(
-        success ? "Link copied!" : "Failed to copy link",
+        success ? "Enlace copiado" : "No se pudo copiar el enlace",
         success ? "success" : "error"
       );
     },

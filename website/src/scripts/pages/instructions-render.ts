@@ -22,7 +22,7 @@ export type InstructionSortOption = 'title' | 'lastUpdated';
  * Build the URL of an instruction's dedicated detail page.
  */
 export function getInstructionDetailUrl(id: string): string {
-  return `/instruction/${id}/`;
+  return `${import.meta.env.BASE_URL}instruction/${id}/`;
 }
 
 export function sortInstructions<T extends RenderableInstruction>(
@@ -84,7 +84,7 @@ export function renderInstructionsHtml(
           </svg>
           Descargar
         </button>
-        <a href="${getGitHubUrl(item.path)}" class="btn btn-secondary" target="_blank" onclick="event.stopPropagation()" title="View on GitHub">
+        <a href="${getGitHubUrl(item.path)}" class="btn btn-secondary" target="_blank" onclick="event.stopPropagation()" title="Ver en GitHub">
           GitHub
         </a>
       `;
