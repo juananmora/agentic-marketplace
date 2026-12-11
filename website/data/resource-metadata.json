@@ -27,7 +27,8 @@
       ],
       "environments": [
         "Copilot"
-      ]
+      ],
+      "score": 76
     },
     "dotnet_engineer": {
       "architecture": ".NET",
@@ -36,7 +37,8 @@
       ],
       "environments": [
         "Copilot"
-      ]
+      ],
+      "score": 78
     },
     "frontend_engineer": {
       "architecture": "Frontend",
@@ -45,7 +47,8 @@
       ],
       "environments": [
         "Copilot"
-      ]
+      ],
+      "score": 95
     },
     "batch_python_engineer": {
       "architecture": "Batch",
@@ -54,7 +57,8 @@
       ],
       "environments": [
         "Copilot"
-      ]
+      ],
+      "score": 89
     },
     "springboot_dto_generator": {
       "architecture": "Spring Boot",
@@ -64,7 +68,8 @@
       "environments": [
         "Copilot",
         "Codex"
-      ]
+      ],
+      "score": 94
     },
     "frontend_navigation_developer": {
       "architecture": "Frontend",
@@ -73,7 +78,8 @@
       ],
       "environments": [
         "Copilot"
-      ]
+      ],
+      "score": 86
     },
     "frontend_multistep_navigation": {
       "architecture": "Frontend",
@@ -82,7 +88,8 @@
       ],
       "environments": [
         "Copilot"
-      ]
+      ],
+      "score": 84
     },
     "frontend_service_integration": {
       "architecture": "Frontend",
@@ -91,7 +98,8 @@
       ],
       "environments": [
         "Copilot"
-      ]
+      ],
+      "score": 79
     },
     "frontend_component_services": {
       "architecture": "Frontend",
@@ -100,7 +108,8 @@
       ],
       "environments": [
         "Copilot"
-      ]
+      ],
+      "score": 79
     },
     "doc_generator": {
       "sensitiveDataLevel": "Uso Interno",
@@ -188,7 +197,7 @@
         "Equipos de desarrollo, arquitectura y seguridad"
       ],
       "impact": null,
-      "score": null
+      "score": 90
     },
     "security_reviewer": {
       "sensitiveDataLevel": "Uso Interno",
@@ -210,7 +219,7 @@
         "Equipos de desarrollo, arquitectura y seguridad"
       ],
       "impact": null,
-      "score": null
+      "score": 87
     },
     "speckit.specify": {
       "sensitiveDataLevel": "Uso Interno",
@@ -378,7 +387,7 @@
         "Spring Boot engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 88,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -400,7 +409,7 @@
         "Spring Boot engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 84,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -423,7 +432,7 @@
         "Spring Boot engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 96,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -445,7 +454,7 @@
         "Spring Boot engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 78,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -468,7 +477,7 @@
         "Spring Boot engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 74,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -490,7 +499,7 @@
         ".NET engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 93,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -512,7 +521,7 @@
         ".NET engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 74,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -534,7 +543,7 @@
         ".NET engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 92,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -556,7 +565,7 @@
         ".NET engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 91,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -578,7 +587,7 @@
         ".NET engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 92,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -600,7 +609,7 @@
         ".NET engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 84,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -622,7 +631,7 @@
         "Python engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 76,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -644,7 +653,7 @@
         "Python engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 79,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -666,7 +675,7 @@
         "Python engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 92,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -688,7 +697,7 @@
         "Python engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 74,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -710,7 +719,7 @@
         "Python engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 92,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -732,7 +741,7 @@
         "Python engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 82,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -754,7 +763,7 @@
         "Python engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 89,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -776,7 +785,7 @@
         "Python engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 89,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -798,7 +807,7 @@
         "Python engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 83,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -820,7 +829,7 @@
         "Batch engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 79,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -842,7 +851,7 @@
         "Batch engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 74,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -864,7 +873,7 @@
         "Batch engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 90,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -887,7 +896,7 @@
         "Python data engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 88,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -910,7 +919,7 @@
         "Python data engineering teams"
       ],
       "impact": null,
-      "score": null,
+      "score": 85,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null,
       "supportedArchitectures": []
@@ -938,7 +947,7 @@
         "Equipos de desarrollo, arquitectura y seguridad"
       ],
       "impact": null,
-      "score": null,
+      "score": 85,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null
     },
@@ -966,7 +975,7 @@
         "Equipos de desarrollo, arquitectura y seguridad"
       ],
       "impact": null,
-      "score": null,
+      "score": 90,
       "validationStatus": "Revisión requerida",
       "reviewedAt": null
     }

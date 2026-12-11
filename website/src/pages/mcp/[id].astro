@@ -6,6 +6,7 @@ import DetailHeader from "../../components/pages/Header.astro";
 import Sidebar from "../../components/pages/Sidebar.astro";
 import mcpsData from "../../../public/data/mcps.json";
 import { repositoryFileUrl } from "../../config/catalog";
+import { readResourceMarkdown } from "../../lib/detail-page";
 
 interface McpItem {
   id: string;
@@ -18,6 +19,7 @@ interface McpItem {
   command?: string | null;
   args?: string[];
   lastUpdated?: string | null;
+  documentationPath?: string | null;
 }
 
 export function getStaticPaths() {
@@ -29,12 +31,29 @@ export function getStaticPaths() {
 
 const { item } = Astro.props as { item: McpItem };
 const sourceUrl = repositoryFileUrl(item.path);
+const documentationHtml = item.documentationPath
+  ? readResourceMarkdown(item.documentationPath).markdownHtml
+      .replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>\s*/, "")
+      .replace(/^\s*<p>[\s\S]*?<\/p>\s*/, "")
+  : "";
+const serverName = item.id.slice(item.plugin.length + 1) || item.id;
+const config = JSON.stringify(
+  {
+    servers: {
+      [serverName]: item.url
+        ? { type: item.type, url: item.url }
+        : { type: item.type, command: item.command, args: item.args ?? [] },
+    },
+  },
+  null,
+  2,
+);
 const chips = [
-  { title: "Type", items: [item.type] },
+  { title: "Transporte", items: [item.type] },
   { title: "Plugin", items: [item.plugin] },
 ];
 if (item.url) chips.push({ title: "URL", items: [item.url] });
-if (item.command) chips.push({ title: "Command", items: [item.command] });
+if (item.command) chips.push({ title: "Comando", items: [item.command] });
 ---
 
 <StarlightPage
@@ -52,7 +71,7 @@ if (item.command) chips.push({ title: "Command", items: [item.command] });
       <Breadcrumb
         paths={[
           { name: "Inicio", href: "/" },
-          { name: "MCP servers", href: "/mcps/" },
+          { name: "Servidores MCP", href: "/mcps/" },
         ]}
         title={item.title}
       />
@@ -61,15 +80,26 @@ if (item.command) chips.push({ title: "Command", items: [item.command] });
 
       <div class="detail-layout">
         <main class="detail-main">
-          <section class="detail-section">
-            <h2>Configuration</h2>
-            <dl class="detail-meta">
-              <div><dt>Transport</dt><dd>{item.type}</dd></div>
-              {item.url && <div><dt>Endpoint</dt><dd><code>{item.url}</code></dd></div>}
-              {item.command && <div><dt>Command</dt><dd><code>{item.command}</code></dd></div>}
-              {item.args && item.args.length > 0 && <div><dt>Arguments</dt><dd><code>{item.args.join(" ")}</code></dd></div>}
-            </dl>
-          </section>
+          {documentationHtml ? (
+            <section class="detail-section" aria-labelledby="mcp-docs-heading">
+              <h2 id="mcp-docs-heading">Documentación</h2>
+              <div class="article-content" set:html={documentationHtml} />
+            </section>
+          ) : (
+            <section class="detail-section" aria-labelledby="mcp-config-heading">
+              <h2 id="mcp-config-heading">Configuración</h2>
+              <dl class="detail-meta">
+                <div><dt>Transporte</dt><dd>{item.type}</dd></div>
+                {item.url && <div><dt>Endpoint</dt><dd><code>{item.url}</code></dd></div>}
+                {item.command && <div><dt>Comando</dt><dd><code>{item.command}</code></dd></div>}
+                {item.args && item.args.length > 0 && <div><dt>Argumentos</dt><dd><code>{item.args.join(" ")}</code></dd></div>}
+              </dl>
+              <p>Añade este bloque a <code>.vscode/mcp.json</code>:</p>
+              <div class="article-content">
+                <pre tabindex="0"><code class="language-json">{config}</code></pre>
+              </div>
+            </section>
+          )}
         </main>
 
         <Sidebar
@@ -82,4 +112,8 @@ if (item.command) chips.push({ title: "Command", items: [item.command] });
     </div>
   </div>
   <BackToTop />
+
+  <script>
+    import "../../scripts/pages/resource-detail";
+  </script>
 </StarlightPage>

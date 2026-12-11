@@ -2100,3 +2100,17 @@ html #main-content.resource-detail-page {
     min-width: 9rem;
   }
 }
+
+/* Dark theme: the title band stays black with white ink (the global inverse
+   tokens flip to white, which hid the header text). A hairline separates it
+   from the black page body. */
+:root[data-theme="dark"] #main-content.resource-detail-page .detail-breadcrumbs,
+:root[data-theme="dark"] #main-content.resource-detail-page .detail-header,
+:root[data-theme="dark"] #main-content.resource-detail-page .detail-description-tabs,
+:root[data-theme="dark"] main:not(:has(#main-content)):not(:has(.acn-home)) .content-panel:first-of-type {
+  --acn-invert-bg: #000000;
+  --acn-invert-ink: #ffffff;
+}
+:root[data-theme="dark"] #main-content.resource-detail-page .detail-header {
+  border-bottom: 1px solid var(--acn-line);
+}

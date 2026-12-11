@@ -8,6 +8,7 @@ const dataRoot = path.join(websiteRoot, "public", "data");
 const repositoryRoot = path.join(websiteRoot, "public", "repository");
 const agentDocsRoot = path.join(repoRoot, "docs", "agents");
 const skillDocsRoot = path.join(repoRoot, "docs", "skills");
+const mcpDocsRoot = path.join(repoRoot, "docs", "mcps");
 const metadataPath = path.join(websiteRoot, "data", "resource-metadata.json");
 const taxonomyPath = path.join(websiteRoot, "data", "sdlc-taxonomy.json");
 const skillSecurityPath = path.join(websiteRoot, "data", "skill-security.json");
@@ -541,10 +542,19 @@ const mcpItems = pluginRoots.flatMap((pluginRoot) => walk(pluginRoot))
     return Object.entries(manifest.mcpServers || {}).map(([name, server]) => {
       const id = `${plugin}-${name}`;
       const governance = resourceMetadata("mcps", id);
+      const documentationFile = path.join(mcpDocsRoot, id, "README.md");
+      const hasDocs = fs.existsSync(documentationFile);
+      const docText = hasDocs ? fs.readFileSync(documentationFile, "utf8") : "";
+      const docTitle = docText.match(/^#\s+(.+)$/m)?.[1]?.trim();
+      const docSummary = docText
+        .split(/\r?\n\r?\n/)
+        .map((block) => block.trim())
+        .find((block) => block && !block.startsWith("#") && !block.startsWith("|"));
       return {
       id,
-      title: name,
-      description: `MCP server declared by the ${plugin} plugin.`,
+      title: docTitle || name,
+      description: docSummary?.replace(/\s+/g, " ") || `Servidor MCP declarado por el plugin ${plugin}.`,
+      documentationPath: hasDocs ? relativeToRepo(documentationFile) : null,
       plugin,
       path: relativeToRepo(filePath),
       type: server.type || "stdio",
@@ -565,6 +575,7 @@ for (const filePath of [
   ...pluginRoots.flatMap((pluginRoot) => walk(pluginRoot)),
   ...walk(agentDocsRoot),
   ...walk(skillDocsRoot),
+  ...walk(mcpDocsRoot),
 ]) {
   copyRepositoryFile(filePath);
 }

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "developer-tools",
+  "version": "1.0.0",
+  "author": {
+    "name": "Engineering AI"
+  },
+  "description": "Servidores MCP de uso diario para desarrollo: GitHub, Playwright, Chrome DevTools, Context7 y Microsoft Learn.",
+  "license": "MIT",
+  "keywords": ["mcp", "github", "playwright", "chrome-devtools", "context7", "microsoft-learn"],
+  "repository": "https://github.com/juananmora/agentic-marketplace"
+}
