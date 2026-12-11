@@ -18,21 +18,30 @@ const githubAdmonitionMapping = {
   CAUTION: "caution",
 };
 
-const site = "https://bbvatest.ghe.com/gsd-genai-lab-enablement/.github-private";
+function prefixMarkdownUrls() {
+  const visit = (node) => {
+    if (typeof node.url === "string" && /^\/(?!\/)/.test(node.url) && !node.url.startsWith("/agentic-marketplace/")) {
+      node.url = `/agentic-marketplace${node.url}`;
+    }
+    node.children?.forEach(visit);
+  };
+  return visit;
+}
+
+const site = "https://juananmora.github.io";
 const siteDescription =
-  "BBVA catalog of AI agents, skills, MCP servers, plugins, and engineering knowledge";
-// Social preview image used for all Open Graph / Twitter cards (e.g. LinkedIn, which is
-// Open Graph-driven). socialImageWidth/Height MUST match the actual pixels of social-image.png.
+  "AI agents, skills, MCP servers, plugins, and engineering knowledge";
+// Social preview image used for Open Graph / Twitter cards.
 // If a page ever overrides og:image, also override og:image:width/height and twitter:image
 // (Head.astro derives og:image:secure_url from twitter:image first).
-const socialImageUrl = new URL("/images/bbva-la-vela-hero.jpg", site).toString();
-const socialImageWidth = "2048";
-const socialImageHeight = "1229";
+const socialImageUrl = new URL("/agentic-marketplace/images/home-hero.jpg", site).toString();
+const socialImageWidth = "1200";
+const socialImageHeight = "1200";
 
 // https://astro.build/config
 export default defineConfig({
   site,
-  base: "/",
+  base: "/agentic-marketplace/",
   output: "static",
   markdown: {
     // Astro 7.1+ uses Sätteri as the default Markdown processor, but its plugin
@@ -42,6 +51,7 @@ export default defineConfig({
     // from Learning Hub course content into Starlight aside directives.
     processor: unified({
       remarkPlugins: [
+        prefixMarkdownUrls,
         [remarkGithubAdmonitionsToDirectives, { mapping: githubAdmonitionMapping }],
       ],
     }),
@@ -49,10 +59,18 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "SDLC Engineering AI",
-      favicon: "/images/bbva-favicon.svg",
+      favicon: "/images/favicon.svg",
       description: siteDescription,
       social: [],
       head: [
+        {
+          tag: "link",
+          attrs: {
+            rel: "icon",
+            href: "/agentic-marketplace/favicon.ico",
+            sizes: "32x32",
+          },
+        },
         {
           tag: "meta",
           attrs: {
@@ -92,6 +110,7 @@ export default defineConfig({
       customCss: [
         "./src/styles/starlight-overrides.css",
         "./src/styles/global.css",
+        "./src/styles/acn.css",
       ],
       // English is served at the site root (no locale prefix), preserving all
       // existing URLs. Additional locales are served under a locale prefix
@@ -244,7 +263,6 @@ export default defineConfig({
             { label: "Skills", link: "/skills/" },
             { label: "Canvas Extensions", link: "/extensions/" },
             { label: "Plugins", link: "/plugins/" },
-            { label: "Issues", link: "/issues/" },
             { label: "Contributors", link: "/contributors/" },
           ],
         },
@@ -256,7 +274,7 @@ export default defineConfig({
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
       components: {
         Head: "./src/components/Head.astro",
-        Header: "./src/components/BBVAHeader.astro",
+        Header: "./src/components/SiteHeader.astro",
         Footer: "./src/components/Footer.astro",
         Search: "./src/components/Search.astro",
         LanguageSelect: "./src/components/LanguageSelect.astro",

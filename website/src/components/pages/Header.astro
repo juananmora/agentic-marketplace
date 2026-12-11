@@ -10,7 +10,6 @@ export type HeaderItem = {
 };
 
 const { item } = Astro.props as { item: HeaderItem };
-const base = import.meta.env.BASE_URL;
 const environments = item.environments ?? item.governance?.environments ?? ["Copilot"];
 const showCopilot = environments.includes("Copilot");
 const showCodex = environments.includes("Codex");
@@ -25,29 +24,9 @@ const environmentDescriptions = environments
     {environmentDescriptions.length <= 1 && item.description && <p class="detail-description">{item.description}</p>}
   </div>
   <div class="detail-header__platforms" aria-label="Entornos compatibles">
-    {showCopilot && (
-      <img
-        class="detail-header__platform-logo detail-header__copilot"
-        src={`${base}images/github-copilot-3d.jpg`}
-        alt="GitHub Copilot"
-        width="1200"
-        height="1200"
-      />
-    )}
-    {showCodex && (
-      <span class="detail-header__platform-logo detail-header__codex">
-        <svg viewBox="0 0 24 24" role="img" aria-label="Codex">
-          <defs>
-            <linearGradient id="detail-codex-gradient" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#9d96ff" />
-              <stop offset="1" stop-color="#3346ff" />
-            </linearGradient>
-          </defs>
-          <path fill="url(#detail-codex-gradient)" d="M9.9 2.2a6.2 6.2 0 0 1 5.6 1.2 4.7 4.7 0 0 1 5.3 5.7 4.7 4.7 0 0 1-2 8.8 5.7 5.7 0 0 1-8.3 3.3 5.8 5.8 0 0 1-7.8-6.5A5.6 5.6 0 0 1 5 5.8a6.2 6.2 0 0 1 4.9-3.6Z" />
-          <path d="m7.7 8.2 2.3 3.8-2.3 3.8M12.4 15.8h4" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </span>
-    )}
+    <span class="detail-header__platforms-label">Compatible con</span>
+    {showCopilot && <span class="detail-header__platform">GitHub Copilot</span>}
+    {showCodex && <span class="detail-header__platform">Codex</span>}
   </div>
   {environmentDescriptions.length > 1 && (
     <div class="detail-description-switcher" data-description-switcher>
@@ -152,12 +131,12 @@ const environmentDescriptions = environments
   }
 
   .detail-description-tabs button[aria-selected='true'] {
-    border-bottom-color: #001391;
-    color: #001391;
+    border-bottom-color: #6900a8;
+    color: #6900a8;
   }
 
   .detail-description-tabs button:focus-visible {
-    outline: 2px solid #001391;
+    outline: 2px solid #6900a8;
     outline-offset: 2px;
   }
 

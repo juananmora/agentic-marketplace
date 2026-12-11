@@ -26,16 +26,10 @@ export type AgentSortOption = "title" | "lastUpdated";
 
 const resourceType = "agent";
 
-function renderEnvironmentBadges(environments: string[] = [], agentId = "agent"): string {
-  const gradientId = `codex-badge-gradient-${agentId.replace(/[^a-z0-9_-]/gi, "-")}`;
+function renderEnvironmentBadges(environments: string[] = []): string {
   const badges = environments
     .filter((environment) => environment === "Copilot" || environment === "Codex")
-    .map((environment) => {
-      const icon = environment === "Copilot"
-        ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.4c-5.1 0-9.1 2.5-9.7 7.1l-.25 2.15C.8 11.15 0 12.35 0 13.75v3.1c0 .85.4 1.65 1.05 2.15l2.7 1.95c2.5 1.5 5.25 2.25 8.25 2.25s5.75-.75 8.25-2.25L22.95 19A2.7 2.7 0 0 0 24 16.85v-3.1c0-1.4-.8-2.6-2.05-3.1L21.7 8.5C21.1 3.9 17.1 1.4 12 1.4ZM4.4 5.7c1.65-1.2 4.35-1.05 5.05-.25.75.85.7 3.75-.1 4.8-.85 1.1-4.1 1.15-5.15.25-.95-.8-1.15-3.8.2-4.8Zm10.15-.25c.7-.8 3.4-.95 5.05.25 1.35 1 1.15 4 .2 4.8-1.05.9-4.3.85-5.15-.25-.8-1.05-.85-3.95-.1-4.8ZM8.45 14.2a.8.8 0 0 1 .8.8v1.8a.8.8 0 1 1-1.6 0V15a.8.8 0 0 1 .8-.8Zm7.1 0a.8.8 0 0 1 .8.8v1.8a.8.8 0 1 1-1.6 0V15a.8.8 0 0 1 .8-.8Z"/></svg>`
-        : `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${gradientId}" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#9d96ff"/><stop offset="1" stop-color="#3346ff"/></linearGradient></defs><path fill="url(#${gradientId})" d="M9.9 2.2a6.2 6.2 0 0 1 5.6 1.2 4.7 4.7 0 0 1 5.3 5.7 4.7 4.7 0 0 1-2 8.8 5.7 5.7 0 0 1-8.3 3.3 5.8 5.8 0 0 1-7.8-6.5A5.6 5.6 0 0 1 5 5.8a6.2 6.2 0 0 1 4.9-3.6Z"/><path d="m7.7 8.2 2.3 3.8-2.3 3.8M12.4 15.8h4" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-      return `<span class="environment-badge environment-badge--${environment.toLowerCase()}" title="Compatible con ${environment}" aria-label="Compatible con ${environment}">${icon}</span>`;
-    });
+    .map((environment) => `<span class="environment-badge environment-badge--${environment.toLowerCase()}" title="Compatible con ${environment}">${environment}</span>`);
 
   return badges.length ? `<div class="environment-badges">${badges.join("")}</div>` : "";
 }
@@ -44,7 +38,7 @@ function renderEnvironmentBadges(environments: string[] = [], agentId = "agent")
  * Build the URL of an agent's dedicated detail page.
  */
 export function getAgentDetailUrl(id: string): string {
-  return `/agent/${id}/`;
+  return `${import.meta.env.BASE_URL}agent/${id}/`;
 }
 
 export function sortAgents<T extends RenderableAgent>(
@@ -111,7 +105,7 @@ export function renderAgentsHtml(items: RenderableAgent[], environment = ""): st
           </svg>
           Descargar
         </button>
-        <a href="${getGitHubUrl(item.path)}" class="btn btn-secondary" target="_blank" onclick="event.stopPropagation()" title="View on GitHub">
+        <a href="${getGitHubUrl(item.path)}" class="btn btn-secondary" target="_blank" onclick="event.stopPropagation()" title="Ver en GitHub">
           GitHub
         </a>
       `;
@@ -123,7 +117,7 @@ export function renderAgentsHtml(items: RenderableAgent[], environment = ""): st
         articleAttributes: {
           "data-path": item.path,
         },
-        cornerHtml: renderEnvironmentBadges(item.governance?.environments, item.id),
+        cornerHtml: renderEnvironmentBadges(item.governance?.environments),
         metaHtml,
         actionsHtml,
       });

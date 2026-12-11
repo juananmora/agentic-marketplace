@@ -1,5 +1,5 @@
 name: Error en el portal
-description: Comunica un problema reproducible en BBVA Copilot Hub
+description: Comunica un problema reproducible en SDLC Engineering AI
 title: "[Bug]: "
 labels:
   - bug

@@ -1,4 +1,4 @@
-# Especificación de requisitos — BBVA Copilot Hub
+# Especificación de requisitos — SDLC Engineering AI
 
 **Versión:** 1.1.0  
 **Fecha de revisión:** 2026-08-27  
@@ -6,7 +6,7 @@
 
 ## Propósito
 
-Este documento define la especificación funcional, técnica, visual y operativa para construir y mantener un portal de recursos de IA para BBVA. El objetivo es permitir descubrir, navegar, validar y publicar agentes, skills, plugins, servidores MCP y documentación relacionada, manteniendo el contenido centralizado en GitHub y generando un catálogo web estático con soporte para Copilot y Codex.
+Este documento define la especificación funcional, técnica, visual y operativa del portal SDLC Engineering AI. El objetivo es permitir descubrir, navegar, validar y publicar agentes, skills, plugins, servidores MCP y documentación relacionada, manteniendo el contenido centralizado en GitHub y generando un catálogo web estático con soporte para Copilot y Codex.
 
 ## Alcance del sistema
 

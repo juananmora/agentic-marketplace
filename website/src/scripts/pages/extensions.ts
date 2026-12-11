@@ -104,8 +104,8 @@ function setupActionHandlers(list: HTMLElement | null): void {
     showToast(
       success
         ? installCommand
-          ? "Install command copied!"
-          : "Extension URL copied!"
+          ? "Comando de instalación copiado"
+          : "URL de la extensión copiada"
         : "Failed to copy install target",
       success ? "success" : "error"
     );

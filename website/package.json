@@ -1,13 +1,12 @@
 {
-  "name": "bbva-copilot-hub",
+  "name": "engineering-ai-hub",
   "version": "1.0.0",
-  "description": "BBVA Copilot Hub website",
+  "description": "AI engineering marketplace",
   "type": "module",
   "scripts": {
-    "data": "node ./scripts/generate-data.mjs && node ./scripts/generate-external-agents.mjs",
-    "issues": "node ./scripts/sync-issues.mjs",
-    "dev": "npm run data && npm run issues && astro dev",
-    "build": "npm run data && npm run issues && node ./scripts/build.mjs",
+    "data": "node ./scripts/generate-data.mjs",
+    "dev": "npm run data && astro dev",
+    "build": "npm run data && node ./scripts/build.mjs",
     "a11y": "node ./scripts/a11y-audit.mjs",
     "e2e": "node ./scripts/e2e-portal.mjs",
     "preview": "astro preview",
@@ -19,7 +18,7 @@
     "agents",
     "prompts"
   ],
-  "author": "BBVA",
+  "author": "Engineering AI",
   "license": "MIT",
   "dependencies": {
     "@astrojs/markdown-remark": "^7.2.0",

@@ -18,7 +18,7 @@ const items = mcpsData.items;
           {items.length === 0 ? <div class="empty-state"><h3>No se encontraron servidores MCP</h3><p>Ningún plugin declara actualmente un servidor MCP.</p></div> : items.map((item) => (
             <div class="resource-item mcp-item" role="listitem">
               <div class="resource-info">
-                <a class="resource-title" href={`/mcp/${item.id}/`}>{item.title}</a>
+                <a class="resource-title" href={`${import.meta.env.BASE_URL}mcp/${item.id}/`}>{item.title}</a>
                 <div class="resource-description">{item.description}</div>
                 <div class="resource-meta">
                   <span class="resource-tag">{item.type}</span>

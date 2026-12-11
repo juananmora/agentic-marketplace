@@ -142,7 +142,7 @@ const releaseMap = releaseColumns.map((column, index) => {
 }).join("\n");
 
 const svg = `<svg id="canvas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1600" width="2400" height="1600" role="img" aria-labelledby="board-title board-desc">
-  <title id="board-title">BBVA Copilot Hub · Tablero integral de producto</title>
+  <title id="board-title">SDLC Engineering AI · Tablero integral de producto</title>
   <desc id="board-desc">Lienzo general del producto con visión, actores, flujo, épicas, historias, releases, roadmap, equipo, trabajo técnico, calidad, métricas y riesgos.</desc>
   <defs>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="${colors.ink}" opacity="0.08"/></pattern>
@@ -166,7 +166,7 @@ const svg = `<svg id="canvas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24
   <rect width="2400" height="1600" fill="url(#dots)"/>
 
   <text class="eyebrow" x="64" y="52">PRODUCT DISCOVERY BOARD · 27 AGO 2026</text>
-  <text class="board-title" x="64" y="100">BBVA Copilot Hub · Tablero integral de producto</text>
+  <text class="board-title" x="64" y="100">SDLC Engineering AI · Tablero integral de producto</text>
   <text class="board-subtitle" x="64" y="132">Del repositorio Git a un catálogo confiable, gobernado y publicable</text>
   ${metric(1272, 64, 176, "7", "épicas")}
   ${metric(1464, 64, 176, "21", "historias")}
@@ -229,7 +229,7 @@ const html = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>BBVA Copilot Hub · Tablero integral de producto</title>
+  <title>SDLC Engineering AI · Tablero integral de producto</title>
   <style>
     *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7e7e7;font-family:'Segoe UI',sans-serif}
     #viewport{width:100%;height:100%;overflow:hidden;cursor:grab;touch-action:none}#viewport.dragging{cursor:grabbing}

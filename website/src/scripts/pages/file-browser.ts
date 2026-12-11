@@ -13,7 +13,7 @@
 import { marked } from "marked";
 import { enhanceMarkdownA11y } from "../../lib/markdown-a11y";
 import { sanitizeHtml } from "../../lib/sanitize-html";
-import { REPOSITORY_URL } from "../../config/catalog";
+import { REPOSITORY_URL, publicRepositoryPath } from "../../config/catalog";
 import {
   copyToClipboard,
   downloadZipBundle,
@@ -72,8 +72,8 @@ function getSafeGitHubFileUrl(
 ): string | null {
   if (!isSafeRepoFilePath(filePath)) return null;
 
-  if (githubBase === "/repository") {
-    return `/repository/${encodeRepoPath(filePath)}`;
+  if (githubBase === "/repository" || githubBase === `${import.meta.env.BASE_URL}repository`) {
+    return `${import.meta.env.BASE_URL}repository/${encodeRepoPath(publicRepositoryPath(filePath))}`;
   }
 
   try {
@@ -342,7 +342,7 @@ function initFileBrowser(): void {
       }
       const success = await copyToClipboard(entry.rawText);
       showToast(
-        success ? "File copied!" : "Failed to copy file",
+        success ? "Archivo copiado" : "No se pudo copiar el archivo",
         success ? "success" : "error"
       );
     });
@@ -356,7 +356,7 @@ function initFileBrowser(): void {
       if (!command) return;
       const success = await copyToClipboard(command);
       showToast(
-        success ? "Install command copied!" : "Failed to copy",
+        success ? "Comando de instalación copiado" : "No se pudo copiar",
         success ? "success" : "error"
       );
     });
@@ -401,7 +401,7 @@ function initFileBrowser(): void {
       )}`;
       const success = await copyToClipboard(url);
       showToast(
-        success ? "Link copied!" : "Failed to copy link",
+        success ? "Enlace copiado" : "No se pudo copiar el enlace",
         success ? "success" : "error"
       );
     });

@@ -1,8 +1,9 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import PageHeader from '../components/PageHeader.astro';
+import { REPOSITORY_URL } from '../config/catalog';
 
-const repositoryUrl = 'https://bbvatest.ghe.com/gsd-genai-lab-enablement/.github-private';
+const repositoryUrl = REPOSITORY_URL;
 ---
 
 <StarlightPage
@@ -24,7 +25,7 @@ const repositoryUrl = 'https://bbvatest.ghe.com/gsd-genai-lab-enablement/.github
     <section class="contributors-intro" aria-label="Colaboración en el catálogo">
       <div>
         <p class="contributors-intro__eyebrow">SDLC Engineering AI</p>
-        <h2>Construido para los equipos que desarrollan en BBVA</h2>
+        <h2>Construido para los equipos que crean con IA</h2>
         <p>
           El catálogo evoluciona a través de contribuciones revisadas en el
           repositorio corporativo.

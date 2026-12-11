@@ -48,6 +48,7 @@ function renderAgentEnvironmentCounts(agents: CatalogData | null): void {
 }
 
 export async function initHomepage(): Promise<void> {
+  bindHomepageSearch();
   const [manifest, agents] = await Promise.all([
     fetchData<Manifest>("manifest.json"),
     fetchData<CatalogData>("agents.json"),
@@ -79,6 +80,38 @@ export async function initHomepage(): Promise<void> {
       }
     });
   }
+}
+
+function bindHomepageSearch(): void {
+  const form = document.querySelector<HTMLFormElement>("[data-home-search]");
+  const input = form?.querySelector<HTMLInputElement>("input[name='q']");
+  const openButton = document.querySelector<HTMLButtonElement>(
+    "site-search button[data-open-modal]",
+  );
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    openButton?.click();
+
+    const query = input?.value.trim();
+    if (!query) return;
+
+    let attempts = 0;
+    const applyQuery = () => {
+      const searchInput = document.querySelector<HTMLInputElement>(
+        "#starlight__search input",
+      );
+      if (searchInput) {
+        searchInput.value = query;
+        searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+      } else if (attempts < 30) {
+        attempts += 1;
+        window.setTimeout(applyQuery, 100);
+      }
+    };
+
+    window.setTimeout(applyQuery, 0);
+  });
 }
 
 // Auto-initialize when DOM is ready

@@ -4,21 +4,21 @@
     "disableBypassPermissionsMode": "disable"
   },
   "enabledPlugins": {
-    "migrate-agent@bbva-plugins": true,
-    "advanced-security@bbva-plugins": true
+    "migrate-agent@engineering-ai-plugins": true,
+    "advanced-security@engineering-ai-plugins": true
   },
   "extraKnownMarketplaces": {
-    "bbva-plugins": {
+    "engineering-ai-plugins": {
       "source": {
         "source": "github",
-        "repo": "gsd-genai-lab-enablement/.github-private"
+        "repo": "juananmora/agentic-marketplace"
       }
     }
   },
   "strictKnownMarketplaces": [
     {
       "source": "github",
-      "repo": "gsd-genai-lab-enablement/.github-private"
+      "repo": "juananmora/agentic-marketplace"
     }
   ],
   "allowedMcpServers": [

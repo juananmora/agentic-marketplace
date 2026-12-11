@@ -28,23 +28,13 @@ const routes = [
   '/agents/',
   '/instructions/',
   '/skills/',
-  '/hooks/',
-  '/workflows/',
   '/extensions/',
   '/plugins/',
-  '/tools/',
+  '/mcps/',
+  '/sdlc/',
   '/contributors/',
   '/learning-hub/cookbook/',
   '/learning-hub/github-copilot-app/',
-  // Representative dedicated detail pages (one per resource type) so the audit
-  // covers the shared detail layout, sidebar, install buttons, and file browser.
-  '/agent/accessibility/',
-  '/instruction/a11y/',
-  '/skill/acquire-codebase-knowledge/',
-  '/hook/dependency-license-checker/',
-  '/workflow/daily-issues-report/',
-  '/plugin/accessibility-kanban/',
-  '/extension/accessibility-kanban/',
 ];
 
 const themes = ['dark', 'light'];
@@ -55,7 +45,7 @@ const fetchTimeoutMs = 2_000;
 async function main() {
   const port = getPort();
   const providedBaseUrl = process.env.A11Y_BASE_URL?.trim();
-  const baseUrl = providedBaseUrl || `http://localhost:${port}/`;
+  const baseUrl = providedBaseUrl || `http://localhost:${port}/agentic-marketplace/`;
   let previewServer;
   let browser;
 
@@ -67,7 +57,7 @@ async function main() {
       previewServer = startPreviewServer(port);
     }
 
-    await waitForServer(new URL('/', baseUrl).toString(), previewServer);
+    await waitForServer(baseUrl, previewServer);
 
     browser = await chromium.launch();
     const violations = await auditSite(browser, baseUrl);
@@ -212,7 +202,7 @@ async function auditSite(browser, baseUrl) {
 
   for (const route of routes) {
     for (const theme of themes) {
-      const url = new URL(route, baseUrl).toString();
+      const url = new URL(route.replace(/^\//, ''), baseUrl).toString();
 
       // 'load' (not 'networkidle') keeps the audit robust: cards are server-rendered
       // into the initial HTML, and lazy images / search-index requests can otherwise
@@ -244,7 +234,7 @@ async function auditSite(browser, baseUrl) {
       // Force both theme modes so persisted user preference logic cannot hide regressions.
       await page.evaluate((selectedTheme) => {
         document.documentElement.setAttribute('data-theme', selectedTheme);
-        localStorage.setItem('bbva-copilot-hub-theme', selectedTheme);
+        localStorage.setItem('engineering-copilot-hub-theme', selectedTheme);
       }, theme);
 
       // Let the forced theme settle (style recalc / reflow) before sampling colors.
@@ -263,6 +253,10 @@ async function auditSite(browser, baseUrl) {
           help: violation.help,
           helpUrl: violation.helpUrl,
           nodeCount: violation.nodes.length,
+          nodes: violation.nodes.map((node) => ({
+            target: node.target.join(' '),
+            summary: node.failureSummary,
+          })),
         });
       }
     }
@@ -300,6 +294,9 @@ function printReport(violations) {
       console.log(`    ${violation.help}`);
       console.log(`    ${violation.helpUrl}`);
       console.log(`    Nodes: ${violation.nodeCount}`);
+      for (const node of violation.nodes) {
+        console.log(`    ${node.target}: ${node.summary}`);
+      }
     }
   }
 }

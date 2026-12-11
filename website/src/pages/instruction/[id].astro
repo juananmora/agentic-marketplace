@@ -70,8 +70,8 @@ const extensions = item.extensions ?? [];
     <div class="container">
       <Breadcrumb
         paths={[
-          { name: "Home", href: "/" },
-          { name: "Instructions", href: "/instructions/" },
+          { name: "Inicio", href: "/" },
+          { name: "Instrucciones", href: "/instructions/" },
         ]}
         title={item.title}
       />
@@ -89,7 +89,7 @@ const extensions = item.extensions ?? [];
           chips={[
             { title: "Applies to", items: applyToList },
             {
-              title: "Extensions",
+              title: "Extensiones",
               items: extensions,
               filterBase: "/instructions/",
               filterParam: "extension",

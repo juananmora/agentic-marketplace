@@ -52,6 +52,7 @@ const languageOptions = Array.from(
 
     <div class="results-count" id="results-count" aria-live="polite">{getRecipeResultsCountText(samplesData.totalRecipes, samplesData.totalRecipes)}</div>
 
+    <h2 class="sr-only">Recipes</h2>
     <div id="samples-list" set:html={renderCookbookSectionsHtml(initialRecipeMatches)}></div>
   </div>
 
@@ -247,7 +248,7 @@ const languageOptions = Array.from(
       border: 1px dashed var(--color-border);
     }
 
-    .empty-state h3 {
+    .empty-state h2 {
       margin: 0 0 8px 0;
       color: var(--color-text-muted);
     }

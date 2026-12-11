@@ -7,12 +7,12 @@ export type Breadcrumb = {
 const { paths, title } = Astro.props as Breadcrumb;
 ---
 
-<nav class="detail-breadcrumbs" aria-label="Breadcrumb">
+<nav class="detail-breadcrumbs" aria-label="Ruta de navegación">
   {
     paths.map((path, index) => (
       <>
         {path.href ? (
-          <a href={path.href}>{path.name}</a>
+          <a href={path.href.startsWith('/') ? `${import.meta.env.BASE_URL}${path.href.slice(1)}` : path.href}>{path.name}</a>
         ) : (
           <span>{path.name}</span>
         )}

@@ -1,248 +1,178 @@
 ---
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
-import Icon from "../components/Icon.astro";
 import BackToTop from "../components/BackToTop.astro";
+import agentsData from "../../public/data/agents.json";
+import manifest from "../../public/data/manifest.json";
+import { REPOSITORY_URL } from "../config/catalog";
 
 const base = import.meta.env.BASE_URL;
+const counts = manifest.counts;
+const agents = [...agentsData.items].sort((a, b) => a.title.localeCompare(b.title));
+
+const technologyOrder = ["Spring Boot", ".NET", "Frontend", "Batch", "Python", "Seguridad"];
+const technologies = technologyOrder
+  .map((name) => {
+    const items = agents.filter((agent) => agent.governance?.architecture === name);
+    return { name, total: items.length, items: items.slice(0, 3) };
+  })
+  .filter((technology) => technology.total > 0);
+
+const phases = [
+  { name: "Especificación", text: "Requisitos convertidos en especificaciones verificables." },
+  { name: "Análisis", text: "Lectura de código existente, dependencias y riesgos." },
+  { name: "Diseño", text: "Arquitectura, contratos y decisiones técnicas." },
+  { name: "Construcción", text: "Implementación guiada por las convenciones de cada stack." },
+  { name: "Testing", text: "Pruebas unitarias, funcionales y de integración." },
+  { name: "Documentación", text: "README, guías y documentación de arquitectura." },
+].map((phase) => ({
+  ...phase,
+  total: agents.filter((agent) => agent.governance?.sdlcPhases?.includes(phase.name)).length,
+}));
+
+const resources = [
+  { id: "card-agents", key: "agents", title: "Agentes", href: "agents/", text: "Especialistas por tecnología para especificar, construir, probar y documentar." },
+  { id: "card-skills", key: "skills", title: "Skills", href: "skills/", text: "Conocimiento empaquetado que el agente carga cuando la tarea lo necesita." },
+  { id: "card-plugins", key: "plugins", title: "Plugins", href: "plugins/", text: "Agentes y skills agrupados para instalarlos de una sola vez." },
+  { id: "card-mcps", key: "mcps", title: "Servidores MCP", href: "mcps/", text: "Herramientas externas conectadas a Copilot mediante Model Context Protocol." },
+  { id: "card-instructions", key: "instructions", title: "Instrucciones", href: "instructions/", text: "Reglas de repositorio para que cada respuesta siga vuestros estándares." },
+  { id: "card-learning", key: "", title: "Aprendizaje", href: "learning-hub/", text: "Guías y talleres para trabajar con Copilot en VS Code, CLI y la nube." },
+];
+
+const marketplaceCommand = `copilot plugin marketplace add ${REPOSITORY_URL}`;
 ---
 
 <StarlightPage
   frontmatter={{
     title: "SDLC Engineering AI",
     description:
-      "Agentes, skills, servidores MCP y plugins para acelerar la ingeniería de software con IA en BBVA",
+      "Catálogo de agentes, skills, plugins y servidores MCP para Spring Boot, .NET, Frontend, Batch y Python.",
     template: "splash",
     pagefind: false,
     prev: false,
     next: false,
     editUrl: false,
-    head: [
-      {
-        tag: "meta",
-        attrs: {
-          property: "og:type",
-          content: "website",
-        },
-      },
-      {
-        tag: "meta",
-        attrs: {
-          property: "og:image",
-          content: `${base}images/bbva-la-vela-hero.jpg`,
-        },
-      },
-    ],
+    head: [{ tag: "meta", attrs: { property: "og:type", content: "website" } }],
   }}
   hasSidebar={false}
 >
-  <div id="main-content">
-    <section class="hero home-reveal" aria-labelledby="hero-heading" style="--reveal-delay: 40ms;">
-      <img
-        class="hero-media"
-        src={`${base}images/bbva-la-vela-hero.jpg`}
-        alt=""
-        width="2048"
-        height="1229"
-        fetchpriority="high"
-      />
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="container hero-content">
-        <p class="hero-eyebrow">Ingeniería de software con IA · BBVA</p>
-        <h1 id="hero-heading">SDLC Engineering AI</h1>
-        <p class="hero-subtitle">
-          El catálogo corporativo de agentes, skills, plugins y MCPs para
-          diseñar, construir y escalar software con inteligencia artificial.
+  <div id="main-content" class="acn-home">
+    <!--
+      THESIS: A working engineering catalogue, presented with the restraint of a consultancy site: black ink, white paper, one violet accent.
+      OWN-WORLD: Accenture-inspired editorial system. Lato at heavy weights, hairline rules, square corners, a single documentary photograph of real work. No glows, gradients or illustrations.
+      STORY: See what exists (counts), find it by technology or SDLC phase, install it with one command, learn how to use it.
+      FIRST VIEWPORT: Left, a short factual headline, catalogue search and two actions. Right, a full-height photograph of an engineer working with Copilot.
+      FORM: Bordered six-cell index (after awesome-copilot), technology rows with real agent names, phase table with real counts, install command, black learning band.
+    -->
+    <section class="acn-hero" aria-labelledby="home-hero-title">
+      <div class="acn-hero__copy">
+        <h1 id="home-hero-title">Agentes de IA para todo el ciclo de vida del software.</h1>
+        <p class="acn-hero__lead">
+          {counts.agents} agentes, skills, plugins y servidores MCP para Spring Boot, .NET, Frontend,
+          Batch y Python. Listos para GitHub Copilot y Codex.
         </p>
-        <dl class="hero-stats" aria-label="Recursos disponibles">
-          <div>
-            <dt data-count="agents" class="hero-stat-count">-</dt>
-            <dd>Agentes</dd>
-          </div>
-          <div>
-            <dt data-count="plugins" class="hero-stat-count">-</dt>
-            <dd>Plugins</dd>
-          </div>
-          <div>
-            <dt data-count="skills" class="hero-stat-count">-</dt>
-            <dd>Skills</dd>
-          </div>
-          <div>
-            <dt data-count="mcps" class="hero-stat-count">-</dt>
-            <dd>MCPs</dd>
-          </div>
-        </dl>
-      </div>
-      <span class="hero-location">Ciudad BBVA · Madrid</span>
-    </section>
-
-    <section class="spaces-promo home-reveal" aria-labelledby="spaces-promo-heading" style="--reveal-delay: 190ms;">
-      <div class="container">
-        <a
-          class="spaces-promo__link"
-          href="https://bbvatest.ghe.com/copilot/spaces/gsd-genai-lab-enablement/1"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div class="spaces-promo__content">
-            <span class="spaces-promo__eyebrow">Conocimiento compartido</span>
-            <h2 id="spaces-promo-heading">Copilot Spaces</h2>
-            <p>Encuentra contexto, recursos y conocimiento del equipo en un único espacio.</p>
-            <span class="spaces-promo__cta">
-              Explorar el espacio
-              <Icon name="arrow-right" size={18} />
-            </span>
-          </div>
-          <div class="spaces-promo__media" aria-hidden="true">
-            <img
-              src={`${base}images/copilot-transparent.png`}
-              alt=""
-              width="512"
-              height="512"
-              loading="lazy"
-            />
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- Quick Links -->
-    <section class="quick-links home-reveal" aria-labelledby="quick-links-heading" style="--reveal-delay: 260ms;">
-      <h2 id="quick-links-heading">Explora el catálogo</h2>
-      <div class="container">
-        <div class="cards-grid">
-          <a
-            href={`${base}agents/`}
-            class="card card-with-count card-category-ai card-featured"
-            id="card-agents"
-            style="--animation-delay: 310ms;"
-          >
-            <div class="card-featured-media" aria-hidden="true">
-              <img
-                src={`${base}images/agentes.png`}
-                alt=""
-                width="1672"
-                height="941"
-                loading="eager"
-              />
-            </div>
-            <span class="card-chip">Agentes de IA</span>
-            <div class="card-content">
-              <h3>Especialistas para cada reto de desarrollo</h3>
-              <p>Descubre agentes especializados para cada flujo de trabajo</p>
-            </div>
-            <div class="card-count card-featured-count" aria-label="Número de agentes únicos">
-              <span class="agent-total-count">
-                <span data-count="agents">-</span>
-                <small>agentes únicos</small>
-              </span>
-              <span class="agent-environment-counts" aria-label="Agentes por entorno">
-                <span class="agent-environment-count">
-                  <img
-                    src={`${base}images/copilot-transparent.png`}
-                    alt="Copilot"
-                    width="22"
-                    height="22"
-                  />
-                  <strong data-environment-count="Copilot">-</strong>
-                </span>
-                <span class="agent-environment-count">
-                  <svg viewBox="0 0 24 24" role="img" aria-label="Codex">
-                    <path fill="#3346ff" d="M9.9 2.2a6.2 6.2 0 0 1 5.6 1.2 4.7 4.7 0 0 1 5.3 5.7 4.7 4.7 0 0 1-2 8.8 5.7 5.7 0 0 1-8.3 3.3 5.8 5.8 0 0 1-7.8-6.5A5.6 5.6 0 0 1 5 5.8a6.2 6.2 0 0 1 4.9-3.6Z" />
-                    <path d="m7.7 8.2 2.3 3.8-2.3 3.8M12.4 15.8h4" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                  <strong data-environment-count="Codex">-</strong>
-                </span>
-              </span>
-            </div>
-          </a>
-          <a
-            href={`${base}instructions/`}
-            class="card card-with-count card-editorial-compact card-category-docs"
-            id="card-instructions"
-            style="--animation-delay: 360ms;"
-          >
-            <div class="card-icon" aria-hidden="true">
-              <Icon name="document" size={40} />
-            </div>
-            <span class="card-chip">Buenas prácticas</span>
-            <div class="card-content">
-              <h3>Instrucciones que guían cada entrega</h3>
-              <p>Estándares de código y buenas prácticas</p>
-            </div>
-            <div
-              class="card-count"
-              data-count="instructions"
-              aria-label="Instruction count"
-            >
-              -
-            </div>
-          </a>
-          <a
-            href={`${base}skills/`}
-            class="card card-with-count card-editorial-compact card-editorial-compact--dark card-category-power"
-            id="card-skills"
-            style="--animation-delay: 410ms;"
-          >
-            <div class="card-icon" aria-hidden="true">
-              <Icon name="lightning" size={40} />
-            </div>
-            <span class="card-chip">Skills</span>
-            <div class="card-content">
-              <h3>Conocimiento listo para reutilizar</h3>
-              <p>Paquetes autocontenidos con conocimiento</p>
-            </div>
-            <div
-              class="card-count"
-              data-count="skills"
-              aria-label="Skill count"
-            >
-              -
-            </div>
-          </a>
-          <a
-            href={`${base}plugins/`}
-            class="card card-with-count card-editorial-compact card-editorial-compact--dark card-category-extension"
-            id="card-plugins"
-            style="--animation-delay: 460ms;"
-          >
-            <div class="card-icon" aria-hidden="true">
-              <Icon name="workflow" size={40} />
-            </div>
-            <span class="card-chip">Plugins</span>
-            <div class="card-content">
-              <h3>Capacidades que amplían tu entorno de IA</h3>
-              <p>Plugins organizados por capacidades</p>
-            </div>
-            <div
-              class="card-count"
-              data-count="plugins"
-              aria-label="Plugin count"
-            >
-              -
-            </div>
-          </a>
-          <a
-            href={`${base}mcps/`}
-            class="card card-with-count card-editorial-compact card-category-mcp"
-            id="card-mcps"
-            style="--animation-delay: 510ms;"
-          >
-            <div class="card-icon" aria-hidden="true">
-              <Icon name="plug" size={40} />
-            </div>
-            <span class="card-chip">Servidores MCP</span>
-            <div class="card-content">
-              <h3>Tu ecosistema de IA conectado</h3>
-              <p>Servidores MCP y herramientas integradas</p>
-            </div>
-            <div class="card-count" data-count="mcps" aria-label="MCP server count">-</div>
-          </a>
+        <form class="acn-search" data-home-search role="search">
+          <label class="sr-only" for="home-search-input">Buscar en el catálogo</label>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" stroke-linecap="round" /></svg>
+          <input
+            id="home-search-input"
+            type="search"
+            name="q"
+            placeholder="Busca un agente, una skill o una tecnología"
+            autocomplete="off"
+          />
+          <button type="submit">Buscar</button>
+        </form>
+        <div class="acn-hero__actions">
+          <a class="acn-button acn-button--primary" href={`${base}agents/`}>Ver los {counts.agents} agentes</a>
+          <a class="acn-button acn-button--ghost" href={`${base}plugins/`}>Instalar un plugin</a>
         </div>
+      </div>
+      <figure class="acn-hero__media">
+        <picture>
+          <source type="image/webp" srcset={`${base}images/home-hero-960.webp 960w, ${base}images/home-hero.webp 1920w`} sizes="(max-width: 900px) 100vw, 52vw" />
+          <img src={`${base}images/home-hero.jpg`} alt="Ingeniero trabajando con dos monitores: un editor de código y un panel de chat de Copilot" width="1920" height="1280" fetchpriority="high" />
+        </picture>
+      </figure>
+    </section>
+
+    <section class="acn-section" aria-labelledby="catalogue-title">
+      <div class="acn-section__head">
+        <h2 id="catalogue-title">El catálogo</h2>
+        <p>Todo lo que hay en el repositorio, ordenado por tipo de recurso.</p>
+      </div>
+      <div class="acn-index">
+        {resources.map((resource) => (
+          <a class="acn-index__cell" id={resource.id} href={`${base}${resource.href}`}>
+            <span class="acn-index__top">
+              <span class="acn-index__title">{resource.title}</span>
+              {resource.key && (
+                <span class="acn-index__count" data-count={resource.key}>{counts[resource.key as keyof typeof counts]}</span>
+              )}
+            </span>
+            <span class="acn-index__text">{resource.text}</span>
+            <span class="acn-index__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="acn-section" aria-labelledby="stack-title">
+      <div class="acn-section__head">
+        <h2 id="stack-title">Por tecnología</h2>
+        <p>Cada stack tiene agentes que conocen sus convenciones, su estructura y sus pruebas.</p>
+      </div>
+      <ul class="acn-stack">
+        {technologies.map((technology) => (
+          <li class="acn-stack__row">
+            <span class="acn-stack__name">{technology.name}</span>
+            <span class="acn-stack__total">{technology.total} {technology.total === 1 ? "agente" : "agentes"}</span>
+            <span class="acn-stack__agents">
+              {technology.items.map((agent) => (
+                <a href={`${base}agent/${agent.id}/`}>{agent.title}</a>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <a class="acn-more" href={`${base}agents/`}>Ver todos los agentes</a>
+    </section>
+
+    <section class="acn-section" aria-labelledby="lifecycle-title">
+      <div class="acn-section__head">
+        <h2 id="lifecycle-title">Por fase del SDLC</h2>
+        <p>Qué agentes intervienen en cada momento del desarrollo.</p>
+      </div>
+      <ol class="acn-phases">
+        {phases.map((phase) => (
+          <li>
+            <span class="acn-phases__count">{phase.total}</span>
+            <span class="acn-phases__name">{phase.name}</span>
+            <span class="acn-phases__text">{phase.text}</span>
+          </li>
+        ))}
+      </ol>
+      <a class="acn-more" href={`${base}sdlc/`}>Abrir la matriz SDLC</a>
+    </section>
+
+    <section class="acn-section acn-install" aria-labelledby="install-title">
+      <div class="acn-section__head">
+        <h2 id="install-title">Instálalo en tu terminal</h2>
+        <p>Añade el marketplace a GitHub Copilot CLI y después instala el plugin que necesites.</p>
+      </div>
+      <pre class="acn-install__code"><code><span aria-hidden="true">$ </span>{marketplaceCommand}</code></pre>
+    </section>
+
+    <section class="acn-learning" aria-labelledby="learning-title">
+      <div class="acn-learning__inner">
+        <h2 id="learning-title">Aprende a trabajar con agentes.</h2>
+        <p>Talleres paso a paso para Copilot en VS Code, en la terminal y en la nube.</p>
+        <a class="acn-button acn-button--inverse" href={`${base}learning-hub/`}>Ir al centro de aprendizaje</a>
       </div>
     </section>
   </div>
 
-  <!-- Back to Top Button -->
   <BackToTop />
 
   <script>

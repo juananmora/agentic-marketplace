@@ -165,7 +165,7 @@ function initResourceDetail(): void {
         if (!rawMarkdown) return;
         const success = await copyToClipboard(rawMarkdown);
         showToast(
-          success ? "Markdown copied!" : "Failed to copy markdown",
+          success ? "Markdown copiado" : "No se pudo copiar el markdown",
           success ? "success" : "error"
         );
       });
@@ -185,7 +185,7 @@ function initResourceDetail(): void {
         if (!command) return;
         const success = await copyToClipboard(command);
         showToast(
-          success ? "Install command copied!" : "Failed to copy command",
+          success ? "Comando de instalación copiado" : "No se pudo copiar el comando",
           success ? "success" : "error"
         );
       });
@@ -202,7 +202,7 @@ function initResourceDetail(): void {
         if (!url) return;
         const success = await copyToClipboard(url);
         showToast(
-          success ? "Install URL copied!" : "Failed to copy URL",
+          success ? "URL de instalación copiada" : "No se pudo copiar la URL",
           success ? "success" : "error"
         );
       });
@@ -215,7 +215,7 @@ function initResourceDetail(): void {
   shareBtn?.addEventListener("click", async () => {
     const success = await copyToClipboard(window.location.href);
     showToast(
-      success ? "Link copied!" : "Failed to copy link",
+      success ? "Enlace copiado" : "No se pudo copiar el enlace",
       success ? "success" : "error"
     );
   });
@@ -256,7 +256,7 @@ function enhanceCodeBlocks(root: HTMLElement): void {
     btn.addEventListener("click", async () => {
       const success = await copyToClipboard(code.textContent ?? "");
       showToast(
-        success ? "Code copied!" : "Failed to copy code",
+        success ? "Código copiado" : "No se pudo copiar el código",
         success ? "success" : "error"
       );
       if (!success) return;

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title description">
-  <title id="title">Despliegue del portal BBVA Copilot Hub en GitHub Pages</title>
+  <title id="title">Despliegue del portal SDLC Engineering AI en GitHub Pages</title>
   <desc id="description">Los recursos y configuraciones del repositorio entran en un runner de GitHub Actions que genera datos, sincroniza issues y compila Astro antes de desplegar el artefacto en GitHub Pages.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">

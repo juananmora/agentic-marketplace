@@ -52,7 +52,7 @@ const { markdownHtml, frontmatterText, rawMarkdown } = readResourceMarkdown(
 );
 const lastUpdated = formatLastUpdated(item.lastUpdated);
 const githubUrl = repositoryDirectoryUrl(item.path);
-const installCommand = `gh skills install ${SKILLS_REPOSITORY} ${item.id}`;
+const installCommand = `gh skill install ${SKILLS_REPOSITORY} ${item.id}`;
 const skillFileName = item.skillFile.split("/").pop() ?? "SKILL.md";
 
 const fileCount = item.files.length;
@@ -88,7 +88,7 @@ if (item.hasAssets && item.assetCount) {
     <div class="container">
       <Breadcrumb
         paths={[
-          { name: "Home", href: "/" },
+          { name: "Inicio", href: "/" },
           { name: "Skills", href: "/skills/" },
         ]}
         title={item.title}
@@ -118,7 +118,7 @@ if (item.hasAssets && item.assetCount) {
           pluginSources={item.plugins ?? []}
         >
           <div class="skill-install" slot="install">
-            <p class="skill-install-label">Install with the GitHub CLI</p>
+            <p class="skill-install-label">Instalar con GitHub CLI</p>
             <div class="skill-install-command" data-install-command={installCommand}>
               <code tabindex="0">{installCommand}</code>
               <button

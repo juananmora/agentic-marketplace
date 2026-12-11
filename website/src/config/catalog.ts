@@ -1,11 +1,16 @@
 export const REPOSITORY_URL =
-  "https://bbvatest.ghe.com/gsd-genai-lab-enablement/.github-private";
+  "https://github.com/juananmora/agentic-marketplace";
+export const REPOSITORY_SLUG = "juananmora/agentic-marketplace";
 export const REPOSITORY_BRANCH = "main";
 export const REPOSITORY_BLOB_BASE = `${REPOSITORY_URL}/blob/${REPOSITORY_BRANCH}`;
 export const REPOSITORY_TREE_BASE = `${REPOSITORY_URL}/tree/${REPOSITORY_BRANCH}`;
-export const MARKETPLACE_NAME = "bbva-plugins";
+export const MARKETPLACE_NAME = "engineering-ai-plugins";
 export const MARKETPLACE_ADD_URL = `ghapp://plugins/marketplace/add?source=${encodeURIComponent(REPOSITORY_URL)}`;
-export const SKILLS_REPOSITORY = REPOSITORY_URL;
+export const SKILLS_REPOSITORY = REPOSITORY_SLUG;
+
+export function publicRepositoryPath(path: string): string {
+  return path.split("/").map((part) => part === ".github" ? "_github" : part).join("/");
+}
 
 function repositoryPath(path: string): string {
   return path
