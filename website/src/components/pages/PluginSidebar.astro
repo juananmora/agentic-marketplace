@@ -1,0 +1,80 @@
+---
+import Sidebar from "./Sidebar.astro";
+import PluginInstall from "./PluginInstall.astro";
+import { readResourceMarkdown, formatLastUpdated } from "../../lib/detail-page";
+import { externalRepoUrl } from "../../lib/external-source";
+import {
+  MARKETPLACE_NAME,
+  REPOSITORY_URL,
+  REPOSITORY_TREE_BASE,
+  repositoryDirectoryUrl,
+} from "../../config/catalog";
+
+// Shared sidebar for every plugin tab so the actions card never disappears.
+interface Props {
+  item: any;
+}
+
+const { item } = Astro.props as Props;
+
+const isExternal = item.external === true;
+const { frontmatterText } = item.readmeFile
+  ? readResourceMarkdown(item.readmeFile)
+  : { frontmatterText: "" };
+const lastUpdated = formatLastUpdated(item.lastUpdated);
+const githubUrl = isExternal
+  ? externalRepoUrl(item.source, [item.repository, item.homepage, REPOSITORY_TREE_BASE])
+  : repositoryDirectoryUrl(item.path);
+
+const externalSourceRef = item.source?.repo || item.repository || "";
+const installCommand = isExternal
+  ? null
+  : `copilot plugin marketplace add ${REPOSITORY_URL}\ncopilot plugin install ${item.id}@${MARKETPLACE_NAME}`;
+
+// The sidebar "Origen" shows item.path; for external plugins that repo-relative
+// path doesn't exist here, so surface the upstream source reference instead.
+const sidebarItem = isExternal && externalSourceRef ? { ...item, path: externalSourceRef } : item;
+
+const chips: { title: string; items: string[]; filterBase?: string; filterParam?: string }[] = [];
+if (item.version) {
+  chips.push({ title: "Version", items: [item.version] });
+}
+if (item.tags && item.tags.length > 0) {
+  chips.push({ title: "Tags", items: item.tags, filterBase: "/plugins/", filterParam: "tag" });
+}
+if (!isExternal && item.itemCount > 0) {
+  chips.push({
+    title: "Bundled items",
+    items: [`${item.itemCount} item${item.itemCount === 1 ? "" : "s"}`],
+  });
+}
+if (isExternal && item.author?.name) {
+  chips.push({ title: "Author", items: [item.author.name] });
+}
+if (isExternal && item.license) {
+  chips.push({ title: "License", items: [item.license] });
+}
+if (isExternal) {
+  const shortHash = (value: string) => (/^[0-9a-f]{40}$/i.test(value) ? value.slice(0, 7) : value);
+  if (item.source?.ref) chips.push({ title: "Ref", items: [shortHash(item.source.ref)] });
+  if (item.source?.sha) chips.push({ title: "Commit", items: [shortHash(item.source.sha)] });
+}
+---
+
+<Sidebar
+  item={sidebarItem}
+  lastUpdated={lastUpdated ?? undefined}
+  frontmatterText={frontmatterText || undefined}
+  githubUrl={githubUrl}
+  chips={chips}
+>
+  <PluginInstall
+    slot="install"
+    isExternal={isExternal}
+    pluginId={item.id}
+    externalSource={externalSourceRef || null}
+    installCommand={installCommand}
+    label={isExternal ? "Install this plugin" : "Install"}
+    note={isExternal ? "This plugin is maintained in an external repository." : undefined}
+  />
+</Sidebar>

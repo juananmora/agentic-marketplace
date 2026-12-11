@@ -5,14 +5,17 @@ import AgentDocumentationTabs from '../../../components/AgentDocumentationTabs.a
 import BackToTop from '../../../components/BackToTop.astro';
 import Breadcrumb from '../../../components/pages/Breadcrumb.astro';
 import DetailHeader from '../../../components/pages/Header.astro';
+import AgentSidebar from '../../../components/pages/AgentSidebar.astro';
 import { repositoryFileUrl } from '../../../config/catalog';
 import { readResourceMarkdown } from '../../../lib/detail-page';
 
 interface AgentDocumentationItem {
+  [key: string]: any;
   id: string;
   title: string;
   description?: string;
   path: string;
+  associatedInstructions?: string[];
   examplesPath?: string | null;
 }
 
@@ -29,30 +32,33 @@ const githubUrl = item.examplesPath ? repositoryFileUrl(item.examplesPath) : rep
 ---
 
 <StarlightPage frontmatter={{ title: `${item.title}: ejemplos`, description: `Ejemplos de uso de ${item.title}`, template: 'splash', prev: false, next: false, editUrl: false }}>
-  <div id="main-content" class="resource-detail-page agent-examples-page" data-resource-detail>
+  <div id="main-content" class="resource-detail-page agent-examples-page" data-resource-detail data-path={item.path} data-bundle-name={item.id}>
     <div class="container">
       <Breadcrumb paths={[{ name: 'Home', href: '/' }, { name: 'Agentes', href: '/agents/' }]} title={item.title} />
       <DetailHeader item={item} />
-      <AgentDocumentationTabs agentId={item.id} active="examples" />
+      <AgentDocumentationTabs agentId={item.id} active="examples" hasInstructions={Boolean(item.associatedInstructions?.length)} />
 
-      <div class="detail-main">
-        {examples?.markdownHtml ? (
-          <section class="detail-section" aria-labelledby="examples-heading">
-            <h2 id="examples-heading">Ejemplos</h2>
-            <div class="article-content" set:html={examples.markdownHtml} />
-          </section>
-        ) : (
-          <section class="detail-section documentation-empty" aria-labelledby="examples-heading">
-            <h2 id="examples-heading">Ejemplos</h2>
-            <h3>Ejemplos pendientes</h3>
-            <p>Este agente todavía no dispone de ejemplos publicados.</p>
-            <p>Los ejemplos deben añadirse en <code>docs/agents/{item.id}/examples.md</code>.</p>
-            <div class="documentation-actions">
-              <a class="btn btn-primary" href={`${import.meta.env.BASE_URL}agent-docs/${item.id}/`}>Ver documentación</a>
-              <a class="btn btn-secondary" href={githubUrl} target="_blank" rel="noopener">Ver definición en GitHub</a>
-            </div>
-          </section>
-        )}
+      <div class="detail-layout">
+        <div class="detail-main">
+          {examples?.markdownHtml ? (
+            <section class="detail-section" aria-labelledby="examples-heading">
+              <h2 id="examples-heading">Ejemplos</h2>
+              <div class="article-content" set:html={examples.markdownHtml} />
+            </section>
+          ) : (
+            <section class="detail-section documentation-empty" aria-labelledby="examples-heading">
+              <h2 id="examples-heading">Ejemplos</h2>
+              <h3>Ejemplos pendientes</h3>
+              <p>Este agente todavía no dispone de ejemplos publicados.</p>
+              <p>Los ejemplos deben añadirse en <code>docs/agents/{item.id}/examples.md</code>.</p>
+              <div class="documentation-actions">
+                <a class="btn btn-primary" href={`${import.meta.env.BASE_URL}agent-docs/${item.id}/`}>Ver documentación</a>
+                <a class="btn btn-secondary" href={githubUrl} target="_blank" rel="noopener">Ver definición en GitHub</a>
+              </div>
+            </section>
+          )}
+        </div>
+        <AgentSidebar item={item} />
       </div>
     </div>
   </div>

@@ -4,10 +4,12 @@ import BackToTop from "./BackToTop.astro";
 import SkillTabs from "./SkillTabs.astro";
 import Breadcrumb from "./pages/Breadcrumb.astro";
 import DetailHeader from "./pages/Header.astro";
+import SkillSidebar from "./pages/SkillSidebar.astro";
 import { repositoryFileUrl } from "../config/catalog";
 import { readResourceMarkdown } from "../lib/detail-page";
 
 interface SkillDocumentationItem {
+  [key: string]: any;
   id: string;
   title: string;
   description?: string;
@@ -51,7 +53,7 @@ const githubUrl = repositoryFileUrl(documentPath ?? item.path);
     editUrl: false,
   }}
 >
-  <div id="main-content" class="resource-detail-page skill-documentation-page">
+  <div id="main-content" class="resource-detail-page skill-documentation-page" data-resource-detail data-path={item.skillFile} data-bundle-name={item.id}>
     <div class="container">
       <Breadcrumb
         paths={[{ name: "Inicio", href: "/" }, { name: "Skills", href: "/skills/" }]}
@@ -60,28 +62,35 @@ const githubUrl = repositoryFileUrl(documentPath ?? item.path);
       <DetailHeader item={{ ...item, environments: ["Copilot", "Codex"] }} />
       <SkillTabs skillId={item.id} active={active} />
 
-      <div class="detail-main">
-        {document?.markdownHtml ? (
-          <section class="detail-section" aria-labelledby="skill-document-heading">
-            <h2 id="skill-document-heading">{label}</h2>
-            <div class="article-content" set:html={document.markdownHtml} />
-          </section>
-        ) : (
-          <section class="detail-section documentation-empty" aria-labelledby="skill-document-heading">
-            <h2 id="skill-document-heading">{label}</h2>
-            <h3>{label} pendiente</h3>
-            <p>{emptyMessages[active]}</p>
-            <p>El contenido debe añadirse en <code>docs/skills/{item.id}/{filenames[active]}</code>.</p>
-            <div class="documentation-actions">
-              <a class="btn btn-primary" href={`${import.meta.env.BASE_URL}skill/${item.id}/`}>Ver descripción</a>
-              <a class="btn btn-secondary" href={githubUrl} target="_blank" rel="noopener">Ver skill en GitHub</a>
-            </div>
-          </section>
-        )}
+      <div class="detail-layout">
+        <div class="detail-main">
+          {document?.markdownHtml ? (
+            <section class="detail-section" aria-labelledby="skill-document-heading">
+              <h2 id="skill-document-heading">{label}</h2>
+              <div class="article-content" set:html={document.markdownHtml} />
+            </section>
+          ) : (
+            <section class="detail-section documentation-empty" aria-labelledby="skill-document-heading">
+              <h2 id="skill-document-heading">{label}</h2>
+              <h3>{label} pendiente</h3>
+              <p>{emptyMessages[active]}</p>
+              <p>El contenido debe añadirse en <code>docs/skills/{item.id}/{filenames[active]}</code>.</p>
+              <div class="documentation-actions">
+                <a class="btn btn-primary" href={`${import.meta.env.BASE_URL}skill/${item.id}/`}>Ver descripción</a>
+                <a class="btn btn-secondary" href={githubUrl} target="_blank" rel="noopener">Ver skill en GitHub</a>
+              </div>
+            </section>
+          )}
+        </div>
+        <SkillSidebar item={item} />
       </div>
     </div>
   </div>
   <BackToTop />
+
+  <script>
+    import "../scripts/pages/resource-detail";
+  </script>
 </StarlightPage>
 
 <style>

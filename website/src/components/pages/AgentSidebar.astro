@@ -1,0 +1,99 @@
+---
+import RawMarkdown from "./RawMarkdown.astro";
+import InstallButtons from "./InstallButtons.astro";
+import Sidebar from "./Sidebar.astro";
+import { loadDetailPage } from "../../lib/detail-page";
+
+// Shared sidebar for every agent tab (description, documentation,
+// specification, examples, instructions) so the actions card never disappears.
+interface Props {
+  item: any;
+}
+
+const { item } = Astro.props as Props;
+
+const { vscodeUrl, insidersUrl, githubUrl, frontmatterText, rawMarkdown, lastUpdated } =
+  loadDetailPage(item, "agent");
+
+const models: string[] = Array.isArray(item.model) ? item.model : item.model ? [item.model] : [];
+const tools: string[] = item.tools ?? [];
+const handoffs = (Array.isArray(item.handoffs) ? item.handoffs : [])
+  .map((handoff: string | { label?: string; agent?: string }) =>
+    typeof handoff === "string" ? handoff : handoff.label ?? handoff.agent
+  )
+  .filter((handoff: string | undefined): handoff is string => Boolean(handoff));
+const mcpServers: string[] = item.mcpServers ?? [];
+const isCopilotAgent = item.governance?.environments?.includes("Copilot") ?? false;
+const environmentVariants = ((item.governance?.environments ?? []) as string[])
+  .map((environment) => {
+    const source = item.sources?.[environment];
+    if (!source) return null;
+    const content = loadDetailPage({ path: source.path, lastUpdated: source.lastUpdated }, "agent");
+    return {
+      environment,
+      path: source.path as string,
+      vscodeUrl: content.vscodeUrl,
+      insidersUrl: content.insidersUrl,
+      rawMarkdown: content.rawMarkdown,
+    };
+  })
+  .filter((variant): variant is NonNullable<typeof variant> => Boolean(variant));
+const associatedInstructions: string[] = item.associatedInstructions ?? [];
+const downloadBundleFiles = associatedInstructions.length
+  ? [
+      {
+        name: `agents/${item.path.split("/").pop() ?? `${item.id}.agent.md`}`,
+        path: item.path,
+      },
+      ...associatedInstructions.map((instructionPath) => ({
+        name: `instructions/${instructionPath.split("/").pop() ?? "instruction.instructions.md"}`,
+        path: instructionPath,
+      })),
+    ]
+  : [];
+---
+
+<Sidebar
+  item={item}
+  lastUpdated={lastUpdated ?? undefined}
+  frontmatterText={frontmatterText || undefined}
+  githubUrl={githubUrl}
+  governance={item.governance}
+  chips={[
+    { title: "Modelos", items: models },
+    { title: "Handoffs", items: handoffs },
+    { title: "Servidores MCP", items: mcpServers },
+    { title: "Herramientas", items: tools },
+  ]}
+  pluginSources={item.plugins ?? []}
+>
+  <Fragment slot="install">
+    {environmentVariants.length > 0 ? (
+      environmentVariants.map((variant, index) => (
+        <div data-environment-panel={variant.environment} hidden={index !== 0}>
+          <RawMarkdown markdown={variant.rawMarkdown} />
+          <InstallButtons
+            vscodeUrl={variant.vscodeUrl}
+            insidersUrl={variant.insidersUrl}
+            rawMarkdown={variant.rawMarkdown}
+            filePath={variant.path}
+            installable={variant.environment === "Copilot"}
+            downloadBundleFiles={downloadBundleFiles}
+          />
+        </div>
+      ))
+    ) : (
+      <>
+        <RawMarkdown markdown={rawMarkdown} />
+        <InstallButtons
+          vscodeUrl={vscodeUrl}
+          insidersUrl={insidersUrl}
+          rawMarkdown={rawMarkdown}
+          filePath={item.path}
+          installable={isCopilotAgent}
+          downloadBundleFiles={downloadBundleFiles}
+        />
+      </>
+    )}
+  </Fragment>
+</Sidebar>

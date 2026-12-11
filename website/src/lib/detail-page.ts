@@ -73,6 +73,23 @@ export function formatLastUpdated(
     : null;
 }
 
+function renderMarkdown(content: string, filePath: string): string {
+  const renderer = new marked.Renderer();
+  const renderImage = renderer.image.bind(renderer);
+  renderer.image = (token) => {
+    if (!/^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(token.href)) {
+      const assetPath = path.posix.normalize(
+        `${path.posix.dirname(filePath.replaceAll("\\", "/"))}/${token.href}`
+      );
+      token = { ...token, href: `${RAW_BASE}/${publicRepositoryPath(assetPath)}` };
+    }
+    return renderImage(token);
+  };
+  return enhanceMarkdownA11y(
+    sanitizeHtml(marked.parse(content, { async: false, renderer }) as string)
+  );
+}
+
 /**
  * Read a resource's markdown file at build time and return its rendered HTML,
  * trimmed frontmatter block, and the raw file contents.
@@ -90,20 +107,7 @@ export function readResourceMarkdown(filePath: string): {
     rawMarkdown = raw;
     const parsed = matter(raw);
     frontmatterText = parsed.matter?.trim() ?? "";
-    const renderer = new marked.Renderer();
-    const renderImage = renderer.image.bind(renderer);
-    renderer.image = (token) => {
-      if (!/^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(token.href)) {
-        const assetPath = path.posix.normalize(
-          `${path.posix.dirname(filePath.replaceAll("\\", "/"))}/${token.href}`
-        );
-        token = { ...token, href: `${RAW_BASE}/${publicRepositoryPath(assetPath)}` };
-      }
-      return renderImage(token);
-    };
-    markdownHtml = enhanceMarkdownA11y(
-      sanitizeHtml(marked.parse(parsed.content, { async: false, renderer }) as string)
-    );
+    markdownHtml = renderMarkdown(parsed.content, filePath);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.warn(
@@ -114,6 +118,43 @@ export function readResourceMarkdown(filePath: string): {
   return { markdownHtml, frontmatterText, rawMarkdown };
 }
 
+/**
+ * Turn a flat Codex agent TOML (single-line `key = value` pairs and optional
+ * `[section]` tables) into markdown: the description as prose plus a
+ * configuration table. Returns "" when nothing could be parsed.
+ */
+function tomlConfigToMarkdown(source: string): string {
+  let section = "";
+  let description = "";
+  const rows: string[] = [];
+  for (const line of source.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const header = trimmed.match(/^\[([^\]]+)\]$/);
+    if (header) {
+      section = header[1];
+      continue;
+    }
+    const pair = trimmed.match(/^([\w.-]+)\s*=\s*(.+)$/);
+    if (!pair) continue;
+    const key = section ? `${section}.${pair[1]}` : pair[1];
+    const value = pair[2].replace(/^"(.*)"$/, "$1");
+    if (key === "description") {
+      description = value;
+      continue;
+    }
+    if (key === "name") continue;
+    rows.push(`| \`${key}\` | \`${value.replaceAll("|", "\\|")}\` |`);
+  }
+  if (!description && rows.length === 0) return "";
+  return [
+    description,
+    rows.length ? "### Configuración\n\n| Parámetro | Valor |\n| --- | --- |\n" + rows.join("\n") : "",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+}
+
 function readResourceSource(filePath: string): {
   markdownHtml: string;
   frontmatterText: string;
@@ -121,6 +162,29 @@ function readResourceSource(filePath: string): {
 } {
   try {
     const rawMarkdown = fs.readFileSync(path.join(repoRoot, filePath), "utf-8");
+    // Codex agents keep their prompt in a TOML multi-line string. Render it as
+    // markdown, like Copilot agents, and expose the rest as frontmatter.
+    const instructions = rawMarkdown.match(
+      /^developer_instructions\s*=\s*("""|''')([\s\S]*?)\1/m
+    );
+    if (instructions) {
+      return {
+        markdownHtml: renderMarkdown(instructions[2].trim(), filePath),
+        frontmatterText: rawMarkdown
+          .replace(instructions[0], "")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim(),
+        rawMarkdown,
+      };
+    }
+    const configMarkdown = tomlConfigToMarkdown(rawMarkdown);
+    if (configMarkdown) {
+      return {
+        markdownHtml: renderMarkdown(configMarkdown, filePath),
+        frontmatterText: rawMarkdown.trim(),
+        rawMarkdown,
+      };
+    }
     const escapedSource = rawMarkdown
       .replaceAll("&", "&amp;")
       .replaceAll("<", "&lt;")
