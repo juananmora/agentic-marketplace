@@ -1,23 +1,46 @@
-# Especificación: batch python tests
+# Especificación: Batch Python Tests
+
+| Campo | Valor |
+|---|---|
+| Identificador | `batch_python_tests` |
+| Familia | Batch y Python |
+| Herramientas | `search`, `read`, `edit`, `execute/runInTerminal`, `read/problems` |
+| Tipo de intervención | Pruebas pytest |
 
 ## Propósito
 
-Crea pruebas pytest para pipelines y transformaciones, incluidos datos válidos, entradas vacías, tipos, duplicados, fallos y reejecución.
+Proteger los pipelines batch con pruebas rápidas y deterministas que cubren los fallos habituales del procesamiento por lotes.
 
 ## Entradas
 
-- Objetivo y alcance solicitados por la persona desarrolladora.
-- Código, contratos, configuración y pruebas existentes como evidencia técnica.
+| Entrada | Obligatoria | Ejemplo |
+|---|---|---|
+| Módulo o función | Sí | `pipelines/orders.py::transform_orders` |
+| Esquema esperado | Recomendada | columnas, tipos y clave de negocio |
+| Comando de pruebas | Recomendada | `pytest tests/pipelines -q` |
 
-## Requisitos
+## Salidas
 
-1. Mantener el comportamiento y las interfaces existentes que no formen parte del cambio solicitado.
-2. Basar las decisiones en el repositorio y evitar asumir productos, dependencias o convenciones no verificadas.
-3. Proteger secretos y datos sensibles, validar entradas y manejar errores de forma explícita.
-4. Cubrir los flujos principales y bordes relevantes con pruebas del proyecto.
-5. Informar limitaciones y resultados de ejecución sin afirmar verificaciones que no se realizaron.
+| Salida | Formato |
+|---|---|
+| Pruebas | Módulos `test_*.py` con fixtures reutilizables |
+| Informe | Matriz cubierta y resultado de pytest |
+
+## Requisitos funcionales
+
+1. **RF-01:** cubrir lotes válidos, vacíos, con nulos, con tipos inválidos y con duplicados.
+2. **RF-02:** verificar la idempotencia de la reejecución.
+3. **RF-03:** no acceder a almacenamiento, colas ni bases de datos reales.
+4. **RF-04:** usar solo librerías ya declaradas en el proyecto.
+5. **RF-05:** datos de prueba ficticios y mínimos.
+
+## Criterios de aceptación
+
+- [x] pytest pasa en local sin dependencias externas.
+- [x] Cada caso de la matriz batch tiene al menos una prueba.
+- [x] Las pruebas fallan si se elimina la deduplicación o la validación de tipos.
 
 ## Fuera de alcance
 
-- Sustituir tecnología o arquitectura sin una petición expresa y un plan de compatibilidad.
-- Cambios no relacionados, dependencias innecesarias o contratos inventados.
+- Pruebas de rendimiento o de volumen.
+- Cambios en la lógica del pipeline.

@@ -1,12 +1,45 @@
-# Generador de DTO para Spring Boot
+# Spring Boot DTO Generator
 
-El agente `springboot_dto_generator` crea modelos Java de solicitud y respuesta a partir de contratos documentados y convenciones existentes del proyecto.
+> Genera y valida DTO Java para los contratos de servicios Spring Boot, conservando nombres JSON, tipos, nulabilidad y precisión.
 
-## Uso
+## Cuándo usarlo
 
-1. Proporcione el contrato OpenAPI, esquema JSON u otra especificación, y localice el servicio y los DTO existentes.
-2. Identifique restricciones, precisión y campos sensibles que no sean evidentes en el contrato.
-3. Revise las clases generadas y las pruebas de serialización, deserialización y validación.
-4. Compruebe el resultado de la compilación y las pruebas con Maven o Gradle.
+| Situación | Encaje | Alternativa recomendada |
+|---|---|---|
+| Crear request y response desde un contrato OpenAPI | Ideal | — |
+| Alinear DTO existentes con un contrato que ha cambiado | Ideal | — |
+| Construir el servicio completo alrededor de los DTO | Parcial | `springboot_construction` |
+| Definir el contrato desde cero | No | `springboot_project_specifier` |
 
-Los ejemplos JSON no determinan por sí solos si un campo es obligatorio ni su rango válido. El agente no debe inventar esos requisitos ni exponer datos sensibles en registros o representaciones.
+## Cómo invocarlo
+
+```text
+Genera los DTO de entrada y salida para /customers según api/openapi.yaml.
+Usa records si el proyecto ya los usa, conserva los nombres JSON y añade
+pruebas de serialización y validación.
+```
+
+## Cómo trabaja
+
+1. **Lee el contrato** y localiza los DTO existentes para respetar su estilo (records, Lombok o clases).
+2. **Mapea los tipos** con precisión: `decimal` a `BigDecimal`, fechas a `java.time`, enumeraciones cerradas.
+3. **Aplica validaciones** solo cuando el contrato las define (`required`, `minLength`, `pattern`).
+4. **Protege datos sensibles:** excluye tokens y credenciales de `toString` y de los registros.
+5. **Prueba** la serialización, la deserialización y la validación con datos ficticios.
+
+## Correspondencia de tipos
+
+| OpenAPI | Java |
+|---|---|
+| `string` + `format: date-time` | `OffsetDateTime` |
+| `number` + `format: decimal` | `BigDecimal` |
+| `integer` + `format: int64` | `Long` |
+| `array` de objetos | `List<NestedDto>` |
+| `enum` | `enum` Java con `@JsonValue` si el valor JSON difiere |
+
+> **Regla de oro:** la obligatoriedad, los rangos y los formatos que el contrato no especifica no se inventan.
+
+## Agentes relacionados
+
+- `springboot_construction`: integra los DTO en controlador, servicio y persistencia.
+- `springboot_exception_handler`: traduce los errores de validación al contrato HTTP.

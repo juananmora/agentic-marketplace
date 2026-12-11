@@ -64,6 +64,14 @@ export default defineConfig({
       social: [],
       head: [
         {
+          tag: "link",
+          attrs: {
+            rel: "icon",
+            href: "/agentic-marketplace/favicon.ico",
+            sizes: "32x32",
+          },
+        },
+        {
           tag: "meta",
           attrs: {
             property: "og:image",

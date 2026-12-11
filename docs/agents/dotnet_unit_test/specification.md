@@ -1,23 +1,46 @@
-# Especificación: dotnet unit test
+# Especificación: .NET Unit Test
+
+| Campo | Valor |
+|---|---|
+| Identificador | `dotnet_unit_test` |
+| Familia | .NET |
+| Herramientas | `search`, `read`, `edit`, `execute/runInTerminal`, `read/problems` |
+| Tipo de intervención | Pruebas, sin cambios en el código de producción |
 
 ## Propósito
 
-Añade pruebas unitarias .NET con el framework de pruebas ya elegido por el proyecto, cubriendo comportamiento, errores y límites sin acoplarse a detalles de implementación.
+Aumentar la confianza en el código .NET con pruebas unitarias mantenibles que documentan el comportamiento esperado.
 
 ## Entradas
 
-- Objetivo y alcance solicitados por la persona desarrolladora.
-- Código, contratos, configuración y pruebas existentes como evidencia técnica.
+| Entrada | Obligatoria | Ejemplo |
+|---|---|---|
+| Código objetivo | Sí | `src/Pricing/DiscountCalculator.cs` |
+| Comportamientos a cubrir | Recomendada | tramos, redondeo, entradas inválidas |
+| Comando de validación | Recomendada | `dotnet test tests/Pricing.Tests` |
 
-## Requisitos
+## Salidas
 
-1. Mantener el comportamiento y las interfaces existentes que no formen parte del cambio solicitado.
-2. Basar las decisiones en el repositorio y evitar asumir productos, dependencias o convenciones no verificadas.
-3. Proteger secretos y datos sensibles, validar entradas y manejar errores de forma explícita.
-4. Cubrir los flujos principales y bordes relevantes con pruebas del proyecto.
-5. Informar limitaciones y resultados de ejecución sin afirmar verificaciones que no se realizaron.
+| Salida | Formato |
+|---|---|
+| Pruebas | Clases de prueba en el proyecto de pruebas existente |
+| Informe | Casos cubiertos, casos pendientes y resultado de `dotnet test` |
+
+## Requisitos funcionales
+
+1. **RF-01:** usar exclusivamente el framework y las librerías ya referenciados.
+2. **RF-02:** un comportamiento por prueba, con un nombre descriptivo.
+3. **RF-03:** cubrir camino principal, fronteras, entradas inválidas y fallos de dependencias.
+4. **RF-04:** no modificar código de producción salvo petición expresa.
+5. **RF-05:** pruebas deterministas: sin reloj real, red ni sistema de archivos.
+
+## Criterios de aceptación
+
+- [x] `dotnet test` se ejecuta sin fallos nuevos.
+- [x] Cada prueba falla si se rompe el comportamiento que protege.
+- [x] No hay dependencias nuevas en los `.csproj`.
 
 ## Fuera de alcance
 
-- Sustituir tecnología o arquitectura sin una petición expresa y un plan de compatibilidad.
-- Cambios no relacionados, dependencias innecesarias o contratos inventados.
+- Pruebas de integración o de extremo a extremo.
+- Refactorizaciones del código de producción para facilitar las pruebas.

@@ -44,3 +44,13 @@ Both themes are first-class. Page backgrounds use `var(--acn-bg)`; check every n
 ## Checks
 
 From `website/`: `npm run build`, `npm run e2e`, `npm run a11y`.
+
+## Favicon, selector de entorno y documentación
+
+- **Favicon:** el «>» de Accenture con degradado `#460073 → #A100FF` (`website/public/favicon.ico`, copia del de accenture.com, y `website/public/images/favicon.svg`).
+- **Selector de entorno (Copilot / Codex):** control segmentado sobre la banda negra, con borde blanco al 55 %; la opción activa va en blanco con texto negro, a 0.9375rem y 36px de alto.
+- **Documentación renderizada (`.article-content`):**
+  - Medida de 72ch; cada `h2` lleva una línea superior.
+  - Bloques de código negros con una etiqueta de lenguaje («Prompt» en morado claro, Java, C#, Python…).
+  - Tablas con cabecera en versalitas y filas con línea fina; en móvil se desplazan en horizontal.
+  - Las citas van sobre `--acn-surface`, sin franja lateral.
