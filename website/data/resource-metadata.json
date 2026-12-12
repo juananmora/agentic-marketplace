@@ -1095,8 +1095,8 @@
         "minUsers": 501,
         "maxUsers": 5000
       },
-      "score": 92,
-      "securityRiskScore": 8,
+      "score": 100,
+      "securityRiskScore": 0,
       "scoreSource": "SkillSpector"
     },
     "plugins/migrate-agent-plugin/skills/skill-creator": {

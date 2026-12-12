@@ -2,7 +2,7 @@
   "version": 2,
   "scanner": "SkillSpector",
   "codeScanningCategory": "skillspector-full",
-  "codeScanningUrl": null,
+  "codeScanningUrl": "https://github.com/juananmora/agentic-marketplace/security/code-scanning?query=tool%3ASkillSpector",
   "skills": [
     {
       "skillId": "caveman",
@@ -53,23 +53,12 @@
       "path": "plugins/migrate-agent-plugin/skills/migrate-agent-plugin",
       "name": "migrate-agent-plugin",
       "status": "ok",
-      "riskScore": 8,
-      "catalogScore": 92,
+      "riskScore": 0,
+      "catalogScore": 100,
       "severity": "LOW",
-      "findingCount": 1,
-      "findingsBySeverity": {
-        "MEDIUM": 1
-      },
-      "findings": [
-        {
-          "ruleId": "AS3",
-          "title": "AS3",
-          "severity": "MEDIUM",
-          "description": "Skill enumerates or reads other installed skills. Access to other skills' SKILL.md files or the skills directory reveals prompt instructions, capabilities, and secrets that should be invisible to peer skills.",
-          "message": "Skill enumerates or reads other installed skills. Access to other skills' SKILL.md files or the skills directory reveals prompt instructions, capabilities, and secrets that should be invisible to peer skills.",
-          "path": "plugins/migrate-agent-plugin/skills/migrate-agent-plugin/SKILL.md"
-        }
-      ]
+      "findingCount": 0,
+      "findingsBySeverity": {},
+      "findings": []
     },
     {
       "skillId": "skill-creator",
