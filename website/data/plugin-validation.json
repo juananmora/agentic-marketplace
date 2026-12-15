@@ -1,16 +1,97 @@
 {
   "schemaVersion": 1,
   "standard": "Agent Plugins v1.0.0",
-  "generatedAt": "2026-12-11T12:45:41.797767Z",
+  "generatedAt": "2026-12-15T03:20:57.733548Z",
   "summary": {
-    "status": "compliant",
-    "plugins": 2,
+    "status": "non_compliant",
+    "plugins": 3,
     "skills": 4,
-    "mcpServers": 1,
-    "errors": 0,
+    "mcpServers": 6,
+    "errors": 4,
     "warnings": 0
   },
   "plugins": [
+    {
+      "pluginId": "developer-tools",
+      "directory": "plugins/developer-tools",
+      "status": "non_compliant",
+      "skills": [],
+      "hasMcp": true,
+      "extensions": [],
+      "controls": [
+        {
+          "name": "Descubrimiento del plugin",
+          "description": "Que `plugins/` exista, contenga al menos un plugin y solo tenga directorios hijos inmediatos regulares, sin enlaces simbólicos.",
+          "status": "compliant"
+        },
+        {
+          "name": "Manifest y esquema de `plugin.json`",
+          "description": "Que exista un `plugin.json` regular, sea JSON válido y cumpla completamente el esquema oficial Agent Plugins 1.0.0.",
+          "status": "compliant"
+        },
+        {
+          "name": "Nombre, versión y namespaces",
+          "description": "Que el nombre respete el formato permitido, la versión use Semantic Versioning y los namespaces de extensiones empleen dominio inverso válido.",
+          "status": "compliant"
+        },
+        {
+          "name": "Estructura de `skills/`",
+          "description": "Que `skills/`, si existe, sea un directorio regular y cada hijo inmediato sea un directorio no simbólico con un archivo regular `SKILL.md`.",
+          "status": "compliant"
+        },
+        {
+          "name": "Esquema de `mcp.json`",
+          "description": "Que `mcp.json`, si existe, sea un archivo regular, contenga JSON válido y cumpla el esquema oficial Agent Plugins 1.0.0.",
+          "status": "non_compliant"
+        },
+        {
+          "name": "Semántica y seguridad MCP",
+          "description": "Que los servidores MCP usen transportes válidos, comandos ejecutables seguros, marcadores `PLUGIN_*` solo donde se expanden, HTTPS remoto y URL sin credenciales.",
+          "status": "compliant"
+        },
+        {
+          "name": "Contención de rutas y enlaces simbólicos",
+          "description": "Que todos los enlaces simbólicos sean resolubles y sus destinos permanezcan dentro de la raíz física del plugin.",
+          "status": "compliant"
+        },
+        {
+          "name": "Ausencia de secretos fuera de `skills/`",
+          "description": "Que los archivos fuera de `skills/` no contengan patrones de claves privadas, tokens de GitHub o claves de acceso de AWS.",
+          "status": "compliant"
+        },
+        {
+          "name": "Coherencia con el marketplace",
+          "description": "Que cada plugin local esté publicado una sola vez en el marketplace y que su fuente, nombre y versión coincidan con `plugin.json`.",
+          "status": "non_compliant"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "error",
+          "location": "plugins/developer-tools/mcp.json",
+          "message": "Incumple el esquema (mcpServers.context7): {'type': 'http', 'url': 'https://mcp.context7.com/mcp'} is not valid under any of the given schemas",
+          "control": "Esquema de `mcp.json`"
+        },
+        {
+          "severity": "error",
+          "location": "plugins/developer-tools/mcp.json",
+          "message": "Incumple el esquema (mcpServers.github): {'type': 'http', 'url': 'https://api.githubcopilot.com/mcp/'} is not valid under any of the given schemas",
+          "control": "Esquema de `mcp.json`"
+        },
+        {
+          "severity": "error",
+          "location": "plugins/developer-tools/mcp.json",
+          "message": "Incumple el esquema (mcpServers.microsoft-learn): {'type': 'http', 'url': 'https://learn.microsoft.com/api/mcp'} is not valid under any of the given schemas",
+          "control": "Esquema de `mcp.json`"
+        },
+        {
+          "severity": "error",
+          "location": ".github/plugin/marketplace.json",
+          "message": "El plugin local no está publicado en el marketplace canónico.",
+          "control": "Coherencia con el marketplace"
+        }
+      ]
+    },
     {
       "pluginId": "jon-plugin",
       "directory": "plugins/jon-plugin",
